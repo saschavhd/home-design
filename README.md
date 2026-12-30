@@ -10,7 +10,7 @@ Also: [attic](plans/attic.svg), [section](plans/section.svg), [bathroom](plans/b
 
 ## Look at it
 
-Online: [3D walkthrough](https://saschavhd.github.io/home-design/) and [2D plans](https://saschavhd.github.io/home-design/plans.html). They follow `main`.
+Online: [3D walkthrough](https://saschavhd.github.io/home-design/) and [2D plans](https://saschavhd.github.io/home-design/plans.html). They follow `main`. Drafts are shown on a private preview page first; `scripts/preview.mjs` prepares it (see [CLAUDE.md](CLAUDE.md)).
 
 On your own computer:
 
@@ -45,6 +45,7 @@ The sliders and switches in the walkthrough only change what you see there. To k
 | `src/house.js` | reads it and calculates areas, stairs and roof for both views |
 | `src/plan.js`, `plans.html` | 2D |
 | `src/walk.js`, `index.html` | 3D, with one model per furniture type (`MODELS`) |
+| `scripts/preview.mjs`, `scripts/preview.html` | puts a draft in a folder for the private preview page |
 | `originals/` | reference photos and files from others, on your own computer only: Git ignores this folder |
 | `vendor/three` | three.js 0.160.0 (MIT), included so old versions keep working |
 
