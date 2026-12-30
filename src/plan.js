@@ -4,7 +4,7 @@ const INK = '#1d1d1f', GREY = '#4a4a4f', LINE = '#77777d', WALL = '#2b2b2e', BLU
 const n = v => +v.toFixed(1), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const attrs = o => Object.entries(o).map(([k, v]) => v == null ? '' : ` ${k}="${v}"`).join('');
 
-export const VIEWS = [['ground', 'Ground floor'], ['first', 'First floor'], ['attic', 'Attic'], ['section', 'Section'], ['bathroom', 'Bathroom']];
+export const VIEWS = [['ground', 'Ground floor'], ['first', 'First floor'], ['attic', 'Attic'], ['section', 'Section'], ['bathroom', 'Bathroom'], ['site', 'Site']];
 
 function pen(k, ox, oy) {
   const X = x => n(ox + x * k), Y = y => n(oy + y * k), out = [];
@@ -100,13 +100,18 @@ function stair(p, s) {
   /* turning steps fan out from the corner post, as in the 3D model */
   for (let i = 1; i < s.winders; i++) { const t = i * Math.PI / 2 / s.winders, k = Math.min(w / Math.sin(t), d / Math.cos(t)); p.line(a, s.turn, a + k * Math.sin(t), s.turn + k * Math.cos(t), o); }
 }
+/* arrow to true north, centred on a point of the drawing */
+function north(p, cx, cy, r, house = p.house) {
+  const [x, y] = house.compass.toPlan(0, 1), at = (f, g = 0) => `${n(cx + (x * f - y * g) * r)},${n(cy + (y * f + x * g) * r)}`;
+  p.add(`<line x1="${at(-1).replace(',', '" y1="')}" x2="${at(.6).replace(',', '" y2="')}" stroke="${INK}" stroke-width="2"/><polygon points="${at(1.1)} ${at(.4, .36)} ${at(.4, -.36)}" fill="${INK}"/><text x="${n(cx + x * r * 1.65)}" y="${n(cy + y * r * 1.65 + 4.5)}" text-anchor="middle" font-size="13" font-weight="700" fill="${INK}">N</text>`);
+}
 /* outside sizes, orientation and sun: the same frame round every plan */
 function frame(p, house) {
-  const { W, D } = house, c = { s: 10, weight: 400, fill: GREY };
+  p.house = house; const { W, D } = house, c = { s: 10, weight: 400, fill: GREY };
   p.text(W / 2, -.96, 'GARDEN ↑', { s: 11, weight: 700 }); p.text(2.2, D + .37, 'STREET ↓', { s: 11, weight: 700 });
   p.text(W / 2, -.55, `${W.toFixed(2)} m (gross)`, c); p.line(0, -.24, W, -.24, {}); p.text(-.3, D / 2, `${D.toFixed(2)} m (gross)`, { ...c, vertical: 1 });
-  const s = { s: 10, fill: SUN }; p.text(8.2, -.5, 'NE · morning sun', s); p.text(7.8, D + .37, 'SW · afternoon + evening sun', s); p.text(W + .27, D / 2, 'SE · morning to early-afternoon sun', { ...s, vertical: 1 });
-  p.add(`<g stroke="${INK}" stroke-width="2"><line x1="50" y1="56" x2="27" y2="33"/><polygon points="22,28 34,31 25,40" fill="${INK}" stroke="none"/></g><text x="12" y="25" font-size="13" font-weight="700" fill="${INK}">N</text>`);
+  const s = { s: 10, fill: SUN }, w = house.compass.wind; p.text(8, -.5, `${w('garden')} · morning sun`, s); p.text(7.8, D + .37, `${w('street')} · afternoon + evening sun`, s); p.text(W + .27, D / 2, `${w('right')} · sun for most of the day`, { ...s, vertical: 1 });
+  north(p, 38, 40, 16);
 }
 const K = 56, OX = 70, OY = 74, PW = 10 * K + 130, PH = 8.5 * K + 120;
 
@@ -202,4 +207,48 @@ function bathroom(house) {
   p.add(`<path d="M-2 -2H${n(box[2] + 2)}V${n(box[3] + 2)}H-2ZM${m} ${m}V${n(m + d * k)}H${n(m + w * k)}V${m}Z" fill="#fbfbfa" fill-rule="evenodd"/>`);
   return wrap(box[2], box[3], `${house.H.version} Bathroom`, p, box);
 }
-export const draw = (house, view) => view === 'attic' ? attic(house) : view === 'section' ? section(house) : view === 'bathroom' ? bathroom(house) : floor(house, house.levelIndex(view));
+/* the plot, the street and the neighbours. Solid = from the subdivision plan, dashed green = imagined */
+function siteplan(house) {
+  const { H, W, D, site } = house, { plan, imagined: im, lines: l, gaps } = site, k = 10.4, x0 = -37, x1 = 36, y0 = -35, y1 = 33.4, p = pen(k, -x0 * k, -y0 * k), GREEN = '#3f7d3a', RED = '#a3341f';
+  const w = (x1 - x0) * k, h = (y1 - y0) * k, small = { s: 9, weight: 400, fill: GREY };
+  /* lines of the drawing run on straight to the edge of the page */
+  const on = q => { const end = (a, b, x) => [x, b[1] + (b[1] - a[1]) / (b[0] - a[0]) * (x - b[0])]; return [end(q[1], q[0], x0), ...q, end(q.at(-2), q.at(-1), x1)]; };
+  const band = (a, b, fill) => p.poly([...on(a), ...on(b).reverse()], { fill }), path = (q, o) => p.add(`<polyline points="${q.map(c => `${p.X(c[0])},${p.Y(c[1])}`).join(' ')}"${attrs({ fill: 'none', stroke: LINE, ...o })}/>`);
+  const mid = (a, b, t = .5) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  p.rect([x0, y0, x1 - x0, y1 - y0], { fill: '#f4f7ef' });
+  band(l.plotLine, l.nearVerge, '#ecd2c4'); band(l.nearVerge, l.nearKerb, '#e3ead6'); band(l.nearKerb, l.nearEdge, '#cfcfcc'); band(l.nearEdge, l.farEdge, '#dededf'); band(l.farEdge, l.farKerb, '#cfcfcc'); band(l.farKerb, l.farStrips[0], '#e3ead6'); band(l.farStrips[0], l.farStrips[1], '#ececea');
+  for (const q of [l.plotLine, l.nearVerge, l.nearKerb, l.nearEdge, l.farEdge, l.farKerb, ...l.farStrips]) path(on(q), { 'stroke-width': .7 });
+  path(on(site.middle), { 'stroke-width': .7, 'stroke-dasharray': '10 3 2 3' });
+  p.poly(plan.behind.corners, { fill: '#eef3e6', stroke: LINE, 'stroke-width': .7 });
+  for (const q of plan.lots) { p.poly(q.corners, { fill: '#fbfbfa', stroke: INK }); }
+  p.poly(site.plot, { fill: '#e9f2df', stroke: RED, 'stroke-width': 2.4 });
+  for (const q of [...plan.lots, { zone: plan.zone.rect, oneStorey: plan.zone.oneStorey }]) { p.rect(q.zone, { fill: '#fbe3c8', stroke: '#c07a2c', 'stroke-dasharray': '6 3' }); p.rect(q.oneStorey, { fill: '#fdf3e6', stroke: '#c07a2c', 'stroke-dasharray': '6 3' }); }
+  const made = { fill: 'none', stroke: GREEN, 'stroke-dasharray': '3 2' };
+  for (const r of [im.terrace, im.path]) p.rect(r, { ...made, fill: '#e6e3dc' });
+  for (const [x, y, r] of im.shrubs) p.circle(x, y, r / 2, { ...made, fill: '#dbe8cf' });
+  for (const [x, y, t] of im.trees) if (y > y0 + 2 && y < y1 - 2 && x > x0 + 2 && x < x1 - 2) p.circle(x, y, t * .28, { ...made, fill: '#cfe3c0', 'fill-opacity': .6 });
+  for (const q of site.hedges) p.poly([...q.sides[0], ...[...q.sides[1]].reverse()], { fill: '#8fbf7a', stroke: GREEN, 'stroke-width': .7 });
+  for (const f of plan.fences) path(f.line, { stroke: INK, 'stroke-width': f.kind === 'concrete' ? 2.2 : 1.4, 'stroke-dasharray': f.kind === 'concrete' ? '9 2' : '2 2' });
+  for (const b of plan.buildings) { for (const q of b.blocks) p.poly(q.corners, { fill: '#e3c9c4', stroke: RED, 'stroke-width': .8 }); }
+  for (const g of plan.gullies) p.rect(g, { fill: INK }); for (const [x, y] of plan.sewer) p.rect([x - .27, y - .27, .54, .54], { fill: INK });
+  /* the house, with its ridge and the front door */
+  p.rect([0, 0, W, D], { fill: WALL }); p.line(0, D / 2, W, D / 2, { stroke: '#fff', 'stroke-dasharray': '6 3' }); p.text(W / 2, D / 4, [['House', 13, 700, '#fff'], [`${W.toFixed(2)} × ${D.toFixed(2)} m`, 10, 400, '#fff']]);
+  const e = H.levels[0].doors.find(d => d.entrance); if (e) p.text(e.rect[0] + e.rect[2] / 2, D - .8, '▼ door', { s: 9, fill: '#fff' });
+  /* sizes: boundaries as written on the subdivision plan, free distances measured from the house */
+  const [A, B, C, E] = site.plot, S = plan.plot.sides.map(v => v.toFixed(2)), big = { s: 11, weight: 700, fill: RED, halo: 1 }, dim = (a, b, t, o = {}) => { p.line(...a, ...b, { stroke: BLUE }); const v = Math.abs(a[0] - b[0]) < Math.abs(a[1] - b[1]), c = .35; for (const q of [a, b]) v ? p.line(q[0] - c, q[1], q[0] + c, q[1], { stroke: BLUE }) : p.line(q[0], q[1] - c, q[0], q[1] + c, { stroke: BLUE }); const m = mid(a, b, o.t); p.text(m[0] + (o.dx || 0), m[1] + (o.dy || 0), t, { s: 10, weight: 700, fill: BLUE, halo: 1 }); };
+  p.text(mid(A, B)[0] - 4.2, A[1] - .95, S[0], big); p.text(mid(B, C, .74)[0] - .9, mid(B, C, .74)[1], S[1], { ...big, vertical: 1 }); p.text(mid(C, E)[0] + 3, C[1] + 1.25, S[2], big); p.text(E[0] + .95, mid(E, A, .26)[1], S[3], { ...big, vertical: 1 });
+  dim([-gaps.leftStreet, D - .6], [0, D - .6], gaps.leftStreet.toFixed(2), { dy: -.9 }); dim([W, D - .6], [W + gaps.rightStreet, D - .6], gaps.rightStreet.toFixed(2), { dx: -.35, dy: -.9 }); dim([W, .1], [W + gaps.rightGarden, .1], gaps.rightGarden.toFixed(2), { dy: -.9 });
+  dim([2.2, D], [2.2, D + gaps.street + .02], gaps.street.toFixed(2), { dx: -1.9, t: .4 }); dim([3.4, 0], [3.4, -gaps.garden], gaps.garden.toFixed(2), { dx: 2, t: .4 });
+  p.text(plan.zone.rect[0] + 7.4, plan.zone.oneStorey[1] - .8, 'building zone', { s: 9, fill: '#8a5a24', halo: 1 });
+  for (const [x, y, v] of plan.levels) { p.text(x, y - .2, `▽ ${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`, { ...small, s: 8, halo: 1 }); }
+  p.text(7.4, -21.4, [[plan.plot.name, 16, 700, RED], [`${Math.round(site.area)} m²`, 12, 600]], { halo: 1 });
+  for (const q of plan.lots) p.text(q.zone[0] + 4, -15, [[q.name, 13], [`not built on`, 9, 400, GREY]]); for (const q of plan.lots) p.text(q.zone[0] + 4, 2.5, 'building\nzone', { s: 9, weight: 400, fill: '#8a5a24' });
+  p.text(-8, -33.2, 'land behind (not part of the plot): 57 m on to a ditch', small);
+  p.text(plan.buildings[0].blocks[0].corners[0][0] + 6, -10.2, 'neighbour', { s: 10 }); p.text(-35, 14.2, 'neigh-\nbour', { s: 10 }); p.text(x1 - 12.5, 12, 'neighbour\'s garden', small); p.text(-31, -20, 'neighbour\'s\ngarden', small);
+  p.text(-14, 19.43, 'bike path (not named on the plan)', { s: 9, weight: 600, fill: '#7a3b22' }); p.text(-8, 23, 'STREET', { s: 12, weight: 700 }); p.text(15.6, 23.05, `${plan.street.width.toFixed(2)} m`, small); p.text(23.5, 28.2, 'path or verge', small);
+  p.text(B[0] + 2.6, -8.5, 'concrete fence', { ...small, vertical: 1 }); p.text(-1, 20.5, 'hedge', { ...small, s: 8, fill: '#1f4d1b' });
+  p.house = house; p.rect([x1 - 8.6, y0 + 1, 7.6, 7.2], { fill: '#fbfbfa', stroke: '#d5d5d9' }); north(p, p.X(x1 - 4.2), p.Y(y0 + 5), 24);
+  const sx = x1 - 13, sy = 16; p.rect([sx, sy, 5, .3], { fill: INK }); p.rect([sx + 5, sy, 5, .3], { fill: '#fff', stroke: INK, 'stroke-width': .7 }); p.text(sx, sy - .8, '0', small); p.text(sx + 5, sy - .8, '5', small); p.text(sx + 10, sy - .8, '10 m', small);
+  return wrap(w, h, `${H.version} Site`, p);
+}
+export const draw = (house, view) => view === 'site' ? siteplan(house) : view === 'attic' ? attic(house) : view === 'section' ? section(house) : view === 'bathroom' ? bathroom(house) : floor(house, house.levelIndex(view));

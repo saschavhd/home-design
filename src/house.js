@@ -68,7 +68,35 @@ export function prepare(H) {
     windowY: [rw.from, rw.from + rw.length * cos],
     side: [D / 2 - H.roof.sideWindows.width / 2, D / 2 + H.roof.sideWindows.width / 2],
   };
-  return { H, W, D, T, levelIndex, windowRect, stairs, grids, openings, area, areas, rectOf, measure, roof };
+  return { H, W, D, T, compass: compass(H.north.gardenFaces), site: H.site && site(H), levelIndex, windowRect, stairs, grids, openings, area, areas, rectOf, measure, roof };
+}
+/* true directions: gardenFaces is the bearing of the garden side, clockwise from north */
+const WINDS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
+function compass(garden) {
+  const a = garden * Math.PI / 180, bearing = { garden, right: garden + 90, street: garden + 180, left: garden + 270 };
+  /* plan direction (x right, y toward the street) of something that lies e metres east and n metres north */
+  return { toPlan: (e, n) => [e * Math.cos(a) - n * Math.sin(a), -(n * Math.cos(a) + e * Math.sin(a))], wind: side => WINDS[Math.round(bearing[side] / 22.5) % 16], bearing };
+}
+/* a line moved sideways by d metres, to the right of its direction (+y for a line running to the right) */
+export const shift = (line, d) => line.map((p, i) => { const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [p[0] - (b[1] - a[1]) / l * d, p[1] + (b[0] - a[0]) / l * d]; });
+/* the part of a line between two x values */
+export const clip = (line, x0, x1) => { const at = x => { const i = Math.max(1, line.findIndex(p => p[0] >= x)), [a, b] = [line[i - 1], line[i]], t = (x - a[0]) / (b[0] - a[0]); return [x, a[1] + (b[1] - a[1]) * t]; }; return [at(x0), ...line.filter(p => p[0] > x0 && p[0] < x1), at(x1)]; };
+export const corners4 = ([x, y, w, d]) => [[x, y], [x + w, y], [x + w, y + d], [x, y + d]];
+export const inPolygon = (pts, x, y) => pts.reduce((c, p, i) => { const q = pts.at(i - 1); return (p[1] > y) !== (q[1] > y) && x < (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]) + p[0] ? !c : c; }, false);
+export const areaOf = pts => Math.abs(pts.reduce((s, p, i) => s + pts.at(i - 1)[0] * p[1] - p[0] * pts.at(i - 1)[1], 0)) / 2;
+/* distance from a point to the endless line through a and b */
+export const toLine = ([x, y], a, b) => Math.abs((x - a[0]) * (b[1] - a[1]) - (y - a[1]) * (b[0] - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]);
+/* plot, street strips and hedges as polygons, for both views */
+function site(H) {
+  const { plan, imagined } = H.site, s = plan.street, [W, D] = H.footprint, [A, B, C, E] = plan.plot.corners; /* street-left, street-right, garden-right, garden-left */
+  const near = d => shift(s.nearEdge, -d), far = d => shift(s.farEdge, d);
+  const lines = { plotLine: s.plotLine, nearVerge: near(s.verge), nearKerb: near(s.kerb), nearGutter: near(s.gutter), nearEdge: s.nearEdge, farEdge: s.farEdge, farGutter: far(s.gutter * .8), farKerb: far(s.kerb * .92), farStrips: s.farStrips.map(far) };
+  const strip = h => h.strip === 'near' ? [lines.nearKerb, lines.nearVerge] : [lines.farKerb, lines.farStrips[0]];
+  const hedges = plan.hedges.map(h => ({ ...h, sides: h.strip ? strip(h).map(l => clip(l, h.from, h.to)) : [shift(h.line, -h.width / 2), shift(h.line, h.width / 2)] }));
+  const middle = s.nearEdge.map((p, i) => { const q = s.farEdge[i]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; });
+  /* free distances from the outside walls to the boundaries */
+  const gaps = { leftStreet: toLine([0, D], A, E), leftGarden: toLine([0, 0], A, E), rightStreet: toLine([W, D], B, C), rightGarden: toLine([W, 0], B, C), garden: toLine([W / 2, 0], C, E), street: toLine([W / 2, D], A, B) };
+  return { plan, imagined, lines, hedges, middle, gaps, plot: plan.plot.corners, area: areaOf(plan.plot.corners) };
 }
 export const loadHouse = async () => { const r = await fetch(new URL('../house.json', import.meta.url), { cache: 'no-cache' }); if (!r.ok) throw Error(`house.json: ${r.status}`); return prepare(await r.json()); };
 export const size = ([, , w, d]) => `${Math.max(w, d).toFixed(2)} × ${Math.min(w, d).toFixed(2)}`;

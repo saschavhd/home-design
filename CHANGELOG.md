@@ -1,5 +1,16 @@
 # Changelog
 
+## v20-plot
+
+Draft, built on top of the v19-floors draft. The house itself does not change.
+
+- **Plot:** Lot 3 at its real size, with the building zone and the house on the front line of that zone, 3.00 m from both side boundaries.
+- **North:** the garden faces 63° (east-north-east) instead of the 45° assumed so far, so the sun in 3D and the sun labels on the plans changed.
+- **Surroundings:** street, bike path, hedges, fences, the neighbours' houses, Lots 1 and 2 and the land behind. All from the subdivision plan.
+- **Imagined:** terrace, front path, trees, shrubs, and possible houses on Lots 1 and 2. Kept apart from the plan, and each can be switched off in 3D.
+- **3D:** the garden doors are open, so you can walk through the garden and to the street.
+- **2D:** a new site plan.
+
 ## v19-floors
 
 Draft. Finishes only: no wall, door or piece of furniture moved.

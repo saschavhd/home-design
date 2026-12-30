@@ -5,7 +5,8 @@ What we want, what is decided and what is still open. Sizes and positions are in
 ## Site and building
 - New build in Belgium, free-standing, 10.00 × 8.50 m outside. Ground floor, first floor and an accessible attic.
 - Exterior walls about 0.40 m, interior walls 0.10 to 0.12 m.
-- In the drawings the street is at the bottom and the garden at the top. North is at the top-left corner, so the garden faces north-east, the street south-west and the right side south-east.
+- In the drawings the street is at the bottom and the garden at the top. The garden faces 63° (east-north-east), the street west-south-west and the right side south-south-east. This follows from the coordinates on the subdivision plan (v20); before that, north-east was assumed.
+- The plot is Lot 3 of the subdivision, 847 m². The front wall stands on the front line of the building zone, 10 m from the street boundary. The zone is 10 m wide, so the house has no room to move sideways, and 12 m deep for two storeys plus 3 m for one storey.
 - Kroonlijst 6.0 to 6.5 m, ridge parallel to the street. Roof slope assumed to be 40°, and at least that is advisable.
 
 ## Rules
@@ -36,7 +37,8 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - Kroonlijst height, where it is measured from, and the allowed roof slope.
 - Safety glass or a guard at the street window above the first attic step.
 - What the rules require around an open attic hatch.
-- Distance from the side windows to the neighbour's boundary (generally 1.90 m).
+- Side walls stand 3.00 m from both boundaries, exactly the edge of the building zone. May cladding, gutters and roof edges stick out of it?
+- The written rules of the subdivision: allowed heights, roof shape, parking and paving. The drawing does not give them.
 - Floor depth under the shower slab (about 10 cm).
 
 **Engineer**
@@ -50,6 +52,8 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - Hood: recirculating, or a duct of about 2.3 m through the storage room.
 
 **Ourselves**
+- Where does the car go? The street hedge has no gap in front of the plot.
+- Is the strip between the plot and the street hedge the bike path?
 - Office door on the hall, or on the living area as first planned?
 - Sitting area fully open to the dining area, or a partial wall or sliding doors?
 - Real chaise width of the sofa (0.95 m is estimated from photos), and whether its parts fit through the doors.

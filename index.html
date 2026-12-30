@@ -9,18 +9,24 @@
 <section class="card" id="left">
  <div><h1>House walkthrough <span data-version></span></h1><p class="dim"><a href="plans.html">2D floor plans</a> of the same version</p></div>
  <div class="row" id="modes"><button data-m="walk">Walk</button><button data-m="orbit">Overview</button></div>
- <div class="row" id="cuts"><button data-c="0">Ground</button><button data-c="1">First</button><button data-c="2">Attic</button><button data-c="3">Whole</button></div>
+ <div class="row" id="cuts"><button data-c="0">Ground</button><button data-c="1">First</button><button data-c="2">Attic</button><button data-c="3">Whole</button><button data-c="4">Plot</button></div>
  <label id="gow">Go to<select id="goto"></select></label>
  <button id="hatch" hidden></button>
  <details id="sunbox"><summary>Sunlight</summary><div>
   <label>Month (on the 21st)<select id="month"></select></label>
   <label><span>Time <b id="timeo"></b></span><input type="range" id="time" min="5" max="22.5" step="0.25"></label>
   <p class="dim" id="suno"></p></div></details>
+ <details id="sitebox"><summary>Plot and surroundings</summary><div>
+  <label class="chk"><input type="checkbox" id="lines">Plot boundary (red) and building zone (orange)</label>
+  <label class="chk"><input type="checkbox" id="made">Imagined terrace, path, trees and shrubs</label>
+  <label class="chk"><input type="checkbox" id="future">Possible houses on Lots 1 and 2</label>
+  <p class="dim">Boundaries, street, fences, hedges and neighbours follow the subdivision plan. Fence and hedge heights and the neighbours' roofs are estimates.</p></div></details>
  <details id="hbox"><summary>Heights, windows, furniture</summary><div>
   <label><span>Ceilings <b id="ceilo"></b></span><input type="range" id="ceil" min="2.4" max="2.7" step="0.05"></label>
   <label><span>Window sill <b id="sillo"></b></span><input type="range" id="sill" min="0" max="1.2" step="0.05"></label>
   <label><span>Window top <b id="heado"></b></span><input type="range" id="head" min="2" max="2.4" step="0.05"></label>
   <label class="chk"><input type="checkbox" id="slide">Garden doors at the dining table (to the floor)</label>
+  <label class="chk"><input type="checkbox" id="gdoor">Garden doors open</label>
   <label class="chk"><input type="checkbox" id="furn">Show furniture</label>
   <label class="chk"><input type="checkbox" id="ext">Dining table extended to 2.20 m</label>
   <label class="chk"><input type="checkbox" id="bed">Sofa folded out as a bed</label>

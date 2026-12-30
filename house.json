@@ -1,12 +1,72 @@
 {
-  "version": "v19-floors",
-  "title": "Dark tile in every tiled room, darker and more even click PVC in the others",
+  "version": "v20-plot",
+  "title": "The plot and its surroundings, on top of the new floors (v19-floors, not approved yet)",
   "date": "2026-12-30",
 
   "footprint": [10.00, 8.50],
   "walls": { "exterior": 0.40, "interior": 0.12 },
   "heights": { "storey": 3.00, "ceiling": 2.60, "door": 2.10, "sill": 0.90, "windowTop": 2.20 },
-  "north": "top-left",
+  "north": { "gardenFaces": 63.2 },
+
+  "site": {
+    "plan": {
+      "plot": { "name": "Lot 3", "corners": [[-3.00, 18.63], [12.35, 18.44], [15.62, -31.27], [-3.00, -31.37]], "sides": [15.35, 49.82, 18.62, 50.00], "area": 847 },
+      "zone": { "rect": [0, -3.50, 10.00, 12.00], "oneStorey": [0, -6.50, 10.00, 3.00], "toSides": 3.00 },
+      "lots": [
+        { "name": "Lot 2", "corners": [[-14.00, 18.58], [-3.00, 18.63], [-3.00, -31.37], [-14.00, -31.42]], "zone": [-14.00, -3.50, 8.00, 12.00], "oneStorey": [-14.00, -6.50, 8.00, 3.00] },
+        { "name": "Lot 1", "corners": [[-26.90, 18.30], [-23.81, 18.39], [-14.00, 18.58], [-14.00, -31.42], [-23.24, -31.47]], "zone": [-22.00, -3.50, 8.00, 12.00], "oneStorey": [-22.00, -6.50, 8.00, 3.00] }
+      ],
+      "behind": { "name": "Land behind", "corners": [[-23.24, -31.47], [15.62, -31.27], [19.30, -87.10], [0.49, -89.74], [-18.87, -90.92]] },
+      "ditch": { "near": [[-21.19, -90.20], [-7.99, -89.82], [11.93, -87.98], [15.11, -87.18], [28.84, -84.58]], "far": [[-21.15, -91.60], [-7.92, -91.22], [12.10, -89.36], [15.39, -88.55], [29.11, -85.96]] },
+      "street": {
+        "name": "Street", "width": 5.52,
+        "plotLine": [[-33.00, 18.20], [-19.91, 18.48], [-14.20, 18.58], [-8.49, 18.62], [-2.78, 18.63], [2.93, 18.59], [8.67, 18.52], [14.42, 18.41], [20.16, 18.31]],
+        "nearEdge": [[-33.00, 20.88], [-19.91, 21.22], [-14.20, 21.28], [-8.49, 21.30], [-2.78, 21.30], [2.93, 21.26], [8.67, 21.20], [14.42, 21.11], [20.16, 20.98]],
+        "farEdge": [[-33.15, 26.40], [-17.74, 26.76], [-13.04, 26.79], [-8.34, 26.80], [-3.64, 26.79], [1.47, 26.76], [6.58, 26.70], [11.69, 26.62], [20.19, 26.52]],
+        "gutter": 0.28, "kerb": 0.48, "verge": 1.01,
+        "farStrips": [1.01, 2.62, 4.09, 5.78],
+        "bikePath": { "name": "Bike path", "between": "plotLine and verge", "sure": false }
+      },
+      "hedges": [
+        { "id": "street-hedge", "strip": "near", "from": -19.90, "to": 14.79, "height": 0.90 },
+        { "id": "street-hedge-far", "strip": "far", "from": -33.00, "to": 2.60, "height": 0.90 },
+        { "id": "left-hedge", "line": [[-26.55, 18.02], [-25.60, 4.40]], "width": 0.50, "height": 1.60 }
+      ],
+      "fences": [
+        { "id": "right-fence", "kind": "concrete", "line": [[12.35, 18.44], [15.60, -30.85]], "height": 2.00 },
+        { "id": "left-fence", "kind": "concrete", "line": [[-25.22, -3.64], [-24.41, -14.78], [-21.68, -53.48], [-19.66, -80.92]], "height": 2.00 },
+        { "id": "left-fence-front", "kind": "wire", "line": [[-26.87, 18.00], [-25.22, -3.64]], "height": 1.50 }
+      ],
+      "buildings": [
+        { "name": "Neighbour on the right", "blocks": [
+          { "corners": [[23.93, -5.23], [29.09, -5.51], [28.65, -13.42], [23.47, -13.43]], "eaves": 3.00, "ridge": 6.37, "along": "depth" },
+          { "corners": [[28.96, -7.92], [37.21, -8.38], [36.93, -13.40], [28.65, -13.42]], "eaves": 3.00, "ridge": 5.40, "along": "width" }
+        ] },
+        { "name": "Neighbour on the left", "blocks": [
+          { "corners": [[-42.00, 18.31], [-33.39, 18.31], [-33.34, 10.05], [-42.00, 10.00]], "eaves": 6.45, "ridge": 7.35, "along": "width" },
+          { "corners": [[-39.00, 10.02], [-33.34, 10.05], [-33.32, 6.20], [-39.00, 6.18]], "eaves": 3.29 },
+          { "corners": [[-39.00, 6.18], [-33.32, 6.20], [-33.33, 3.40], [-39.00, 3.38]], "eaves": 3.48 },
+          { "corners": [[-39.00, 3.38], [-30.52, 3.64], [-29.92, -3.00], [-39.00, -3.00]], "eaves": 6.06, "ridge": 7.20, "along": "width" },
+          { "corners": [[-39.00, -3.00], [-29.92, -3.00], [-29.34, -8.85], [-39.00, -8.85]], "eaves": 4.18 }
+        ] }
+      ],
+      "sewer": [[5.70, 17.81], [6.60, 17.79]],
+      "gullies": [[13.86, 20.74, 1.47, 0.42], [15.41, 26.51, 1.47, 0.42], [-22.63, 20.81, 1.47, 0.42], [-23.20, 26.68, 1.47, 0.42]],
+      "utilityCap": [12.65, 18.52],
+      "levels": [[6.0, 10.1, -0.03], [6.1, -4.7, 0.05], [6.5, -16.4, 0.03], [7.3, -35.1, 0.00], [16.4, 4.7, 0.15], [20.0, 18.4, -0.07], [-4.2, 24.5, 0.04], [-8.1, 14.4, 0.03], [-8.7, -6.2, 0.05], [-7.9, -24.7, -0.06], [-15.3, -20.8, -0.15], [-23.3, 15.4, 0.14]]
+    },
+    "imagined": {
+      "terrace": [4.40, -3.60, 5.60, 3.60],
+      "path": [3.40, 8.50, 1.20, 10.10],
+      "trees": [[12.6, -13.5, 5.0], [-0.6, -21.5, 6.0], [11.8, -27.0, 5.5], [1.2, 14.6, 4.0],
+        [-19.5, -44, 8], [-15, -62, 9], [15.2, -47, 8], [16.8, -69, 9],
+        [-16, -96, 11], [-9, -98, 12], [-1, -96, 10], [7, -97, 12], [15, -94, 11], [24, -92, 12], [33, -90, 11],
+        [20, -21, 7], [33, -20, 8], [41, -3, 8], [27, 9, 6], [40, 12, 7], [-31.5, -16, 7], [-38, -24, 9], [-30, -36, 8], [-34, -52, 9],
+        [-24, 38, 9], [-12, 40, 8], [1, 38.5, 9], [13, 40, 8], [26, 38, 9], [40, 39, 8], [-40, 40, 9]],
+      "shrubs": [[-2.3, -30.6, 1.1], [0.6, -30.7, 1.3], [3.4, -30.6, 1.0], [6.4, -30.7, 1.3], [9.3, -30.6, 1.1], [12.2, -30.5, 1.3], [14.3, -29.0, 1.2], [13.9, -24.5, 1.0], [13.5, -19.0, 1.2], [11.6, 5.4, 0.8], [11.5, 7.0, 0.9], [7.0, 9.1, 0.6], [8.1, 9.1, 0.6]],
+      "futureHouses": { "eaves": 6.00, "ridge": 9.00 }
+    }
+  },
 
   "levels": [
     {
@@ -153,6 +213,10 @@
 
   "visits": [
     { "name": "Front door", "level": "ground", "at": [4.02, 9.20], "look": 0 },
+    { "name": "Front garden", "level": "ground", "at": [7.90, 15.60], "look": 0.35 },
+    { "name": "Bike path and street", "level": "ground", "at": [9.00, 19.40], "look": 0.55 },
+    { "name": "Terrace", "level": "ground", "at": [7.20, -2.60], "look": 0.10 },
+    { "name": "End of the garden", "level": "ground", "at": [6.00, -28.60], "look": 3.14 },
     { "name": "Hall", "level": "ground", "at": [4.02, 7.86], "look": 0 },
     { "name": "Sitting", "level": "ground", "at": [6.79, 7.77], "look": -0.45 },
     { "name": "Dining and kitchen", "level": "ground", "at": [9.11, 3.57], "look": 0.95 },
@@ -170,6 +234,15 @@
   ],
 
   "notes": {
+    "site": [
+      "Boundaries, building zone, street, hedges, fences and neighbours come from the subdivision plan, read from the drawing to about 1 cm. Positions are measured from the house.",
+      "The front wall stands on the front line of the building zone, 10 m from the street boundary and 15.50 m from the middle of the road. The house fills the full 10.00 m width of the zone and 8.50 m of the 12.00 m depth.",
+      "There is no room left at the sides: 3.00 m on the left, and 3.00 m on the right at the street, widening to 3.56 m at the garden. Check whether cladding, gutters and roof edges may stick out of the zone.",
+      "The plan does not name the bike path. The 1.7 m strip between the plots and the street hedge is taken to be it.",
+      "The street hedge has no gap in front of the plot, so a driveway needs an opening.",
+      "Heights (grey) are relative to the average ground at the house. On the plot they differ less than 0.10 m, so 3D shows flat ground.",
+      "Imagined (dashed green): terrace, front path, trees and shrubs. Fence and hedge heights, roof shapes and the far sides of the neighbours' houses are guesses too."
+    ],
     "ground": [
       "The stair starts beside the front door and rises toward the garden, with the WC under its high end (about 2.08 m at the low end).",
       "Garden doors at the dining table: 2.80 m wide, down to the floor.",
@@ -190,7 +263,7 @@
       "The hatch closes flush with the floor. Two narrow leaves, because one leaf of 1 m would hit the roof.",
       "An open hatch without a railing is a fall risk: ask the architect what the rules require.",
       "Two roof windows on the garden slope, with equal gaps left, between and right.",
-      "Side windows generally need 1.90 m to the neighbour's boundary: check this for the plot."
+      "The side walls stand 3.00 m from both boundaries, more than the 1.90 m that side windows generally need."
     ],
     "section": [
       "The kroonlijst (6.00 m) is measured from the ground floor level. From the street, everything may be 0.20 to 0.40 m lower.",

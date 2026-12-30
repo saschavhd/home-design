@@ -6,7 +6,7 @@ The floor plans (2D) and the walkthrough (3D) of the house, always at the same v
 |---|---|
 | ![Ground floor](plans/ground.svg) | ![First floor](plans/first.svg) |
 
-Also: [attic](plans/attic.svg), [section](plans/section.svg), [bathroom](plans/bathroom.svg). What changed per version is in [CHANGELOG.md](CHANGELOG.md); wishes, decisions and open questions are in [docs/brief.md](docs/brief.md).
+Also: [attic](plans/attic.svg), [section](plans/section.svg), [bathroom](plans/bathroom.svg), [site](plans/site.svg). What changed per version is in [CHANGELOG.md](CHANGELOG.md); wishes, decisions and open questions are in [docs/brief.md](docs/brief.md).
 
 ## Look at it
 
@@ -23,6 +23,7 @@ Then open http://localhost:8000 for the walkthrough, or http://localhost:8000/pl
 ## Change something
 
 1. Edit `house.json`. Everything is in metres, measured from the garden-left outside corner: `x` to the right, `y` toward the street. A `rect` is `[x, y, width, depth]`.
+   The plot and its surroundings are under `site`, in the same coordinates: `plan` holds what the subdivision plan shows, `imagined` holds what is made up (terrace, trees). `north.gardenFaces` is the true bearing of the garden side.
 2. Run `npm run build` to redraw the files in `plans/`.
 3. Run `npm run check`. It reports furniture in walls, overlaps, stairs that miss their opening, and plans that are out of date. GitHub runs the same check on every push.
 
@@ -44,6 +45,7 @@ The sliders and switches in the walkthrough only change what you see there. To k
 | `house.json` | the house: rooms, doors, windows, stairs, roof, furniture, notes |
 | `src/house.js` | reads it and calculates areas, stairs and roof for both views |
 | `src/plan.js`, `plans.html` | 2D |
+| `src/site.js` | the plot and its surroundings in 3D |
 | `src/walk.js`, `index.html` | 3D, with one model per furniture type (`MODELS`) |
 | `originals/` | reference photos and files from others, on your own computer only: Git ignores this folder |
 | `vendor/three` | three.js 0.160.0 (MIT), included so old versions keep working |

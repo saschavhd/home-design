@@ -23,5 +23,14 @@ solid.forEach((f, i) => solid.slice(i + 1).forEach(g => { if (f.level === g.leve
 for (const m of H.measures) { const { gap } = house.measure(m); if (gap <= 0) fail(`no space left between ${m.between.join(' and ')}`); }
 house.stairs.forEach((s, l) => { const o = house.openings[l]; if (Math.abs(o[1] - s.end) > .011 || o[0] > s.x[0] + .001 || o[0] + o[2] < s.x[1] - .001) fail(`${s.id} does not line up with the opening above it`); });
 
+/* the plot against the sizes written on the subdivision plan, and the house inside its building zone */
+if (house.site) {
+  const { plan } = H.site, P = plan.plot.corners, len = i => Math.hypot(P[(i + 1) % 4][0] - P[i][0], P[(i + 1) % 4][1] - P[i][1]), z = plan.zone;
+  plan.plot.sides.forEach((v, i) => { if (Math.abs(len(i) - v) > .02) fail(`plot side ${i + 1} is ${len(i).toFixed(2)} m, the subdivision plan says ${v.toFixed(2)} m`); });
+  if (Math.round(house.site.area) !== plan.plot.area) fail(`the plot measures ${house.site.area.toFixed(1)} m², the subdivision plan says ${plan.plot.area} m²`);
+  const [a, b, c, d] = corners(z.rect); if (a > .005 || b > .005 || c < W - .005 || d < D - .005) fail('the house does not fit in the building zone');
+  for (const [k, v] of Object.entries(house.site.gaps)) if (/left|right/.test(k) && v < z.toSides - .01) fail(`the house stands ${v.toFixed(2)} m from the boundary (${k}), less than ${z.toSides.toFixed(2)} m`);
+}
+
 if (bad.length) { console.error([...new Set(bad)].join('\n')); process.exit(1); }
 console.log(`${H.version}: house.json is consistent`);
