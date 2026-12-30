@@ -1,5 +1,11 @@
 # Changelog
 
+## v21-garden-hedges
+
+Draft.
+
+- **Hedges:** a hornbeam hedge of 2.00 × 0.30 m along the left and right side of the back garden, 0.30 m from the plot line. Two imagined shrubs moved out of the way.
+
 ## v20
 
 2026-12-30. The plot and its surroundings, lower storeys and new floors. The rooms keep their sizes. There is no v19: that number was only used for the draft of the floors.

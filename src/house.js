@@ -100,10 +100,16 @@ function site(H) {
   const v = planned.driveway, x0 = v.from, x1 = v.from + v.width, cut = l => clip(l, x0, x1), driveway = { ...v, x0, x1, shape: [[x0, D + v.toHouse], [x1, D + v.toHouse], ...cut(s.plotLine).reverse()] };
   const open = plan.hedges.flatMap(h => h.strip === 'near' && h.from < x0 && h.to > x1 ? [{ ...h, to: x0 }, { ...h, id: h.id + '-2', from: x1 }] : [h]);
   const hedges = open.map(h => ({ ...h, sides: h.strip ? strip(h).map(l => clip(l, h.from, h.to)) : [shift(h.line, -h.width / 2), shift(h.line, h.width / 2)] }));
+  /* our own hedges, inside the plot: along the left and right boundary from the house to the end of the garden, and along the back when that is asked for */
+  const g = planned.gardenHedges, inner = d => { const at = ([a, b], y) => [a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), y], L = shift([E, A], -d), R = shift([B, C], -d), K = shift([C, E], -d), yOn = x => K[0][1] + (K[1][1] - K[0][1]) * (x - K[0][0]) / (K[1][0] - K[0][0]); return { left: y => at(L, y), right: y => at(R, y), back: x => [x, yOn(x)] }; };
+  const o = inner(g.fromBoundary), i = inner(g.fromBoundary + g.width), end = side => o.back(o[side](o.back(0)[1])[0])[1], gardenHedges = g.along.map(side => {
+    if (side === 'back') { const cut = s => (g.along.includes(s) ? i : o)[s](i.back(0)[1])[0], a = cut('left'), b = cut('right'); return { id: 'garden-hedge-back', own: true, height: g.height, sides: [[o.back(a), o.back(b)], [i.back(a), i.back(b)]] }; }
+    return { id: `garden-hedge-${side}`, own: true, height: g.height, sides: [o, i].map(l => [l[side](g.from), l[side](end(side))]) };
+  });
   const middle = s.nearEdge.map((p, i) => { const q = s.farEdge[i]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; });
   /* free distances from the outside walls to the boundaries */
   const gaps = { leftStreet: toLine([0, D], A, E), leftGarden: toLine([0, 0], A, E), rightStreet: toLine([W, D], B, C), rightGarden: toLine([W, 0], B, C), garden: toLine([W / 2, 0], C, E), street: toLine([W / 2, D], A, B) };
-  return { plan, imagined, rules, driveway, stonePath: planned.stonePath, lines, hedges, middle, gaps, plot: plan.plot.corners, area: areaOf(plan.plot.corners) };
+  return { plan, imagined, rules, driveway, stonePath: planned.stonePath, lines, hedges: [...hedges, ...gardenHedges], middle, gaps, plot: plan.plot.corners, area: areaOf(plan.plot.corners) };
 }
 export const loadHouse = async () => { const r = await fetch(new URL('../house.json', import.meta.url), { cache: 'no-cache' }); if (!r.ok) throw Error(`house.json: ${r.status}`); return prepare(await r.json()); };
 export const size = ([, , w, d]) => `${Math.max(w, d).toFixed(2)} × ${Math.min(w, d).toFixed(2)}`;

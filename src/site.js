@@ -16,10 +16,12 @@ export function buildSite(HOUSE) {
   const pavers = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#8d9a72'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 25; i++) { const w = 235 + rnd() * 20 | 0; g.fillStyle = `rgb(${w},${w},${w})`; g.fillRect(i % 5 * 102.4 + 7, Math.floor(i / 5) * 102.4 + 7, 88, 88); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
   /* flagstones of mixed sizes, 1.6 m repeat, with wide joints */
   const flags = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#86836f'; g.fillRect(0, 0, 512, 512); for (const [y, h, ws] of [[0, 128, [200, 130, 182]], [128, 160, [150, 214, 148]], [288, 112, [232, 120, 160]], [400, 112, [120, 210, 182]]]) { let x = 0; for (const w of ws) { const v = 205 + rnd() * 45 | 0; g.fillStyle = `rgb(${v},${v - 4},${v - 12})`; g.beginPath(); g.roundRect(x + 4, y + 4, w - 8, h - 8, 7); g.fill(); for (let i = 0; i < 160; i++) { g.fillStyle = `rgba(${rnd() > .5 ? '255,255,250' : '60,55,45'},.10)`; g.fillRect(x + 8 + rnd() * (w - 20), y + 8 + rnd() * (h - 18), 2 + rnd() * 5, 2); } x += w; } } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.setScalar(1 / 1.6); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
+  /* a dense clipped hedge: small overlapping leaves, 1 m repeat */
+  const leaves = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#7d8a78'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 3800; i++) { const v = 150 + i / 3800 * 75 + rnd() * 30 | 0, x = rnd() * 512, y = rnd() * 512, a = rnd() * 3.14, r = 7 + rnd() * 6; g.fillStyle = `rgb(${v - 8},${v},${v - 28})`; for (const [p, q] of [[0, 0], [512, 0], [-512, 0], [0, 512], [0, -512]]) { g.beginPath(); g.ellipse(x + p, y + q, r, r * .55, a, 0, 6.3); g.fill(); } } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
   const M = {
     ground: L('#93ab72', { map: grass }), lawn: L('#86ab62', { map: grass, ...off(1) }), meadow: L('#a3b077', { map: grass, ...off(1) }), verge: L('#8fa66c', { map: grass, ...off(2) }),
     road: L('#85888b', { map: grit, ...off(2) }), kerb: L('#c3c2bd', { map: grit, ...off(3) }), bike: L('#b0705c', { map: grit, ...off(2) }), pavers: L('#a9a59b', { map: pavers, ...off(4) }), stone: L('#b3ada0', { map: flags, ...off(4) }), paving: L('#bdb7ab', { map: grit, ...off(3) }), water: L('#5d6f63'), bank: L('#7d8a55', { map: grass, side: THREE.DoubleSide }),
-    hedge: L('#5d7f45', { map: grass }), leaf: L('#6f9150'), leaf2: L('#5c8348'), leaf3: L('#86a35c'), trunk: L('#6f5a45'), concrete: L('#b9b8b3', { map: grit }), post: L('#9d9c97'), wire: L('#5a655c', { transparent: true, opacity: .35, side: THREE.DoubleSide }),
+    hedge: L('#5d7f45', { map: grass }), hornbeam: L('#6f9a48', { map: leaves }), leaf: L('#6f9150'), leaf2: L('#5c8348'), leaf3: L('#86a35c'), trunk: L('#6f5a45'), concrete: L('#b9b8b3', { map: grit }), post: L('#9d9c97'), wire: L('#5a655c', { transparent: true, opacity: .35, side: THREE.DoubleSide }),
     brick: L('#b78a72'), brick2: L('#d6cfc4'), tiles: L('#6d5a52', { side: THREE.DoubleSide }), glass: L('#5b6d78'), iron: L('#3f4447', off(5)), line: L('#c23b22', off(6)), zone: L('#e08a2c', off(6)), ghost: L('#ffffff', { transparent: true, opacity: .55, side: THREE.DoubleSide }),
   };
   /* one mesh per layer and material */
@@ -57,7 +59,7 @@ export function buildSite(HOUSE) {
   { const [x, z] = plan.utilityCap; box('plan', 'post', x - .2, G0, z - .2, x + .2, .01, z + .2); }
 
   /* hedges and fences */
-  for (const h of site.hedges) { const [a, b] = h.sides; for (let i = 1; i < a.length; i++) block('plan', 'hedge', [a[i - 1], a[i], b[i], b[i - 1]], G0, h.height); stop([...a, ...[...b].reverse()], 0, true); }
+  for (const h of site.hedges) { const [a, b] = h.sides; for (let i = 1; i < a.length; i++) block('plan', h.own ? 'hornbeam' : 'hedge', [a[i - 1], a[i], b[i], b[i - 1]], G0, h.height); stop([...a, ...[...b].reverse()], 0, true); }
   for (const f of plan.fences) {
     stop(f.line, .05);
     for (let i = 1; i < f.line.length; i++) {

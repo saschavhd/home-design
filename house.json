@@ -1,6 +1,6 @@
 {
-  "version": "v20",
-  "title": "The plot and its surroundings, storeys of 2.90 m, new floors",
+  "version": "v21-garden-hedges",
+  "title": "Hedges along the back garden",
   "date": "2026-12-30",
 
   "footprint": [10.00, 8.50],
@@ -55,9 +55,10 @@
       "utilityCap": [12.65, 18.52],
       "levels": [[5.5, 10.7, -0.03], [5.7, -3.6, 0.05], [6.1, -15.3, 0.03], [7.2, -34.0, 0.00], [16.1, 5.5, 0.15], [19.6, 18.9, -0.07], [-4.4, 25.2, 0.04], [-8.7, 15.6, 0.03], [-9.1, -5.0, 0.05], [-8.4, -24.0, -0.06], [-15.7, -19.7, -0.15], [-23.6, 16.1, 0.14]]
     },
-    "rules": { "eaves": 6.00, "ridge": 12.00, "pitch": 45, "floorAboveGround": 0.30, "publicLevel": -0.07, "terrace": 30, "pathShare": 0.05 },
+    "rules": { "eaves": 6.00, "ridge": 12.00, "pitch": 45, "floorAboveGround": 0.30, "publicLevel": -0.07, "terrace": 30, "pathShare": 0.05, "hedge": 2.00 },
     "planned": {
       "driveway": { "from": -3.00, "width": 4.00, "toHouse": 1.00, "paving": "permeable" },
+      "gardenHedges": { "along": ["left", "right"], "height": 2.00, "width": 0.30, "fromBoundary": 0.30, "from": 0.00, "plant": "hornbeam" },
       "stonePath": [[-0.80, 8.50, 11.60, 1.00], [-0.80, -0.80, 0.80, 9.30], [0.00, -0.80, 4.40, 0.80], [10.00, -0.80, 0.80, 9.30]]
     },
     "imagined": {
@@ -68,7 +69,7 @@
         [-16, -96, 11], [-9, -98, 12], [-1, -96, 10], [7, -97, 12], [15, -94, 11], [24, -92, 12], [33, -90, 11],
         [20, -21, 7], [33, -20, 8], [41, -3, 8], [27, 9, 6], [40, 12, 7], [-31.5, -16, 7], [-38, -24, 9], [-30, -36, 8], [-34, -52, 9],
         [-24, 38, 9], [-12, 40, 8], [1, 38.5, 9], [13, 40, 8], [26, 38, 9], [40, 39, 8], [-40, 40, 9]],
-      "shrubs": [[-2.3, -30.6, 1.1], [0.6, -30.7, 1.3], [3.4, -30.6, 1.0], [6.4, -30.7, 1.3], [9.3, -30.6, 1.1], [12.2, -30.5, 1.3], [14.3, -29.0, 1.2], [13.9, -24.5, 1.0], [13.5, -19.0, 1.2], [11.6, 5.4, 0.8], [11.5, 7.0, 0.9], [7.0, 9.95, 0.6], [8.1, 9.95, 0.6]],
+      "shrubs": [[-1.6, -30.6, 1.1], [0.6, -30.7, 1.3], [3.4, -30.6, 1.0], [6.4, -30.7, 1.3], [9.3, -30.6, 1.1], [12.2, -30.5, 1.3], [13.9, -29.0, 1.2], [13.9, -24.5, 1.0], [13.5, -19.0, 1.2], [11.6, 5.4, 0.8], [11.5, 7.0, 0.9], [7.0, 9.95, 0.6], [8.1, 9.95, 0.6]],
       "futureHouses": { "eaves": 6.00, "ridge": 9.00 }
     }
   },
@@ -248,6 +249,7 @@
       "A garage has to be part of the house. Other outbuildings: behind the house, 40 m² in total, 2 to 3 m high and 1 m from the side and back boundaries. Native plants only along the street and the boundaries. New boundary: hedge or ivy on wire, at most 2 m high, and 0.80 m in front of the house.",
       "Heights (grey) are relative to the average ground at the house. The ground floor lies 0.10 m above it, so there is one low step at the front door and the garden doors. On the plot they differ less than 0.10 m, so 3D shows flat ground.",
       "Stone path around the house, except at the terrace: 1.00 m wide in front and 0.80 m on the other sides, with wide joints. Together with the front path to the street it is 41 m², just under the 42 m² the rules allow.",
+      "Hedges in the back garden: 2.00 m high and 0.30 m wide along the left and right side, from the back wall of the house to the end of the plot, with 0.30 m between the hedge and the plot line. Drawn as hornbeam, a native plant, because the rules ask for native plants along the boundaries.",
       "Imagined (dashed green): terrace, front path, trees and shrubs. Fence and hedge heights, roof shapes and the far sides of the neighbours' houses are guesses too."
     ],
     "ground": [

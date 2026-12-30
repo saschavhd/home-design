@@ -1,6 +1,6 @@
 /* Catches mistakes in house.json that would make the 2D and 3D views disagree or stop working. */
 import { readFile } from 'node:fs/promises';
-import { prepare, corners } from '../src/house.js';
+import { prepare, corners, inPolygon } from '../src/house.js';
 const read = f => readFile(new URL('../' + f, import.meta.url), 'utf8');
 const H = JSON.parse(await read('house.json')), bad = [], fail = m => bad.push(m), house = prepare(H), { W, D, T } = house;
 
@@ -41,6 +41,7 @@ if (house.site) {
   if (roof.outer(D / 2) + H.heights.aboveGround - r.publicLevel > r.ridge) fail(`ridge ${roof.outer(D / 2).toFixed(2)} m, the rules allow ${r.ridge.toFixed(2)} m`);
   if (H.roof.pitch > r.pitch) fail(`roof slope ${H.roof.pitch}°, the rules allow ${r.pitch}°`);
   if (out > r.terrace) fail(`terrace outside the building zone ${out.toFixed(1)} m², the rules allow ${r.terrace} m²`);
+  for (const h of house.site.hedges.filter(h => h.own)) if (h.height > r.hedge) fail(`${h.id} is ${h.height.toFixed(2)} m high, the rules allow ${r.hedge.toFixed(2)} m`); else if (!h.sides.flat().every(q => inPolygon(house.site.plot, ...q))) fail(`${h.id} sticks out of the plot`);
   const paths = [im.path, ...house.site.stonePath].reduce((s, q) => s + m2(q), 0);
   if (paths > r.pathShare * house.site.area) fail(`garden paths ${paths.toFixed(1)} m², the rules allow ${(r.pathShare * house.site.area).toFixed(1)} m²`);
 }
