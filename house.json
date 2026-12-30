@@ -1,6 +1,6 @@
 {
-  "version": "v18",
-  "title": "Stairs, attic, laundry and furniture brought in line with the 3D walkthrough",
+  "version": "v19-floors",
+  "title": "Dark tile in every tiled room, darker and more even click PVC in the others",
   "date": "2026-12-30",
 
   "footprint": [10.00, 8.50],
@@ -14,18 +14,18 @@
       "rooms": [
         { "name": "Living, kitchen, dining", "floor": "floor", "rects": [[2.32, 0.40, 7.28, 3.58], [6.02, 3.98, 3.58, 4.12]] },
         { "name": "Storage / technical", "floor": "floor", "rects": [[0.40, 0.40, 1.80, 3.58]] },
-        { "name": "Hall", "note": "with stairs", "floor": "tile", "rects": [[3.20, 4.10, 2.70, 4.00]] },
-        { "name": "Office", "floor": "wood", "rects": [[0.40, 4.10, 2.68, 4.00]] },
-        { "name": "WC", "floor": "tile", "nested": true, "rects": [[4.90, 4.10, 1.00, 1.50]] }
+        { "name": "Hall", "note": "with stairs", "floor": "floor", "rects": [[3.20, 4.10, 2.70, 4.00]] },
+        { "name": "Office", "floor": "pvc", "rects": [[0.40, 4.10, 2.68, 4.00]] },
+        { "name": "WC", "floor": "floor", "nested": true, "rects": [[4.90, 4.10, 1.00, 1.50]] }
       ],
       "innerWalls": [[4.78, 4.10, 0.12, 1.62]],
       "lowWalls": [{ "rect": [4.90, 5.60, 1.00, 0.12], "height": 2.08 }],
       "doors": [
-        { "id": "front-door", "rect": [3.50, 8.10, 1.00, 0.40], "floor": "tile", "entrance": true, "swing": { "hinge": [3.50, 8.10], "closed": "e", "open": "n" } },
+        { "id": "front-door", "rect": [3.50, 8.10, 1.00, 0.40], "floor": "floor", "entrance": true, "swing": { "hinge": [3.50, 8.10], "closed": "e", "open": "n" } },
         { "id": "office-door", "rect": [3.08, 5.05, 0.12, 0.85] },
         { "id": "living-door", "rect": [3.50, 3.98, 1.00, 0.12], "floor": "floor" },
         { "id": "storage-door", "rect": [2.20, 3.00, 0.12, 0.85], "floor": "floor" },
-        { "id": "wc-door", "rect": [4.78, 4.65, 0.12, 0.75], "floor": "tile", "swing": { "hinge": [4.78, 5.40], "closed": "n", "open": "w", "restsAt": "s" } }
+        { "id": "wc-door", "rect": [4.78, 4.65, 0.12, 0.75], "floor": "floor", "swing": { "hinge": [4.78, 5.40], "closed": "n", "open": "w", "restsAt": "s" } }
       ],
       "windows": [
         { "wall": "street", "from": 6.60, "width": 2.40 },
@@ -49,13 +49,13 @@
     {
       "id": "first", "name": "First floor",
       "rooms": [
-        { "name": "Child 1", "floor": "wood", "rects": [[6.02, 4.62, 3.58, 3.48]] },
-        { "name": "Child 2", "floor": "wood", "rects": [[0.40, 4.62, 3.38, 3.48]] },
-        { "name": "Parents", "floor": "wood", "rects": [[5.60, 0.40, 4.00, 2.98], [7.02, 3.38, 2.58, 1.12]] },
+        { "name": "Child 1", "floor": "pvc", "rects": [[6.02, 4.62, 3.58, 3.48]] },
+        { "name": "Child 2", "floor": "pvc", "rects": [[0.40, 4.62, 3.38, 3.48]] },
+        { "name": "Parents", "floor": "pvc", "rects": [[5.60, 0.40, 4.00, 2.98], [7.02, 3.38, 2.58, 1.12]] },
         { "name": "Bathroom", "floor": "floor", "rects": [[0.40, 0.40, 2.60, 2.98], [0.40, 3.38, 1.38, 1.12]] },
-        { "name": "Laundry", "floor": "tile", "rects": [[4.24, 0.40, 1.24, 2.98], [3.12, 0.40, 1.12, 1.66]] },
-        { "name": "WC", "floor": "tile", "rects": [[3.12, 2.18, 1.00, 1.20]] },
-        { "name": "Landing and corridor", "floor": "wood", "rects": [[1.90, 3.50, 5.00, 1.00], [3.90, 4.50, 2.00, 3.60]] }
+        { "name": "Laundry", "floor": "floor", "rects": [[4.24, 0.40, 1.24, 2.98], [3.12, 0.40, 1.12, 1.66]] },
+        { "name": "WC", "floor": "floor", "rects": [[3.12, 2.18, 1.00, 1.20]] },
+        { "name": "Landing and corridor", "floor": "pvc", "rects": [[1.90, 3.50, 5.00, 1.00], [3.90, 4.50, 2.00, 3.60]] }
       ],
       "innerWalls": [],
       "lowWalls": [],
@@ -131,7 +131,7 @@
     { "id": "child1-bed", "type": "bed", "level": "first", "rect": [8.65, 4.70, 0.90, 2.05], "front": "s", "pillows": 1, "cover": "duvet2", "label": "bed 0.90" },
     { "id": "child2-bed", "type": "bed", "level": "first", "rect": [0.45, 4.70, 0.90, 2.05], "front": "s", "pillows": 1, "cover": "duvet3", "label": "bed 0.90" },
     { "id": "hot-tub", "type": "corner-tub", "level": "first", "rect": [0.42, 0.42, 1.40, 1.40], "straight": 0.70, "label": "hot tub\n{size}" },
-    { "id": "shower-wall", "type": "false-wall", "level": "first", "rect": [0.42, 3.28, 0.14, 1.20] },
+    { "id": "shower-wall", "type": "false-wall", "level": "first", "rect": [0.42, 3.28, 0.14, 1.20], "finish": "floor" },
     { "id": "shower", "type": "shower", "level": "first", "rect": [0.56, 3.28, 1.20, 1.20], "heads": [[0.25, 0.60], [0.95, 0.60]], "taps": [0.33, 0.87], "glass": 0.60, "label": "double\nshower\n{size}" },
     { "id": "double-basin", "type": "double-basin", "level": "first", "rect": [2.48, 1.35, 0.50, 1.20], "front": "w", "label": "2 basins" },
     { "id": "washer-dryer", "type": "washer-dryer", "level": "first", "rect": [3.15, 1.44, 0.60, 0.60], "front": "e", "label": "wash\n+ dry\non top" },
@@ -176,15 +176,17 @@
       "Table is the IKEA ÅLHULT (1.70 m, or 2.20 m extended). Six GRÖNSTA chairs fit.",
       "Sofa bed is the Times Square, 3.25 × 1.56 m. The chaise width of 0.95 m is estimated from photos.",
       "The opening between dining and sitting carries the first floor: an engineer has to size the beam.",
-      "Dark tile in the living area, kitchen and storage. Light tile in the hall and WC."
+      "The same dark tile in every room, except click PVC in the office."
     ],
     "first": [
       "The lowest attic steps run on to the street wall, so the gap of v17 is gone.",
       "The first attic step sits under the street window: ask the architect about safety glass or a guard.",
       "Dryer on top of the washer, turned toward the room, with a low cupboard beside it. The laundry window moved 1.00 m to the right.",
-      "For the engineer: the full hot tub weighs 400 to 450 kg, and the wall between parents and landing stands 0.6 m off the wall below."
+      "For the engineer: the full hot tub weighs 400 to 450 kg, and the wall between parents and landing stands 0.6 m off the wall below.",
+      "Dark tile in the bathroom, laundry and WC. Click PVC in the bedrooms, landing and corridor."
     ],
     "attic": [
+      "Click PVC floor, also on the hatch.",
       "The hatch closes flush with the floor. Two narrow leaves, because one leaf of 1 m would hit the roof.",
       "An open hatch without a railing is a fall risk: ask the architect what the rules require.",
       "Two roof windows on the garden slope, with equal gaps left, between and right.",
@@ -197,7 +199,7 @@
     "bathroom": [
       "Shower slab of 1.20 × 1.20 m, level with the floor, sloping to a channel at the back wall.",
       "Two round 20 cm rain heads facing each other on 25 cm arms.",
-      "The false wall (grey) is 14 cm deep and holds the pipes, both taps and a built-in shelf.",
+      "The false wall (grey) has the same dark tile as the floor. It is 14 cm deep and holds the pipes, both taps and a built-in shelf.",
       "One fixed glass panel of 0.60 m, with an opening beside it. No door.",
       "The hot tub is an indoor whirlpool bath, emptied after each use. Leave an access panel for the pump."
     ]

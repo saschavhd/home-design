@@ -27,6 +27,7 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - **Bathroom:** a double shower with a 1.20 × 1.20 m slab, two 20 cm rain heads facing each other on 25 cm arms, both taps on the false wall. Corner hot tub, double basin.
 - **Laundry:** dryer on top of the washer, with a cupboard beside it.
 - **Furniture:** IKEA ÅLHULT table with GRÖNSTA chairs, Maisons du Monde Times Square sofa bed.
+- **Floors:** the same dark 60 × 60 cm tile in every tiled room, hall included, and on the false wall in the shower. Click PVC in the office, bedrooms, landing, corridor and attic, a bit darker and more even than before (v19).
 - **Ventilation:** system D. The ducts run between the floors.
 
 ## To confirm
@@ -51,6 +52,5 @@ What we want, what is decided and what is still open. Sizes and positions are in
 **Ourselves**
 - Office door on the hall, or on the living area as first planned?
 - Sitting area fully open to the dining area, or a partial wall or sliding doors?
-- The same dark tile in the hall as in the living area?
 - Real chaise width of the sofa (0.95 m is estimated from photos), and whether its parts fit through the doors.
 - Outdoor sun shading on the street side, and sound insulation between the WC and the sitting area.

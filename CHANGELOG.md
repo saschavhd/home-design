@@ -1,5 +1,12 @@
 # Changelog
 
+## v19-floors
+
+Draft. Finishes only: no wall, door or piece of furniture moved.
+
+- **Dark tile everywhere:** the light tile in the hall, both WCs and the laundry becomes the dark 60 × 60 cm tile of the living area. So does the false wall in the shower.
+- **Click PVC:** the striped wood floor in the office, bedrooms, landing, corridor and attic becomes click PVC, a bit darker and in one even tone.
+
 ## v18
 
 2026-12-30. The first version in which the 2D plans and the 3D walkthrough share one source. The 2D plans catch up with everything that was already in the 3D model:

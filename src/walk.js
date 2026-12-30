@@ -23,10 +23,12 @@ const sun=new THREE.DirectionalLight('#fff',3),hemi=new THREE.HemisphereLight('#
 sun.castShadow=true;sun.shadow.mapSize.setScalar(small?2048:4096);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:60});sun.shadow.normalBias=.03;sun.shadow.bias=-.0004;
 sun.target.position.set(5,3,4.25);fill.position.set(-3,2,1);scene.add(sun,sun.target,hemi,fill);
 function tex(draw,s){const c=document.createElement('canvas');c.width=c.height=512;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.setScalar(1/s);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
-const wood=tex(g=>{const cs=['#c79f6f','#c09765','#cda678','#bb9260'];for(let i=0;i<8;i++){const o=(i*197)%512;for(const[a,n]of[[o-512,0],[o,1]]){g.fillStyle=cs[(i*3+n*2)%4];g.fillRect(i*64,a,64,512);g.fillStyle='#8a653f';g.fillRect(i*64,a,64,2)}g.fillStyle='#9a7449';g.fillRect(i*64,0,1.5,512)}},1.44);
-const tile=tex(g=>{g.fillStyle='#d5d4cf';g.fillRect(0,0,512,512);g.fillStyle='#b4b3ad';g.fillRect(0,0,512,4);g.fillRect(0,0,4,512)},.6);
+/* click PVC, drawn here: planks of 18 x 144 cm in one calm oak tone, with a fine grain and a thin joint */
+const pvc=tex(g=>{let q=5;const rnd=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<8;i++){const o=(i*197)%512,x=i*64,k=[0,2,-2,1,-1,2,0,-2][i];g.fillStyle=`rgb(${162+k},${128+k},${91+k})`;g.fillRect(x,0,64,512);
+ for(let n=0;n<26;n++){const u=x+2+rnd()*60;g.fillStyle=rnd()>.5?'rgba(112,82,52,.07)':'rgba(205,172,132,.07)';g.fillRect(u,0,.8+rnd()*2,512)}
+ g.fillStyle='rgba(92,66,42,.5)';g.fillRect(x,o,64,1.5);g.fillRect(x,0,1.2,512)}},1.44);
 const L=(c,o={})=>new THREE.MeshLambertMaterial({color:c,...o});
-const M={wall:L('#f4f1ea'),ext:L('#c9a58c'),wood:L('#fff',{map:wood}),tile:L('#fff',{map:tile}),roof:L('#565b60'),frame:L('#33393d'),oak:L('#b98d5b'),white:L('#fbfaf7'),dark:L('#3b4246'),cloth:L('#6f8791'),linen:L('#e9e4d8'),blanket:L('#a65a45'),steel:L('#aab2b6'),water:L('#9ccbd8'),leaf:L('#9c7248'),
+const M={wall:L('#f4f1ea'),ext:L('#c9a58c'),pvc:L('#fff',{map:pvc}),roof:L('#565b60'),frame:L('#33393d'),oak:L('#b98d5b'),white:L('#fbfaf7'),dark:L('#3b4246'),cloth:L('#6f8791'),linen:L('#e9e4d8'),blanket:L('#a65a45'),steel:L('#aab2b6'),water:L('#9ccbd8'),leaf:L('#9c7248'),
  glass:new THREE.MeshLambertMaterial({color:'#cfe6ee',transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}),line:new THREE.LineBasicMaterial({color:'#5e6263',transparent:true,opacity:.55})};
 {const env=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
 const P=(c,ro,me=0,e=.5,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:ro,metalness:me,envMap:env,envMapIntensity:e,...o});
@@ -98,7 +100,7 @@ function level(l){const F=H.levels[l],{xs,ys:zs,cells:c}=HOUSE.grids[l],base=l*S
  carve('s'+l,xs,[ceil,base+ST],zs,(i,j,k)=>!c[i][k].open,false);
  for(let i=0;i<xs.length-1;i++)for(let k=0;k<zs.length-1;k++){const o=c[i][k],[a,b,e,f]=[xs[i],xs[i+1],zs[k],zs[k+1]];
   if(o.t!='r'&&!low(o))solids.push([a,o.t=='d'?base+DOOR:base,e,b,o.t=='l'?base+o.h:ceil,f]);else if(o.t=='n')solids.push([a,base,e,b,ceil,f]);
-  if((o.t=='r'||o.t=='d'||o.t=='n')&&!o.void){const y=base+.006;quad(g,o.t=='r'?o.room.floor:o.t=='n'?'floor':o.finish||'wood',[a,y,f],[b,y,f],[b,y,e],[a,y,e],[0,1,0])}}
+  if((o.t=='r'||o.t=='d'||o.t=='n')&&!o.void){const y=base+.006;quad(g,o.t=='r'?o.room.floor:o.t=='n'?'floor':o.finish||'pvc',[a,y,f],[b,y,f],[b,y,e],[a,y,e],[0,1,0])}}
  for(const w of wins){const[a,b,cx,d]=w.r,y0=base+(w.floor?0:S.sill),y1=base+head,t=.035,u=w.v?[b,d]:[a,cx],m=w.v?(a+cx)/2:(b+d)/2,n=Math.max(1,Math.round((u[1]-u[0])/1.15));
   const bx=(mt,p,q,r,s,h=t)=>w.v?box(g,mt,m-h,r,p,m+h,s,q,{plain:1}):box(g,mt,p,r,m-h,q,s,m+h,{plain:1});
   bx('frame',u[0],u[1],y0,y0+.06);bx('frame',u[0],u[1],y1-.06,y1);for(let i=0;i<=n;i++){const p=u[0]+(u[1]-u[0]-.06)*i/n;bx('frame',p,p+.06,y0,y1)}bx('glass',u[0],u[1],y0,y1,.005)}
@@ -134,7 +136,7 @@ function attic(){const H=D/2,E=-.04,sl=(z0,z1,x0,x1)=>{const lo=z=>z<0?EAVES-RV-
  const y0=EAVES+Math.max(.05,S.sill),y1=EAVES+S.head,h=[GW[0],y0,GW[1],y1],tri=[[T,EAVES],[RZ,EAVES],[H,under(H)-.002]];
  for(const x of[0,1]){if(!HOUSE.H.roof.sideWindows.walls.includes(x?'right':'left'))continue;const u=(a,b)=>x?[W-b,W-a]:[a,b];holed('roof','ext',tri,h,...u(.01,.06));holed('roof','white',tri,h,...u(.06,T+.004));
   const m=x?W-.2:.2,f=(mt,p,q,s0,s1,t=.035)=>box('roof',mt,m-t,s0,p,m+t,s1,q,{plain:1});f('frame',h[0],h[2],y0,y0+.06);f('frame',h[0],h[2],y1-.06,y1);f('frame',h[0],h[0]+.06,y0,y1);f('frame',h[2]-.06,h[2],y0,y1);f('glass',h[0],h[2],y0,y1,.005);solids.push(x?[RX,EAVES,0,W,EAVES+3,D]:[0,EAVES,0,T,EAVES+3,D])}
- for(const[a,b,c,d]of[[T,T,RX,SZ],[T,SZ,SX0,RZ],[SX1,SZ,RX,RZ],[SX0,HE,SX1,RZ]])quad('a','wood',[a,EAVES+.006,d],[c,EAVES+.006,d],[c,EAVES+.006,b],[a,EAVES+.006,b],[0,1,0])}
+ for(const[a,b,c,d]of[[T,T,RX,SZ],[T,SZ,SX0,RZ],[SX1,SZ,RX,RZ],[SX0,HE,SX1,RZ]])quad('a','pvc',[a,EAVES+.006,d],[c,EAVES+.006,d],[c,EAVES+.006,b],[a,EAVES+.006,b],[0,1,0])}
 /* props: every piece keeps the footprint drawn on the plan. Local axes: back at z=0, front toward +z */
 let TF=null;
 const ps=(m,ge)=>{if(TF)ge.applyMatrix4(TF.m);geom(TF.g,m,ge,false)};
@@ -259,7 +261,8 @@ wardrobe(f,l){piece(l,f.rect,f.front,(w,d)=>{rb('enamel',-w/2,0,0,w/2,2.3,d-.025
   for(let i=0;i<5;i++){const a=sh(.775)[i],b=sh(.775)[(i+1)%5];for(const t of[.35,.65]){const g=new THREE.SphereGeometry(.022,12,8);g.translate(a[0]+(b[0]-a[0])*t,0.49,a[1]+(b[1]-a[1])*t);ps('chrome',g)}}
   cy('chrome',tx,0.62,tz,.014,.11);tube('chrome',[[tx,0.66,tz],[tx,0.71,tz],[tx+.11,0.72,tz],[tx+.16,0.67,tz]],.011);cy('chrome',tx,0.59,tz+.14,.018,.04);cy('chrome',tx,0.59,tz-.14,.018,.04);TF=null;
   block(l,[x0,z0,w*.76,d],.6);block(l,[x0+w*.76,z0,w*.24,e+.17],.6)},
-'false-wall'(f,l){const[a,b,c,d]=rc(f.rect);box('f'+l,'tile',a,l*ST,b,c,l*ST+S.ceil-.002,d,{solid:1})},
+'false-wall'(f,l){const[a,b,c,d]=rc(f.rect),y=l*ST,z=y+S.ceil-.002,m=f.finish||'wall',g='f'+l;solids.push([a,y,b,c,z,d]);/* quads, so the tiles keep their real size */
+ quad(g,m,[c,y,d],[c,y,b],[c,z,b],[c,z,d],[1,0,0]);quad(g,m,[c,y,b],[a,y,b],[a,z,b],[c,z,b],[0,0,-1]);quad(g,m,[a,y,d],[c,y,d],[c,z,d],[a,z,d],[0,0,1])},
 shower(f,l){const[a,b,c,d]=rc(f.rect);TF={g:'f'+l,m:new THREE.Matrix4().makeTranslation(0,l*ST,0)};rb('slab',a,0.005,b,c,0.02,d,.004);rb('dark2',a+.04,0.018,d-.09,c-.04,0.022,d-.03,.001);
   for(const[o,oz]of f.heads){const x=a+o,z=b+oz,w=o<(c-a)/2?a:c,s=o<(c-a)/2?1:-1;cy('chrome',x,2.11,z,.1,.012,{s:36});cy('chrome',x,2.135,z,.018,.04);tube('chrome',[[w,2.16,z],[x-s*.03,2.16,z],[x,2.155,z]],.011);rb('chrome',Math.min(w,w+s*.012),2.12,z-.03,Math.max(w,w+s*.012),2.2,z+.03,.004)}
   for(const z of f.taps.map(v=>b+v)){cy('chrome',a+.02,1.1,z,.045,.02,{ax:'x',s:28});cy('chrome',a+.045,1.1,z,.022,.05,{ax:'x'});rb('chrome',a+.06,1.095,z-.006,a+.075,1.18,z+.006,.005)}TF=null
@@ -289,7 +292,7 @@ function tennis(f){const TT=rc(f.rect),cx=(TT[0]+TT[2])/2,cz=(TT[1]+TT[3])/2;obj
  solids.push([TT[0],EAVES,TT[1],TT[2],EAVES+.76,TT[3]]);const q=new THREE.PlaneGeometry(2.9,1.7);q.rotateX(-Math.PI/2);q.translate(cx,EAVES+.0085,cz);geom('tt','ao',q,false)}
 /* attic hatch: two narrow leaves, because one 1 m leaf would hit the sloping roof when it swings up */
 function hatch(){const m=(SX0+SX1)/2,z0=SZ+.006,z1=HE-.006;
- for(const[a,b]of[[SX0+.005,m-.002],[m+.002,SX1-.005]]){box('hc','leaf',a,EAVES-.05,z0,b,EAVES+.003,z1,{plain:1});quad('hc','wood',[a,EAVES+.0065,z1],[b,EAVES+.0065,z1],[b,EAVES+.0065,z0],[a,EAVES+.0065,z0],[0,1,0]);const x=a<m-.1?b-.09:a+.09;obj('hc',x,EAVES+.007,SZ+.35,0,()=>{cy('dark2',0,0,0,.035,.002,{s:28});ring('chrome',0,.002,0,.026,.003,'y')})}
+ for(const[a,b]of[[SX0+.005,m-.002],[m+.002,SX1-.005]]){box('hc','leaf',a,EAVES-.05,z0,b,EAVES+.003,z1,{plain:1});quad('hc','pvc',[a,EAVES+.0065,z1],[b,EAVES+.0065,z1],[b,EAVES+.0065,z0],[a,EAVES+.0065,z0],[0,1,0]);const x=a<m-.1?b-.09:a+.09;obj('hc',x,EAVES+.007,SZ+.35,0,()=>{cy('dark2',0,0,0,.035,.002,{s:28});ring('chrome',0,.002,0,.026,.003,'y')})}
  for(const x of[SX0-.03,SX1-.02])box('ho','leaf',x,EAVES+.004,z0,x+.05,EAVES+.5,z1);
  for(const x of[SX0-.03,SX1+.03])for(const z of[SZ+.6,HE-.56])box('ho','chrome2',x-.03,EAVES+.004,z,x+.03,EAVES+.02,z+.08,{plain:1})}
 function build(){if(G){scene.remove(G);G.traverse(o=>o.geometry?.dispose())}
