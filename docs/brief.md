@@ -3,10 +3,13 @@
 What we want, what is decided and what is still open. Sizes and positions are in `house.json`; this file explains why. It is the v13 brief, brought up to date with the decisions made since.
 
 ## Site and building
-- New build in Belgium, free-standing, 10.00 × 8.50 m outside. Ground floor, first floor and an accessible attic.
+- New build in Belgium, free-standing (the only type allowed on Lot 3), 10.00 × 8.50 m outside. Ground floor, first floor and an accessible attic.
 - Exterior walls about 0.40 m, interior walls 0.10 to 0.12 m.
-- In the drawings the street is at the bottom and the garden at the top. North is at the top-left corner, so the garden faces north-east, the street south-west and the right side south-east.
-- Kroonlijst 6.0 to 6.5 m, ridge parallel to the street. Roof slope assumed to be 40°, and at least that is advisable.
+- In the drawings the street is at the bottom and the garden at the top. The garden faces 63° (east-north-east), the street west-south-west and the right side south-south-east. This follows from the coordinates on the subdivision plan (v20); before that, north-east was assumed.
+- The plot is Lot 3 of the subdivision, 847 m². The front wall stands on the front line of the building zone, 10 m from the street boundary. The zone is 10 m wide, so the house has no room to move sideways, and 12 m deep for two storeys plus 3 m for one storey.
+- Subdivision rules: at most 2 storeys, kroonlijst 6 m (so not the 6.5 m considered earlier), ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground. The city's zoning plan (RUP) comes first where the two differ. Its text has been read (v20) and the city told us our requirements fit it.
+- A garage, if ever wanted, has to be part of the house (zoning plan). Outbuildings stand behind it. Along the street and the boundaries only native plants.
+- Kroonlijst 5.90 m above the ground, ridge parallel to the street. Roof slope assumed to be 40°, and at least that is advisable.
 
 ## Rules
 - The parents' bedroom and the bathroom face the garden.
@@ -20,22 +23,27 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - Avoid L-shaped leftovers and lost space.
 
 ## Decisions
-- **Stairs:** both rise toward the garden, one above the other, so the attic stair arrives where the roof is high (v17). 15 steps of 20 cm, and 13 of 23 cm to the attic.
-- **Attic:** a hatch instead of railings, so the floor is free for a table tennis table. A window in each side wall and two roof windows on the garden slope (v18).
+- **Stairs:** both rise toward the garden, one above the other, so the attic stair arrives where the roof is high (v17). 15 steps of 19.3 cm, and 13 of 22.3 cm to the attic.
+- **Attic:** a hatch instead of railings, so the floor is free for a table tennis table. A window in each side wall and two roof windows on the garden slope (v18). The opening is longer toward the street, with a thin fixed panel where the roof is too low for the leaves to swing up (v20).
 - **Kitchen:** L-shaped units with the hob and hood on the storage wall, an island, and a large fridge-freezer between the kitchen window and the garden doors. Dark wood with a black worktop.
 - **Storage:** heat pump, electrical board, a separate freezer in the corner, pantry shelves.
 - **Bathroom:** a double shower with a 1.20 × 1.20 m slab, two 20 cm rain heads facing each other on 25 cm arms, both taps on the false wall. Corner hot tub, double basin.
 - **Laundry:** dryer on top of the washer, with a cupboard beside it.
-- **Furniture:** IKEA ÅLHULT table with GRÖNSTA chairs, Maisons du Monde Times Square sofa bed.
+- **Furniture:** IKEA ÅLHULT table with GRÖNSTA chairs, Maisons du Monde Times Square sofa bed, IKEA BESTÅ TV cabinet in black-brown with dark brown fronts, a small rectangular wooden coffee table, no rug (v20).
+- **Floors:** the same dark 60 × 60 cm tile in every tiled room, hall included, and on the false wall in the shower. Click PVC in the office, bedrooms, landing, corridor and attic, a bit darker and more even than before (v19).
+- **Driveway:** 4 m wide on the left side, seen from the street, from the bike path to 1 m before the house, with an opening in the hedge, made on request and at most 4 m wide. Permeable or with wide joints (rule) (v20).
+- **Stone path:** around the house except at the terrace, 1.00 m wide in front and 0.80 m elsewhere, because garden paths may cover at most 5% of the plot. Now 41 of the 42 m² (v20).
+- **Heights:** 2.90 m per storey, ceilings of 2.50 m, ground floor 10 cm above the ground. That puts the kroonlijst at 5.97 m above the lowest level measured on the street side, where 6 m is the maximum (v20).
 - **Ventilation:** system D. The ducts run between the floors.
 
 ## To confirm
 **Architect**
-- Floor-to-floor height. 3.00 m is assumed; 3.10 m on the ground floor leaves more room for ducts.
-- Kroonlijst height, where it is measured from, and the allowed roof slope.
+- Floors of 0.40 m between a 2.50 m ceiling and the floor above: enough for the ducts and the shower slab? There are only 3 cm left under the maximum height.
+- The opening in the attic floor is 2.71 m long and ends 0.39 m from the street wall: can the floor beams be interrupted there, and is 2.05 m of headroom on the first attic steps enough?
+- Height. The zoning plan measures the kroonlijst from the level of the adjoining public domain to the top of the vertical wall, in the middle of the wall. The public side lies between 7 cm below and 4 cm above the ground at the house. Ask at which point the public level is taken, and whether the wall counts as ending under an overhanging roof.
 - Safety glass or a guard at the street window above the first attic step.
 - What the rules require around an open attic hatch.
-- Distance from the side windows to the neighbour's boundary (generally 1.90 m).
+- Side walls stand 3.00 m from both boundaries, exactly the edge of the building zone. May cladding, gutters and roof edges stick out of it?
 - Floor depth under the shower slab (about 10 cm).
 
 **Engineer**
@@ -51,6 +59,5 @@ What we want, what is decided and what is still open. Sizes and positions are in
 **Ourselves**
 - Office door on the hall, or on the living area as first planned?
 - Sitting area fully open to the dining area, or a partial wall or sliding doors?
-- The same dark tile in the hall as in the living area?
 - Real chaise width of the sofa (0.95 m is estimated from photos), and whether its parts fit through the doors.
 - Outdoor sun shading on the street side, and sound insulation between the WC and the sitting area.

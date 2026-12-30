@@ -18,10 +18,32 @@ for (const f of H.furniture) {
     const g = house.grids[l]; if (g) g.cells.forEach((col, i) => col.forEach((o, k) => { if (o.t !== 'r' && o.t !== 'd' && overlap(r, [g.xs[i], g.ys[k], g.xs[i + 1] - g.xs[i], g.ys[k + 1] - g.ys[k]])) fail(`${f.id} stands in a wall near x ${g.xs[i]}, y ${g.ys[k]}`); }));
   }
 }
-const solid = H.furniture.filter(f => f.rect && f.type !== 'rug');
+const solid = H.furniture.filter(f => f.rect);
 solid.forEach((f, i) => solid.slice(i + 1).forEach(g => { if (f.level === g.level && overlap(f.rect, g.rect) && ![f, g].every(q => ['sofa', 'coffee-table'].includes(q.type))) fail(`${f.id} and ${g.id} overlap`); }));
 for (const m of H.measures) { const { gap } = house.measure(m); if (gap <= 0) fail(`no space left between ${m.between.join(' and ')}`); }
 house.stairs.forEach((s, l) => { const o = house.openings[l]; if (Math.abs(o[1] - s.end) > .011 || o[0] > s.x[0] + .001 || o[0] + o[2] < s.x[1] - .001) fail(`${s.id} does not line up with the opening above it`); });
+
+{ const { leaves: [, y, w, d] } = house.hatch, room = house.roof.under(y + d) - house.roof.eaves; if (room < w / 2 + .05) fail(`the hatch leaves need ${(w / 2 + .05).toFixed(2)} m to swing up, the roof leaves ${room.toFixed(2)} m`); }
+
+/* the plot against the sizes written on the subdivision plan, and the house inside its building zone */
+if (house.site) {
+  const { plan } = H.site, P = plan.plot.corners, len = i => Math.hypot(P[(i + 1) % 4][0] - P[i][0], P[(i + 1) % 4][1] - P[i][1]), z = plan.zone;
+  plan.plot.sides.forEach((v, i) => { if (Math.abs(len(i) - v) > .02) fail(`plot side ${i + 1} is ${len(i).toFixed(2)} m, the subdivision plan says ${v.toFixed(2)} m`); });
+  if (Math.round(house.site.area) !== plan.plot.area) fail(`the plot measures ${house.site.area.toFixed(1)} m², the subdivision plan says ${plan.plot.area} m²`);
+  const [a, b, c, d] = corners(z.rect); if (a > .005 || b > .005 || c < W - .005 || d < D - .005) fail('the house does not fit in the building zone');
+  for (const [k, v] of Object.entries(house.site.gaps)) if (/left|right/.test(k) && v < z.toSides - .01) fail(`the house stands ${v.toFixed(2)} m from the boundary (${k}), less than ${z.toSides.toFixed(2)} m`);
+  /* the building rules of the subdivision that can be read from house.json */
+  const r = H.site.rules, m2 = q => q[2] * q[3], im = H.site.imagined, roof = house.roof, [e, f, g, h] = corners(im.terrace), out = Math.max(0, m2(im.terrace) - Math.max(0, Math.min(g, z.rect[0] + z.rect[2]) - Math.max(e, z.rect[0])) * Math.max(0, Math.min(h, z.rect[1] + z.rect[3]) - Math.max(f, z.oneStorey[1])));
+  /* the kroonlijst counts from the public street side: publicLevel is the lowest level measured there, against the ground at the house */
+  const eaves = roof.eaves + H.heights.aboveGround - r.publicLevel;
+  if (eaves > r.eaves + .001) fail(`kroonlijst ${eaves.toFixed(2)} m above the street side, the rules allow ${r.eaves.toFixed(2)} m`);
+  if (H.heights.aboveGround > r.floorAboveGround) fail(`ground floor ${H.heights.aboveGround.toFixed(2)} m above the ground, the rules allow ${r.floorAboveGround.toFixed(2)} m`);
+  if (roof.outer(D / 2) + H.heights.aboveGround - r.publicLevel > r.ridge) fail(`ridge ${roof.outer(D / 2).toFixed(2)} m, the rules allow ${r.ridge.toFixed(2)} m`);
+  if (H.roof.pitch > r.pitch) fail(`roof slope ${H.roof.pitch}°, the rules allow ${r.pitch}°`);
+  if (out > r.terrace) fail(`terrace outside the building zone ${out.toFixed(1)} m², the rules allow ${r.terrace} m²`);
+  const paths = [im.path, ...house.site.stonePath].reduce((s, q) => s + m2(q), 0);
+  if (paths > r.pathShare * house.site.area) fail(`garden paths ${paths.toFixed(1)} m², the rules allow ${(r.pathShare * house.site.area).toFixed(1)} m²`);
+}
 
 if (bad.length) { console.error([...new Set(bad)].join('\n')); process.exit(1); }
 console.log(`${H.version}: house.json is consistent`);

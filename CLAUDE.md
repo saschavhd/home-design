@@ -8,4 +8,5 @@
 - Try-outs go on a `draft/...` branch. Only an approved design goes to `main`, with a new version, a changelog entry and a tag.
 - Read `docs/brief.md` before changing the layout, and record new decisions there.
 - Do not add an address or exact location: this repository may become public.
+- The plot plan and the building rules are long and private, so they are not in this repository. They sit in the shared project files, in `home-design/originals/plot-documents/`. Read only the `README.md` there: it sums up the rules and figures that matter and says when an original is worth opening. Never copy names, document references or coordinates from that folder into this repository.
 - Reference photos and other people's files go in `originals/`, which Git ignores. Draw textures and shapes in code instead of using those files.

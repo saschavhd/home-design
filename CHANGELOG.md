@@ -1,5 +1,24 @@
 # Changelog
 
+## v20
+
+2026-12-30. The plot and its surroundings, lower storeys and new floors. The rooms keep their sizes. There is no v19: that number was only used for the draft of the floors.
+
+- **Plot:** Lot 3 at its real size, with the building zone and the house on the front line of that zone, 3.00 m from both side boundaries.
+- **North:** the garden faces 63° (east-north-east) instead of the 45° assumed so far, so the sun in 3D and the sun labels on the plans changed.
+- **Surroundings:** street, bike path, hedges, fences, the neighbours' houses, Lots 1 and 2 and the land behind. All from the subdivision plan.
+- **Driveway:** 4.00 m wide on the left, from the bike path to 1 m before the front wall, with an opening in the street hedge.
+- **Stone path:** around the house, except at the terrace. 1.00 m wide in front and 0.80 m on the other sides.
+- **Sitting area:** no rug, a rectangular wooden coffee table of 0.70 × 0.40 m instead of the round one, and a black cabinet with dark brown wooden doors (IKEA BESTÅ, 1.80 × 0.42 m) with the TV standing on it.
+- **Heights:** storeys of 2.90 m instead of 3.00 m, ceilings of 2.50 m instead of 2.60 m, and the ground floor 10 cm above the ground. The kroonlijst stays under 6 m, measured from the public street side as the zoning plan asks. Steps of 19.3 cm to the first floor and 22.3 cm to the attic.
+- **Attic hatch:** the opening is 2.71 m long instead of 2.36 m, for headroom on the first attic steps: at least 2.05 m, where the outer corner would have had 1.83 m. Two leaves of 2.26 m swing up, and the last 0.45 m is a thin fixed panel.
+- **Rules:** the subdivision rules are under `site.rules`, and `npm run check` tests the house against them.
+- **Imagined:** terrace, front path, trees, shrubs, and possible houses on Lots 1 and 2. Kept apart from the plan, and each can be switched off in 3D.
+- **3D:** the garden doors are open, so you can walk through the garden and to the street.
+- **2D:** a new site plan.
+- **Dark tile everywhere:** the light tile in the hall, both WCs and the laundry becomes the dark 60 × 60 cm tile of the living area. So does the false wall in the shower.
+- **Click PVC:** the striped wood floor in the office, bedrooms, landing, corridor and attic becomes click PVC, a bit darker and in one even tone.
+
 ## v18
 
 2026-12-30. The first version in which the 2D plans and the 3D walkthrough share one source. The 2D plans catch up with everything that was already in the 3D model:
