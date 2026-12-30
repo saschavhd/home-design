@@ -7,7 +7,8 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - Exterior walls about 0.40 m, interior walls 0.10 to 0.12 m.
 - In the drawings the street is at the bottom and the garden at the top. The garden faces 63° (east-north-east), the street west-south-west and the right side south-south-east. This follows from the coordinates on the subdivision plan (v20); before that, north-east was assumed.
 - The plot is Lot 3 of the subdivision, 847 m². The front wall stands on the front line of the building zone, 10 m from the street boundary. The zone is 10 m wide, so the house has no room to move sideways, and 12 m deep for two storeys plus 3 m for one storey.
-- Subdivision rules: at most 2 storeys, kroonlijst 6 m (so not the 6.5 m considered earlier), ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground. The city's zoning plan (RUP) comes first where the two differ. The city told us our requirements fit it; we have not read its text ourselves.
+- Subdivision rules: at most 2 storeys, kroonlijst 6 m (so not the 6.5 m considered earlier), ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground. The city's zoning plan (RUP) comes first where the two differ. Its text has been read (v20) and the city told us our requirements fit it.
+- A garage, if ever wanted, has to be part of the house (zoning plan). Outbuildings stand behind it. Along the street and the boundaries only native plants.
 - Kroonlijst 6.00 m, ridge parallel to the street. Roof slope assumed to be 40°, and at least that is advisable.
 
 ## Rules
@@ -36,7 +37,7 @@ What we want, what is decided and what is still open. Sizes and positions are in
 ## To confirm
 **Architect**
 - Floor-to-floor height. 3.00 m is assumed. The 3.10 m on the ground floor that would leave more room for ducts puts the kroonlijst at 6.10 m, above the maximum of 6 m.
-- Where the kroonlijst is measured from. We assume the ground outside. It is now 6.00 m above the ground floor with the floor drawn level with the ground, so raising the floor means lower storeys. Proposed, not decided: floor 15 cm up and 2.90 m per storey.
+- Height. The zoning plan measures the kroonlijst from the level of the adjoining public domain to the top of the vertical wall, in the middle of the wall. The public side lies between 7 cm below and 4 cm above the ground at the house. The house is drawn with 6.00 m above a floor level with the ground, so raising the floor means lower storeys. Proposed, not decided: floor 10 cm up and 2.90 m per storey. Ask at which point the public level is taken, and whether the wall counts as ending under an overhanging roof.
 - Safety glass or a guard at the street window above the first attic step.
 - What the rules require around an open attic hatch.
 - Side walls stand 3.00 m from both boundaries, exactly the edge of the building zone. May cladding, gutters and roof edges stick out of it?

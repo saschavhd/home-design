@@ -245,7 +245,7 @@
       "The bike path is the 1.7 m strip between the plots and the street hedge.",
       "Driveway: 4.00 m wide on the left, from the road to the front wall, with a 4.00 m opening in the hedge. It has to be permeable or have wide joints. The hedge opening is outside the plot: it is made on request, at most 4 m wide.",
       "Rules checked: at most 2 storeys, kroonlijst 6 m, ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground, terrace 30 m² outside the building zone, garden paths 5% of the plot (42 m²).",
-      "Outbuildings: behind the house, separate from it, 40 m² in total, 2 to 3 m high and 1 m from the side and back boundaries. New boundary: hedge or ivy on wire, at most 2 m high, and 0.80 m in front of the house.",
+      "A garage has to be part of the house. Other outbuildings: behind the house, 40 m² in total, 2 to 3 m high and 1 m from the side and back boundaries. Native plants only along the street and the boundaries. New boundary: hedge or ivy on wire, at most 2 m high, and 0.80 m in front of the house.",
       "Heights (grey) are relative to the average ground at the house. On the plot they differ less than 0.10 m, so 3D shows flat ground.",
       "Imagined (dashed green): terrace, front path, trees and shrubs. Fence and hedge heights, roof shapes and the far sides of the neighbours' houses are guesses too."
     ],
@@ -272,7 +272,7 @@
       "The side walls stand 3.00 m from both boundaries, more than the 1.90 m that side windows generally need."
     ],
     "section": [
-      "The kroonlijst is 6.00 m above the ground floor, exactly the maximum of the subdivision rules. Working assumption: it counts from the ground outside, so every centimetre the floor is raised has to come off the storeys. Still to solve.",
+      "The kroonlijst is 6.00 m above the ground floor, exactly the maximum of the subdivision rules. It counts from the level of the public street side, in the middle of the front wall, and that is about level with the ground here. So every centimetre the floor is raised has to come off the storeys. Still to solve.",
       "The ridge (9.57 m) and the 40° roof stay within the rules (12 m and 45°). Still to confirm: 3.00 m per storey and the 0.35 m roof thickness."
     ],
     "bathroom": [
