@@ -163,7 +163,7 @@
   ],
   "openings": {
     "firstFloor": [4.90, 5.00, 1.00, 3.10],
-    "attic": [4.90, 5.00, 1.00, 2.36]
+    "attic": [4.90, 5.00, 1.00, 2.71], "atticLeaves": 2.26
   },
   "roof": {
     "pitch": 40, "thickness": 0.35, "ridge": "parallel to the street",
@@ -259,7 +259,7 @@
     ],
     "first": [
       "The lowest attic steps run on to the street wall, so the gap of v17 is gone.",
-      "Headroom at the start of the attic stair, under the attic floor: 2.05 m in the middle and 1.83 m at the outer corner. A slightly longer hatch would give more: ask the architect.",
+      "Headroom above the first attic steps: at least 2.05 m, also at the outer corner. The opening above runs 0.35 m further toward the street than in v19 for this.",
       "The first attic step sits under the street window: ask the architect about safety glass or a guard.",
       "Dryer on top of the washer, turned toward the room, with a low cupboard beside it. The laundry window moved 1.00 m to the right.",
       "For the engineer: the full hot tub weighs 400 to 450 kg, and the wall between parents and landing stands 0.6 m off the wall below.",
@@ -267,7 +267,8 @@
     ],
     "attic": [
       "Click PVC floor, also on the hatch.",
-      "The hatch closes flush with the floor. Two narrow leaves, because one leaf of 1 m would hit the roof.",
+      "The hatch closes flush with the floor. Two narrow leaves of 2.26 m, because one leaf of 1 m would hit the roof. Upright they stay about 8 cm under it.",
+      "The last 0.45 m toward the street is a thin fixed panel: the roof is too low there for a leaf to swing up. The floor beams have to be interrupted over 2.71 m and no ducts can cross there: for the architect and engineer.",
       "An open hatch without a railing is a fall risk: ask the architect what the rules require.",
       "Two roof windows on the garden slope, with equal gaps left, between and right.",
       "The side walls stand 3.00 m from both boundaries, more than the 1.90 m that side windows generally need."

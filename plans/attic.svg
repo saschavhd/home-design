@@ -33,9 +33,11 @@
 <rect x="182" y="269.3" width="153.4" height="85.4" fill="#e3edf5" stroke="#77777d" stroke-dasharray="3 2"/>
 <line x1="258.7" y1="260.9" x2="258.7" y2="363.1" stroke="#77777d"/>
 <g transform="translate(258.7 369.8)" text-anchor="middle"><text x="0" y="3.5" font-size="10" font-weight="400" fill="#4a4a4f">table tennis 2.74 × 1.525</text></g>
-<rect x="344.4" y="354" width="56" height="132.2" fill="#efe3d2" stroke="#a5835a"/>
-<line x1="372.4" y1="354" x2="372.4" y2="486.2" stroke="#a5835a"/>
-<g transform="translate(372.4 420.1) rotate(90)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="3.5" font-size="10" font-weight="600" fill="#1d1d1f">hatch 2.36 × 1.00</text></g>
+<rect x="344.4" y="480.6" width="56" height="25.2" fill="#f6efe4" stroke="#a5835a" stroke-dasharray="3 2"/>
+<g transform="translate(372.4 495.4)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="2.8" font-size="8" font-weight="600" fill="#1d1d1f">fixed panel</text></g>
+<rect x="344.4" y="354" width="56" height="126.6" fill="#efe3d2" stroke="#a5835a"/>
+<line x1="372.4" y1="354" x2="372.4" y2="480.6" stroke="#a5835a"/>
+<g transform="translate(372.4 417.3) rotate(90)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="3.5" font-size="10" font-weight="600" fill="#1d1d1f">hatch 2.26 × 1.00</text></g>
 <g transform="translate(406 366.3)" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="-2.5" font-size="9" font-weight="600" fill="#2f6fb5">◀ stair arrives here,</text><text x="0" y="8.8" font-size="9" font-weight="600" fill="#2f6fb5">2.48 m headroom</text></g>
 <g transform="translate(495.6 264.4)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="-1.7" font-size="13" font-weight="600" fill="#1d1d1f">Attic</text><text x="0" y="11.6" font-size="10" font-weight="400" fill="#4a4a4f">24.3 m² with 2 m headroom or more</text></g>
 </svg>

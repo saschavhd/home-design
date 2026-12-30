@@ -23,6 +23,8 @@ solid.forEach((f, i) => solid.slice(i + 1).forEach(g => { if (f.level === g.leve
 for (const m of H.measures) { const { gap } = house.measure(m); if (gap <= 0) fail(`no space left between ${m.between.join(' and ')}`); }
 house.stairs.forEach((s, l) => { const o = house.openings[l]; if (Math.abs(o[1] - s.end) > .011 || o[0] > s.x[0] + .001 || o[0] + o[2] < s.x[1] - .001) fail(`${s.id} does not line up with the opening above it`); });
 
+{ const { leaves: [, y, w, d] } = house.hatch, room = house.roof.under(y + d) - house.roof.eaves; if (room < w / 2 + .05) fail(`the hatch leaves need ${(w / 2 + .05).toFixed(2)} m to swing up, the roof leaves ${room.toFixed(2)} m`); }
+
 /* the plot against the sizes written on the subdivision plan, and the house inside its building zone */
 if (house.site) {
   const { plan } = H.site, P = plan.plot.corners, len = i => Math.hypot(P[(i + 1) % 4][0] - P[i][0], P[(i + 1) % 4][1] - P[i][1]), z = plan.zone;

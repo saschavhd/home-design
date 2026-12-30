@@ -68,9 +68,11 @@ export function prepare(H) {
     windowY: [rw.from, rw.from + rw.length * cos],
     side: [D / 2 - H.roof.sideWindows.width / 2, D / 2 + H.roof.sideWindows.width / 2],
   };
+  /* the opening above the attic stair: leaves that swing up, and a thin fixed panel where the roof is too low for that */
+  const [hx, hy, hw, hd] = H.openings.attic, hl = H.openings.atticLeaves, hatch = { leaves: [hx, hy, hw, hl], panel: [hx, hy + hl, hw, hd - hl] };
   /* the ground outside, seen from the ground floor (which is height 0 everywhere) */
   const ground = -H.heights.aboveGround;
-  return { H, W, D, T, ground, compass: compass(H.north.gardenFaces), site: H.site && site(H), levelIndex, windowRect, stairs, grids, openings, area, areas, rectOf, measure, roof };
+  return { H, W, D, T, ground, compass: compass(H.north.gardenFaces), site: H.site && site(H), levelIndex, windowRect, stairs, grids, openings, hatch, area, areas, rectOf, measure, roof };
 }
 /* true directions: gardenFaces is the bearing of the garden side, clockwise from north */
 const WINDS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];

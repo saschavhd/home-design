@@ -9,7 +9,7 @@ const $=i=>document.getElementById(i);
 const HOUSE=await loadHouse(),{H,W,D,T}=HOUSE,ST=H.heights.storey,DOOR=H.heights.door,RX=W-T,RZ=D-T;
 const rc=([x,z,w,d])=>[x,z,x+w,z+d],item=id=>H.furniture.find(f=>f.id==id);
 const STAIRS=HOUSE.stairs.map(s=>({base:s.base,r:s.rise,n:s.risers,pz:s.turn,end:s.start,tread:s.tread,k:s.straight}));
-const[SX0,SX1]=HOUSE.stairs[0].x,SZ=HOUSE.stairs[0].end,HE=H.openings.attic[1]+H.openings.attic[3];
+const[SX0,SX1]=HOUSE.stairs[0].x,SZ=HOUSE.stairs[0].end,HE=H.openings.attic[1]+H.openings.atticLeaves;/* HE: where the leaves of the hatch end */
 const ROOF=HOUSE.roof,TAN=ROOF.tan,RV=ROOF.vertical,EAVES=ROOF.eaves,PITCH=H.roof.pitch*Math.PI/180,{under,outer}=ROOF;
 /* ---------- state ---------- */
 const def={mode:'orbit',cut:0,month:5,time:16,ceil:H.heights.ceiling,sill:H.heights.sill,head:H.heights.windowTop,slide:true,furn:true,ext:false,bed:false,hatch:true,tt:true,gdoor:true,made:true,lines:true,future:false,p:null};
@@ -295,7 +295,9 @@ function tennis(f){const TT=rc(f.rect),cx=(TT[0]+TT[2])/2,cz=(TT[1]+TT[3])/2;obj
  for(const[x,z,r,m]of[[-.95,.35,.5,'accent'],[.98,-.3,-2.3,'dark2']]){const h=new THREE.Matrix4().makeTranslation(x,.77,z).multiply(new THREE.Matrix4().makeRotationY(r)),k=TF.m;TF.m=k.clone().multiply(h);cy(m,0,0,0,.078,.014,{s:32});rb('oakp',-.014,-.01,.07,.014,.012,.18,.006);TF.m=k}const b=new THREE.SphereGeometry(.02,18,14);b.translate(-.75,.782,.2);ps('ceramic',b)});
  solids.push([TT[0],EAVES,TT[1],TT[2],EAVES+.76,TT[3]]);const q=new THREE.PlaneGeometry(2.9,1.7);q.rotateX(-Math.PI/2);q.translate(cx,EAVES+.0085,cz);geom('tt','ao',q,false)}
 /* attic hatch: two narrow leaves, because one 1 m leaf would hit the sloping roof when it swings up */
-function hatch(){const m=(SX0+SX1)/2,z0=SZ+.006,z1=HE-.006;
+function hatch(){const m=(SX0+SX1)/2,z0=SZ+.006,z1=HE-.006,[a,b,c,d]=rc(HOUSE.hatch.panel);
+ /* the fixed panel beyond the leaves: thin, for headroom on the first steps */
+ box('a','white',a,EAVES-.05,b,c,EAVES+.003,d,{plain:1});
  for(const[a,b]of[[SX0+.005,m-.002],[m+.002,SX1-.005]]){box('hc','leaf',a,EAVES-.05,z0,b,EAVES+.003,z1,{plain:1});quad('hc','pvc',[a,EAVES+.0065,z1],[b,EAVES+.0065,z1],[b,EAVES+.0065,z0],[a,EAVES+.0065,z0],[0,1,0]);const x=a<m-.1?b-.09:a+.09;obj('hc',x,EAVES+.007,SZ+.35,0,()=>{cy('dark2',0,0,0,.035,.002,{s:28});ring('chrome',0,.002,0,.026,.003,'y')})}
  for(const x of[SX0-.03,SX1-.02])box('ho','leaf',x,EAVES+.004,z0,x+.05,EAVES+.5,z1);
  for(const x of[SX0-.03,SX1+.03])for(const z of[SZ+.6,HE-.56])box('ho','chrome2',x-.03,EAVES+.004,z,x+.03,EAVES+.02,z+.08,{plain:1})}

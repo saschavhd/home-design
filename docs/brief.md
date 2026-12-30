@@ -24,7 +24,7 @@ What we want, what is decided and what is still open. Sizes and positions are in
 
 ## Decisions
 - **Stairs:** both rise toward the garden, one above the other, so the attic stair arrives where the roof is high (v17). 15 steps of 19.3 cm, and 13 of 22.3 cm to the attic.
-- **Attic:** a hatch instead of railings, so the floor is free for a table tennis table. A window in each side wall and two roof windows on the garden slope (v18).
+- **Attic:** a hatch instead of railings, so the floor is free for a table tennis table. A window in each side wall and two roof windows on the garden slope (v18). The opening is longer toward the street, with a thin fixed panel where the roof is too low for the leaves to swing up (v20).
 - **Kitchen:** L-shaped units with the hob and hood on the storage wall, an island, and a large fridge-freezer between the kitchen window and the garden doors. Dark wood with a black worktop.
 - **Storage:** heat pump, electrical board, a separate freezer in the corner, pantry shelves.
 - **Bathroom:** a double shower with a 1.20 × 1.20 m slab, two 20 cm rain heads facing each other on 25 cm arms, both taps on the false wall. Corner hot tub, double basin.
@@ -38,7 +38,7 @@ What we want, what is decided and what is still open. Sizes and positions are in
 ## To confirm
 **Architect**
 - Floors of 0.40 m between a 2.50 m ceiling and the floor above: enough for the ducts and the shower slab? There are only 3 cm left under the maximum height.
-- Headroom at the start of the attic stair: 2.05 m in the middle, 1.83 m at the outer corner. A hatch about 35 cm longer toward the street would give more.
+- The opening in the attic floor is 2.71 m long and ends 0.39 m from the street wall: can the floor beams be interrupted there, and is 2.05 m of headroom on the first attic steps enough?
 - Height. The zoning plan measures the kroonlijst from the level of the adjoining public domain to the top of the vertical wall, in the middle of the wall. The public side lies between 7 cm below and 4 cm above the ground at the house. Ask at which point the public level is taken, and whether the wall counts as ending under an overhanging roof.
 - Safety glass or a guard at the street window above the first attic step.
 - What the rules require around an open attic hatch.

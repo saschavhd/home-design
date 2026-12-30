@@ -151,7 +151,7 @@ function floor(house, l, detail) {
 }
 
 function attic(house) {
-  const { H, W, D, T, roof } = house, p = pen(K, OX, OY), hatch = H.openings.attic, l = H.levels.length - 1;
+  const { H, W, D, T, roof } = house, p = pen(K, OX, OY), hatch = house.hatch.leaves, l = H.levels.length - 1;
   frame(p, house);
   p.rect([0, 0, W, D], { fill: WALL }); p.rect([T, T, W - 2 * T, D - 2 * T], { fill: '#d9d7d0' });
   const h = roof.headroomFrom(2); p.rect([T, h, W - 2 * T, D - 2 * h], { fill: '#fff' });
@@ -163,7 +163,7 @@ function attic(house) {
   for (const [a, b] of [...roof.windows, [W, W]]) { const y = (v0 + v1) / 2; p.line(from, y, a, y, { stroke: BLUE }); p.text((from + a) / 2, y - .13, `${(a - from).toFixed(2)}`, { s: 9, weight: 700, fill: BLUE, halo: 1 }); from = b; }
   const rw = H.roof.roofWindows; for (const [a, b] of roof.windows) { p.rect([a, v0, b - a, v1 - v0], { fill: GLASS, stroke: BLUE, 'fill-opacity': .8 }); p.text((a + b) / 2, (v0 + v1) / 2, `roof\nwindow\n${rw.width.toFixed(2)} ×\n${rw.length.toFixed(2)}`, { s: 9, weight: 400 }); }
   furniture(p, house, H.levels[l].id);
-  const s = house.stairs[1]; p.rect(hatch, { fill: '#efe3d2', stroke: '#a5835a' }); p.line(hatch[0] + hatch[2] / 2, hatch[1], hatch[0] + hatch[2] / 2, hatch[1] + hatch[3], { stroke: '#a5835a' });
+  const s = house.stairs[1]; p.rect(house.hatch.panel, { fill: '#f6efe4', stroke: '#a5835a', 'stroke-dasharray': '3 2' }); p.text(hatch[0] + hatch[2] / 2, hatch[1] + hatch[3] + house.hatch.panel[3] / 2 + .04, 'fixed panel', { s: 8, halo: 1 }); p.rect(hatch, { fill: '#efe3d2', stroke: '#a5835a' }); p.line(hatch[0] + hatch[2] / 2, hatch[1], hatch[0] + hatch[2] / 2, hatch[1] + hatch[3], { stroke: '#a5835a' });
   p.text(hatch[0] + hatch[2] / 2, hatch[1] + hatch[3] / 2, `hatch ${size(hatch)}`, { s: 10, vertical: 1, halo: 1 });
   p.text(hatch[0] + hatch[2] + .1, s.end + .22, `◀ stair arrives here,\n${(roof.under(s.end) - roof.eaves).toFixed(2)} m headroom`, { s: 9, fill: BLUE, halo: 1, anchor: 'start' });
   for (const t of H.levels[l].labels) p.text(t.at[0], t.at[1] + .3, [[t.text], [`${((W - 2 * T) * (D - 2 * h)).toFixed(1)} m² with 2 m headroom or more`, 10, 400, GREY]], { halo: 1 });
