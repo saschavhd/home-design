@@ -174,9 +174,10 @@ function attic(house) {
 function section(house) {
   const { H, D, T, roof } = house, st = H.heights.storey, slab = st - H.heights.ceiling, top = roof.outer(D / 2), k = 52, p = pen(k, 90, 50);
   const x = y => D - y, z = h => top - h, box = (y0, y1, h0, h1, o) => p.rect([x(Math.max(y0, y1)), z(h1), Math.abs(y1 - y0), h1 - h0], o), dark = { fill: WALL, stroke: WALL, 'stroke-width': .8 };
-  p.rect([-.6, z(0), D + 1.2, .3], { fill: '#d9d9d4' });
+  p.rect([-.6, z(house.ground), D + 1.2, .3], { fill: '#d9d9d4' });
   /* street and garden walls, with the windows at the cut */
-  for (const y of [0, D - T]) box(y, y + T, 0, roof.eaves, dark);
+  for (const y of [0, D - T]) box(y, y + T, house.ground, roof.eaves, dark);
+  box(T, D - T, house.ground, 0, { fill: '#c9c8c2' });
   const cut = (house.stairs[0].x[0] + house.stairs[0].x[1]) / 2;
   H.levels.forEach((L, l) => { for (const w of L.windows || []) { if (!['garden', 'street'].includes(w.wall) || cut < w.from || cut > w.from + w.width) continue; const y = w.wall === 'garden' ? 0 : D - T; box(y, y + T, l * st + (w.toFloor ? 0 : H.heights.sill), l * st + H.heights.windowTop, { fill: GLASS, stroke: BLUE }); } });
   p.poly([[x(D), z(roof.eaves)], [x(D / 2), z(top)], [x(0), z(roof.eaves)], [x(0), z(roof.under(0))], [x(D / 2), z(roof.under(D / 2))], [x(D), z(roof.under(D))]], dark);
@@ -195,7 +196,8 @@ function section(house) {
   p.text(x(4.85), z(1.05), 'WC', { s: 10, weight: 600 }); p.text(x(6.2), z(roof.eaves + .16), 'hatch', { s: 10, weight: 600, fill: '#8a5a24' });
   p.text(x(1.2), z(roof.outer(1.2) + .55), 'roof window', { s: 10, weight: 400, fill: BLUE, anchor: 'start' });
   p.text(0, z(-.55), 'STREET', { s: 11, weight: 700, anchor: 'start' }); p.text(D, z(-.55), 'GARDEN', { s: 11, weight: 700, anchor: 'end' });
-  for (const [h, t] of [[0, 'ground floor ±0.00'], [st, `first floor +${st.toFixed(2)} m`], [roof.eaves, `kroonlijst +${roof.eaves.toFixed(2)} m`], [top, `nok +${top.toFixed(2)} m`]]) { p.line(D + .05, z(h), D + .7, z(h), {}); p.text(D + .75, z(h), t, { s: 11, weight: 400, fill: GREY, anchor: 'start' }); }
+  for (const [h, t] of [[0, 'ground floor ±0.00'], [st, `first floor +${st.toFixed(2)} m`], [roof.eaves, `kroonlijst +${roof.eaves.toFixed(2)} m\n(${(roof.eaves - house.ground).toFixed(2)} m above the ground)`], [top, `nok +${top.toFixed(2)} m`]]) { p.line(D + .05, z(h), D + .7, z(h), {}); p.text(D + .75, z(h), t, { s: 11, weight: 400, fill: GREY, anchor: 'start' }); }
+  p.text(D + .75, z(house.ground - .25), `ground −${(-house.ground).toFixed(2)} m`, { s: 11, weight: 400, fill: GREY, anchor: 'start' });
   return wrap(90 + (D + .7) * k + 170, 50 + (top + .9) * k, `${H.version} Section through the stairs`, p);
 }
 

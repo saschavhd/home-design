@@ -32,8 +32,11 @@ if (house.site) {
   for (const [k, v] of Object.entries(house.site.gaps)) if (/left|right/.test(k) && v < z.toSides - .01) fail(`the house stands ${v.toFixed(2)} m from the boundary (${k}), less than ${z.toSides.toFixed(2)} m`);
   /* the building rules of the subdivision that can be read from house.json */
   const r = H.site.rules, m2 = q => q[2] * q[3], im = H.site.imagined, roof = house.roof, [e, f, g, h] = corners(im.terrace), out = Math.max(0, m2(im.terrace) - Math.max(0, Math.min(g, z.rect[0] + z.rect[2]) - Math.max(e, z.rect[0])) * Math.max(0, Math.min(h, z.rect[1] + z.rect[3]) - Math.max(f, z.oneStorey[1])));
-  if (roof.eaves > r.eaves + .001) fail(`kroonlijst ${roof.eaves.toFixed(2)} m, the rules allow ${r.eaves.toFixed(2)} m`);
-  if (roof.outer(D / 2) > r.ridge) fail(`ridge ${roof.outer(D / 2).toFixed(2)} m, the rules allow ${r.ridge.toFixed(2)} m`);
+  /* the kroonlijst counts from the public street side: publicLevel is the lowest level measured there, against the ground at the house */
+  const eaves = roof.eaves + H.heights.aboveGround - r.publicLevel;
+  if (eaves > r.eaves + .001) fail(`kroonlijst ${eaves.toFixed(2)} m above the street side, the rules allow ${r.eaves.toFixed(2)} m`);
+  if (H.heights.aboveGround > r.floorAboveGround) fail(`ground floor ${H.heights.aboveGround.toFixed(2)} m above the ground, the rules allow ${r.floorAboveGround.toFixed(2)} m`);
+  if (roof.outer(D / 2) + H.heights.aboveGround - r.publicLevel > r.ridge) fail(`ridge ${roof.outer(D / 2).toFixed(2)} m, the rules allow ${r.ridge.toFixed(2)} m`);
   if (H.roof.pitch > r.pitch) fail(`roof slope ${H.roof.pitch}°, the rules allow ${r.pitch}°`);
   if (out > r.terrace) fail(`terrace outside the building zone ${out.toFixed(1)} m², the rules allow ${r.terrace} m²`);
   if (m2(im.path) > r.pathShare * house.site.area) fail(`garden paths ${m2(im.path).toFixed(1)} m², the rules allow ${(r.pathShare * house.site.area).toFixed(1)} m²`);

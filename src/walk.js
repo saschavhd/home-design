@@ -29,7 +29,7 @@ const pvc=tex(g=>{let q=5;const rnd=()=>(q=q*16807%2147483647)/2147483647;for(le
  for(let n=0;n<26;n++){const u=x+2+rnd()*60;g.fillStyle=rnd()>.5?'rgba(112,82,52,.07)':'rgba(205,172,132,.07)';g.fillRect(u,0,.8+rnd()*2,512)}
  g.fillStyle='rgba(92,66,42,.5)';g.fillRect(x,o,64,1.5);g.fillRect(x,0,1.2,512)}},1.44);
 const L=(c,o={})=>new THREE.MeshLambertMaterial({color:c,...o});
-const M={wall:L('#f4f1ea'),ext:L('#c9a58c'),pvc:L('#fff',{map:pvc}),roof:L('#565b60'),frame:L('#33393d'),oak:L('#b98d5b'),white:L('#fbfaf7'),dark:L('#3b4246'),cloth:L('#6f8791'),linen:L('#e9e4d8'),blanket:L('#a65a45'),steel:L('#aab2b6'),water:L('#9ccbd8'),leaf:L('#9c7248'),
+const M={wall:L('#f4f1ea'),plinth:L('#8d8983'),ext:L('#c9a58c'),pvc:L('#fff',{map:pvc}),roof:L('#565b60'),frame:L('#33393d'),oak:L('#b98d5b'),white:L('#fbfaf7'),dark:L('#3b4246'),cloth:L('#6f8791'),linen:L('#e9e4d8'),blanket:L('#a65a45'),steel:L('#aab2b6'),water:L('#9ccbd8'),leaf:L('#9c7248'),
  glass:new THREE.MeshLambertMaterial({color:'#cfe6ee',transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide}),line:new THREE.LineBasicMaterial({color:'#5e6263',transparent:true,opacity:.55})};
 {const env=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
 const P=(c,ro,me=0,e=.5,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:ro,metalness:me,envMap:env,envMapIntensity:e,...o});
@@ -56,7 +56,7 @@ Object.assign(M,{floor:P('#ffffff',.62,0,.12,{map:floorT}),ash:P('#ffffff',.55,0
  stone:P('#3a3d3f',.32,0,.5,{map:speck}),stone2:P('#e8e5df',.3,0,.5,{map:speck}),slab:P('#c8c5be',.6,0,.3,{map:speck}),oakp:P('#c7a071',.55,0,.35,{map:grain}),cloth:cl('#7d939b'),cloth2:cl('#8b8579'),linen2:cl('#f1ece1'),accent:cl('#b5563d'),duvet:cl('#b98a72'),duvet2:cl('#7f9fae'),duvet3:cl('#a9b08a'),towel:cl('#d8c7b2'),basket:cl('#b3926a'),card:P('#c3a27c',.9,0,.2),rug:P('#fff',1,0,.2,{map:rug}),
  jar1:P('#c98b3a',.3,0,.5),jar2:P('#8f3b2a',.3,0,.5),jar3:P('#7f8b4a',.3,0,.5),apple:P('#b03a2c',.35,0,.5),bottle:P('#2f4a35',.12,0,.7),stem:P('#5d7046',.8),leafg:P('#6f8757',.8),mirror:P('#cfdde2',.18,.25,.9,{emissive:'#7f9097',emissiveIntensity:.35}),
  lamp:P('#fff3d8',.5,0,.3,{emissive:'#ffe2a8',emissiveIntensity:.9}),ttop:P('#1f5a86',.5,0,.35),line2:P('#f6f6f2',.6),net:P('#ffffff',.9,0,.3,{map:net,transparent:true,side:THREE.DoubleSide}),ao:new THREE.MeshBasicMaterial({map:ao,transparent:true,depthWrite:false,toneMapped:false})});}
-const SITE=buildSite(HOUSE);scene.add(SITE.group);scene.fog=new THREE.Fog('#c9dbe6',110,310);
+const SITE=buildSite(HOUSE),GROUND=HOUSE.ground;SITE.group.position.y=GROUND;scene.add(SITE.group);scene.fog=new THREE.Fog('#c9dbe6',110,310);
 /* ---------- geometry collector ---------- */
 let bag,G,solids,cells;
 const put=(g,m,pos,nor,uv)=>{const k=g+'|'+m,b=bag[k]??={p:[],n:[],u:[]};b.p.push(...pos);b.n.push(...nor);b.u.push(...uv)};
@@ -300,7 +300,7 @@ function hatch(){const m=(SX0+SX1)/2,z0=SZ+.006,z1=HE-.006;
  for(const x of[SX0-.03,SX1-.02])box('ho','leaf',x,EAVES+.004,z0,x+.05,EAVES+.5,z1);
  for(const x of[SX0-.03,SX1+.03])for(const z of[SZ+.6,HE-.56])box('ho','chrome2',x-.03,EAVES+.004,z,x+.03,EAVES+.02,z+.08,{plain:1})}
 function build(){if(G){scene.remove(G);G.traverse(o=>o.geometry?.dispose())}
- bag={};solids=[];cells=[];level(0);level(1);stairs();attic();hatch();if(S.furn)furniture();swings();for(const f of H.furniture)if(f.type=='table-tennis'&&S.tt)tennis(f);
+ bag={};solids=[];cells=[];box('w0','plinth',0,GROUND-.06,0,W,-.001,D,{plain:1});level(0);level(1);stairs();attic();hatch();if(S.furn)furniture();swings();for(const f of H.furniture)if(f.type=='table-tennis'&&S.tt)tennis(f);
  G=new THREE.Group();const sub={};
  for(const k in bag){const[g,m]=k.split('|'),b=bag[k],ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));
   let o;if(m=='line')o=new THREE.LineSegments(ge,M.line);else{ge.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3));ge.setAttribute('uv',new THREE.Float32BufferAttribute(b.u,2));o=new THREE.Mesh(ge,M[m]);o.castShadow=!['glass','ao','rug','net'].includes(m);o.receiveShadow=true;if(m=='glass')o.renderOrder=2;if(m=='ao')o.renderOrder=1}
@@ -329,7 +329,7 @@ function light(){const p=sunpos(S.month,S.time),[x,z]=HOUSE.compass.toPlan(p.e,p
 /* ---------- walking ---------- */
 const P={x:7.32,z:7.32,y:0,ey:1.65,yaw:.35,pitch:-.05};let dirty=true;
 function stairH(s,x,z){if(x<SX0||x>SX1||z<SZ||z>s.end)return null;if(z<s.pz)return s.base+s.r*(4.5+(s.pz-z)/s.tread);return s.base+s.r*(.5+4*Math.atan2(x-SX0,z-s.pz)/(Math.PI/2))}
-function floorAt(x,z,y){const c=[0],inn=x>T&&x<RX&&z>T&&z<RZ,inX=x>SX0&&x<SX1;
+function floorAt(x,z,y){const c=[x>0&&x<W&&z>0&&z<D?0:GROUND],inn=x>T&&x<RX&&z>T&&z<RZ,inX=x>SX0&&x<SX1;
  if(inn&&!(inX&&z>SZ))c.push(ST);if(inn&&(S.hatch||!(inX&&z>SZ&&z<HE)))c.push(EAVES);
  const st=STAIRS.map(s=>stairH(s,x,z)).filter(h=>h!=null);let best=-9;for(const h of[...c,...st])if(h<=y+.45&&h>best)best=h;
  if(st.some(h=>h>y+.45&&h<y+1.7))return null;return best<y-.6?null:best}
@@ -339,7 +339,7 @@ function step(dx,dz){for(const[a,b]of[[dx,dz],[dx,0],[0,dz]]){if(!a&&!b)continue
 const onHatch=()=>P.x>SX0-.15&&P.x<SX1+.15&&P.z>SZ-.15&&P.z<HE+.15;
 function setHatch(c){if(!c&&P.y>EAVES-.05&&onHatch())place(4.3,5.3,2);if(c&&P.y>ST+1&&P.y<EAVES-.05)return;S.hatch=c;sync();show()}
 const lev=()=>P.y>EAVES-.6?2:P.y>ST-.6?1:0;
-function place(x,z,l,yaw){const y=l*ST;let best;for(let r=0;r<1.6&&!best;r+=.08)for(let a=0;a<12;a++){const u=x+r*Math.cos(a*Math.PI/6),v=z+r*Math.sin(a*Math.PI/6);if(ok(u,v,y)===y){best=[u,v];break}}
+function place(x,z,l,yaw){const y=l?l*ST:x>0&&x<W&&z>0&&z<D?0:GROUND;let best;for(let r=0;r<1.6&&!best;r+=.08)for(let a=0;a<12;a++){const u=x+r*Math.cos(a*Math.PI/6),v=z+r*Math.sin(a*Math.PI/6);if(ok(u,v,y)===y){best=[u,v];break}}
  if(!best)return;[P.x,P.z]=best;P.y=y;P.ey=y+1.65;if(yaw!=null){P.yaw=yaw;P.pitch=-.06}mode('walk')}
 const GO=H.visits.map(v=>[v.name,...v.at,HOUSE.levelIndex(v.level),v.look]);
 $('goto').innerHTML='<option value="">Choose a room</option>'+GO.map((g,i)=>`<option value="${i}">${g[0]}</option>`).join('');
@@ -357,7 +357,7 @@ sk.onpointerdown=e=>{sk.setPointerCapture(e.pointerId);jm(e)};sk.onpointermove=e
 /* ---------- plan inset ---------- */
 const mc=$('mini'),mg=mc.getContext('2d'),K=40,ox=12,oz=12;
 function roomAt(){const l=lev();if(l==2)return['Attic',`${(under(P.z)-EAVES).toFixed(2)} m headroom here`];if(P.x<T||P.x>RX||P.z<T||P.z>RZ)return SITE.where(P.x,P.z);
- const c=cells[l],i=c.xs.findLastIndex(v=>v<=P.x),k=c.zs.findLastIndex(v=>v<=P.z),o=c.c[i]?.[k];if(o?.open&&P.y%ST>.1)return['Stairs',`${STAIRS[l].n} risers of ${Math.round(STAIRS[l].r*100)} cm`];
+ const c=cells[l],i=c.xs.findLastIndex(v=>v<=P.x),k=c.zs.findLastIndex(v=>v<=P.z),o=c.c[i]?.[k];if(o?.open&&P.y%ST>.1)return['Stairs',`${STAIRS[l].n} risers of ${(STAIRS[l].r*100).toFixed(1)} cm`];
  return o?.room?[o.room.name,`${HOUSE.area(l,o.room.name).toFixed(1)} m²${o.room.note?' '+o.room.note:''}, ceiling ${S.ceil.toFixed(2)} m`]:null}
 let last='';
 /* outside, the inset shows the plot and the street instead of one floor */

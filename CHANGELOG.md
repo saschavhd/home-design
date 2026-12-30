@@ -2,12 +2,13 @@
 
 ## v20-plot
 
-Draft, built on top of the v19-floors draft. The house itself does not change.
+Draft, built on top of the v19-floors draft. The rooms do not change; the storeys become 10 cm lower.
 
 - **Plot:** Lot 3 at its real size, with the building zone and the house on the front line of that zone, 3.00 m from both side boundaries.
 - **North:** the garden faces 63° (east-north-east) instead of the 45° assumed so far, so the sun in 3D and the sun labels on the plans changed.
 - **Surroundings:** street, bike path, hedges, fences, the neighbours' houses, Lots 1 and 2 and the land behind. All from the subdivision plan.
 - **Driveway:** 4.00 m wide on the left, from the road to the front wall, with an opening in the street hedge.
+- **Heights:** storeys of 2.90 m instead of 3.00 m, ceilings of 2.50 m instead of 2.60 m, and the ground floor 10 cm above the ground. The kroonlijst stays under 6 m, measured from the public street side as the zoning plan asks. Steps of 19.3 cm to the first floor and 22.3 cm to the attic.
 - **Rules:** the subdivision rules are under `site.rules`, and `npm run check` tests the house against them.
 - **Imagined:** terrace, front path, trees, shrubs, and possible houses on Lots 1 and 2. Kept apart from the plan, and each can be switched off in 3D.
 - **3D:** the garden doors are open, so you can walk through the garden and to the street.

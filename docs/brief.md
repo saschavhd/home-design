@@ -9,7 +9,7 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - The plot is Lot 3 of the subdivision, 847 m². The front wall stands on the front line of the building zone, 10 m from the street boundary. The zone is 10 m wide, so the house has no room to move sideways, and 12 m deep for two storeys plus 3 m for one storey.
 - Subdivision rules: at most 2 storeys, kroonlijst 6 m (so not the 6.5 m considered earlier), ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground. The city's zoning plan (RUP) comes first where the two differ. Its text has been read (v20) and the city told us our requirements fit it.
 - A garage, if ever wanted, has to be part of the house (zoning plan). Outbuildings stand behind it. Along the street and the boundaries only native plants.
-- Kroonlijst 6.00 m, ridge parallel to the street. Roof slope assumed to be 40°, and at least that is advisable.
+- Kroonlijst 5.90 m above the ground, ridge parallel to the street. Roof slope assumed to be 40°, and at least that is advisable.
 
 ## Rules
 - The parents' bedroom and the bathroom face the garden.
@@ -23,7 +23,7 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - Avoid L-shaped leftovers and lost space.
 
 ## Decisions
-- **Stairs:** both rise toward the garden, one above the other, so the attic stair arrives where the roof is high (v17). 15 steps of 20 cm, and 13 of 23 cm to the attic.
+- **Stairs:** both rise toward the garden, one above the other, so the attic stair arrives where the roof is high (v17). 15 steps of 19.3 cm, and 13 of 22.3 cm to the attic.
 - **Attic:** a hatch instead of railings, so the floor is free for a table tennis table. A window in each side wall and two roof windows on the garden slope (v18).
 - **Kitchen:** L-shaped units with the hob and hood on the storage wall, an island, and a large fridge-freezer between the kitchen window and the garden doors. Dark wood with a black worktop.
 - **Storage:** heat pump, electrical board, a separate freezer in the corner, pantry shelves.
@@ -32,12 +32,14 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - **Furniture:** IKEA ÅLHULT table with GRÖNSTA chairs, Maisons du Monde Times Square sofa bed.
 - **Floors:** the same dark 60 × 60 cm tile in every tiled room, hall included, and on the false wall in the shower. Click PVC in the office, bedrooms, landing, corridor and attic, a bit darker and more even than before (v19).
 - **Driveway:** 4 m wide on the left side, seen from the street, from the road to the house, with an opening in the hedge, made on request and at most 4 m wide. Permeable or with wide joints (rule) (v20).
+- **Heights:** 2.90 m per storey, ceilings of 2.50 m, ground floor 10 cm above the ground. That puts the kroonlijst at 5.97 m above the lowest level measured on the street side, where 6 m is the maximum (v20).
 - **Ventilation:** system D. The ducts run between the floors.
 
 ## To confirm
 **Architect**
-- Floor-to-floor height. 3.00 m is assumed. The 3.10 m on the ground floor that would leave more room for ducts puts the kroonlijst at 6.10 m, above the maximum of 6 m.
-- Height. The zoning plan measures the kroonlijst from the level of the adjoining public domain to the top of the vertical wall, in the middle of the wall. The public side lies between 7 cm below and 4 cm above the ground at the house. The house is drawn with 6.00 m above a floor level with the ground, so raising the floor means lower storeys. Proposed, not decided: floor 10 cm up and 2.90 m per storey. Ask at which point the public level is taken, and whether the wall counts as ending under an overhanging roof.
+- Floors of 0.40 m between a 2.50 m ceiling and the floor above: enough for the ducts and the shower slab? There are only 3 cm left under the maximum height.
+- Headroom at the start of the attic stair: 2.05 m in the middle, 1.83 m at the outer corner. A hatch about 35 cm longer toward the street would give more.
+- Height. The zoning plan measures the kroonlijst from the level of the adjoining public domain to the top of the vertical wall, in the middle of the wall. The public side lies between 7 cm below and 4 cm above the ground at the house. Ask at which point the public level is taken, and whether the wall counts as ending under an overhanging roof.
 - Safety glass or a guard at the street window above the first attic step.
 - What the rules require around an open attic hatch.
 - Side walls stand 3.00 m from both boundaries, exactly the edge of the building zone. May cladding, gutters and roof edges stick out of it?

@@ -68,7 +68,9 @@ export function prepare(H) {
     windowY: [rw.from, rw.from + rw.length * cos],
     side: [D / 2 - H.roof.sideWindows.width / 2, D / 2 + H.roof.sideWindows.width / 2],
   };
-  return { H, W, D, T, compass: compass(H.north.gardenFaces), site: H.site && site(H), levelIndex, windowRect, stairs, grids, openings, area, areas, rectOf, measure, roof };
+  /* the ground outside, seen from the ground floor (which is height 0 everywhere) */
+  const ground = -H.heights.aboveGround;
+  return { H, W, D, T, ground, compass: compass(H.north.gardenFaces), site: H.site && site(H), levelIndex, windowRect, stairs, grids, openings, area, areas, rectOf, measure, roof };
 }
 /* true directions: gardenFaces is the bearing of the garden side, clockwise from north */
 const WINDS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
