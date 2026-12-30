@@ -1,0 +1,56 @@
+# Brief
+
+What we want, what is decided and what is still open. Sizes and positions are in `house.json`; this file explains why. It is the v13 brief, brought up to date with the decisions made since.
+
+## Site and building
+- New build in Belgium, free-standing, 10.00 × 8.50 m outside. Ground floor, first floor and an accessible attic.
+- Exterior walls about 0.40 m, interior walls 0.10 to 0.12 m.
+- In the drawings the street is at the bottom and the garden at the top. North is at the top-left corner, so the garden faces north-east, the street south-west and the right side south-east.
+- Kroonlijst 6.0 to 6.5 m, ridge parallel to the street. Roof slope assumed to be 40°, and at least that is advisable.
+
+## Rules
+- The parents' bedroom and the bathroom face the garden.
+- Bathroom, WC and laundry are grouped together.
+- The children's rooms are about equal (1 to 2 m² of difference is fine).
+- Toilets about 1.20 × 1.00 m. The one under the stairs is 1.50 m long, so the door fits.
+- Office about 9 m² (10.7 m² since v12).
+- No therapy room, no cloakroom, no linen cupboard.
+- The front door lines up with the door from the hall to the living area.
+- Light from the street side reaches the living area.
+- Avoid L-shaped leftovers and lost space.
+
+## Decisions
+- **Stairs:** both rise toward the garden, one above the other, so the attic stair arrives where the roof is high (v17). 15 steps of 20 cm, and 13 of 23 cm to the attic.
+- **Attic:** a hatch instead of railings, so the floor is free for a table tennis table. A window in each side wall and two roof windows on the garden slope (v18).
+- **Kitchen:** L-shaped units with the hob and hood on the storage wall, an island, and a large fridge-freezer between the kitchen window and the garden doors. Dark wood with a black worktop.
+- **Storage:** heat pump, electrical board, a separate freezer in the corner, pantry shelves.
+- **Bathroom:** a double shower with a 1.20 × 1.20 m slab, two 20 cm rain heads facing each other on 25 cm arms, both taps on the false wall. Corner hot tub, double basin.
+- **Laundry:** dryer on top of the washer, with a cupboard beside it.
+- **Furniture:** IKEA ÅLHULT table with GRÖNSTA chairs, Maisons du Monde Times Square sofa bed.
+- **Ventilation:** system D. The ducts run between the floors.
+
+## To confirm
+**Architect**
+- Floor-to-floor height. 3.00 m is assumed; 3.10 m on the ground floor leaves more room for ducts.
+- Kroonlijst height, where it is measured from, and the allowed roof slope.
+- Safety glass or a guard at the street window above the first attic step.
+- What the rules require around an open attic hatch.
+- Distance from the side windows to the neighbour's boundary (generally 1.90 m).
+- Floor depth under the shower slab (about 10 cm).
+
+**Engineer**
+- The beam over the opening between dining and sitting.
+- The hot tub: 400 to 450 kg when in use.
+- The wall between parents and landing, 0.6 m off the wall below.
+
+**Installer**
+- Hot-water tank of 250 to 300 litres, and whether it fits in the storage room.
+- Ventilation unit in the attic.
+- Hood: recirculating, or a duct of about 2.3 m through the storage room.
+
+**Ourselves**
+- Office door on the hall, or on the living area as first planned?
+- Sitting area fully open to the dining area, or a partial wall or sliding doors?
+- The same dark tile in the hall as in the living area?
+- Real chaise width of the sofa (0.95 m is estimated from photos), and whether its parts fit through the doors.
+- Outdoor sun shading on the street side, and sound insulation between the WC and the sitting area.

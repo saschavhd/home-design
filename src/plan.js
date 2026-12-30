@@ -1,0 +1,205 @@
+/* Draws the 2D plans as SVG text from the prepared house. No browser needed, so scripts/build.mjs uses it too. */
+import { size } from './house.js';
+const INK = '#1d1d1f', GREY = '#4a4a4f', LINE = '#77777d', WALL = '#2b2b2e', BLUE = '#2f6fb5', GLASS = '#bfe0f7', SUN = '#8a4b00';
+const n = v => +v.toFixed(1), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const attrs = o => Object.entries(o).map(([k, v]) => v == null ? '' : ` ${k}="${v}"`).join('');
+
+export const VIEWS = [['ground', 'Ground floor'], ['first', 'First floor'], ['attic', 'Attic'], ['section', 'Section'], ['bathroom', 'Bathroom']];
+
+function pen(k, ox, oy) {
+  const X = x => n(ox + x * k), Y = y => n(oy + y * k), out = [];
+  const add = s => { out.push(s); };
+  const rect = ([x, y, w, d], o) => add(`<rect x="${X(x)}" y="${Y(y)}" width="${n(w * k)}" height="${n(d * k)}"${attrs(o)}/>`);
+  const line = (x1, y1, x2, y2, o) => add(`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}"${attrs({ stroke: LINE, ...o })}/>`);
+  const poly = (pts, o) => add(`<polygon points="${pts.map(p => `${X(p[0])},${Y(p[1])}`).join(' ')}"${attrs(o)}/>`);
+  const circle = (x, y, r, o) => add(`<circle cx="${X(x)}" cy="${Y(y)}" r="${n(r * k)}"${attrs(o)}/>`);
+  /* lines of text centred on a point; a line is a string or [string, size, weight, colour] */
+  const text = (x, y, lines, o = {}) => {
+    const { s = 13, weight = 600, fill = INK, vertical, halo, anchor = 'middle' } = o;
+    const L = [].concat(typeof lines === 'string' ? lines.split('\n') : lines).map(l => Array.isArray(l) ? l : [l]);
+    const hs = L.map(l => (l[1] || s) * 1.25), H = hs.reduce((a, b) => a + b, 0); let t = -H / 2;
+    const spans = L.map((l, i) => { const b = t + hs[i] / 2 + (l[1] || s) * .35; t += hs[i]; return `<text x="0" y="${n(b)}"${attrs({ 'font-size': l[1] || s, 'font-weight': l[2] || weight, fill: l[3] || fill })}>${esc(l[0])}</text>`; });
+    add(`<g transform="translate(${X(x)} ${Y(y)})${vertical ? ' rotate(90)' : ''}" text-anchor="${anchor}"${halo ? ' paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"' : ''}>${spans.join('')}</g>`);
+  };
+  return { X, Y, k, add, rect, line, poly, circle, text, out };
+}
+const wrap = (w, h, title, p, box) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${(box || [0, 0, w, h]).map(n).join(' ')}" width="${n(w)}" height="${n(h)}" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="${esc(title)}">\n<rect x="${n(box ? box[0] : 0)}" y="${n(box ? box[1] : 0)}" width="${n(w)}" height="${n(h)}" fill="#fbfbfa"/>\n${p.out.join('\n')}\n</svg>\n`;
+
+/* the label of a piece of furniture, turned a quarter when that is the way it fits */
+function boxLabel(p, r, label, s = 9) {
+  if (!label) return;
+  const L = label.replace('{size}', size(r)).split('\n'), long = Math.max(...L.map(l => l.length)) * s * .54, w = r[2] * p.k, d = r[3] * p.k;
+  p.text(r[0] + r[2] / 2, r[1] + r[3] / 2, L, { s, weight: 400, fill: GREY, vertical: long > w - 2 && d > w });
+}
+const dash = { fill: '#fafafa', stroke: LINE, 'stroke-dasharray': '3 2' };
+/* pieces that are more than a dashed box */
+const SHAPES = {
+  kitchen(p, f) {
+    const [g, s] = [f.garden, f.side]; p.poly([[g[0], g[1]], [g[0] + g[2], g[1]], [g[0] + g[2], g[1] + g[3]], [s[0] + s[2], g[1] + g[3]], [s[0] + s[2], s[1] + s[3]], [g[0], s[1] + s[3]]], dash);
+    p.rect(f.sink, { fill: '#fff', stroke: LINE, rx: 3 }); p.rect(f.hob, { fill: '#fff', stroke: GREY, rx: 3 });
+    p.text(f.hob[0] + f.hob[2] / 2, f.hob[1] + f.hob[3] / 2, 'hob', { s: 9, weight: 400 }); p.text(f.sink[0] + f.sink[2] / 2, f.sink[1] + f.sink[3] / 2, 'sink', { s: 9, weight: 400 });
+    p.text((g[0] + f.sink[0]) / 2, g[1] + g[3] / 2, `worktop\n${g[2].toFixed(2)} m`, { s: 9, weight: 400, fill: GREY });
+  },
+  fridge(p, f) { p.rect(f.reserve, { fill: 'none', stroke: LINE, 'stroke-dasharray': '3 2' }); p.rect(f.rect, { fill: '#dfe9f2', stroke: INK, 'stroke-width': 1.5 }); p.text(f.rect[0] + f.rect[2] / 2, f.rect[1] + f.rect[3] / 2, f.label, { s: 9 }); },
+  dining(p, f) {
+    const [x, y, w, d] = f.rect, c = (cx, cy) => p.rect([cx - .24, cy - .24, .48, .48], { ...dash, rx: 5 });
+    for (const q of [-.34, .34]) { c(x - .15, y + d / 2 + q); c(x + w + .15, y + d / 2 + q); } c(x + w / 2, y - .15); c(x + w / 2, y + d + .15);
+    const e = (f.extended - d) / 2; p.rect([x, y - e, w, f.extended], { fill: 'none', stroke: LINE, 'stroke-dasharray': '1 3' });
+    p.rect(f.rect, { ...dash, fill: '#fff' }); boxLabel(p, f.rect, f.label);
+  },
+  sofa(p, f) {
+    const [x, y, w, d] = f.rect, c = f.chaise, b = .92; /* U shape, back against the right side */
+    p.poly([[x, y], [x + w, y], [x + w, y + d], [x, y + d], [x, y + d - c], [x + w - b, y + d - c], [x + w - b, y + c], [x, y + c]], dash);
+    boxLabel(p, [x + w - b, y + c, b, d - 2 * c].map((v, i) => i === 1 ? y : i === 3 ? d : v), f.label.replace('{size}', size(f.rect)));
+  },
+  'coffee-table'(p, f) { const [x, y, w] = f.rect; p.circle(x + w / 2, y + w / 2, w / 2, dash); },
+  rug(p, f) { p.rect(f.rect, { fill: '#f6f3ec', stroke: '#ddd5c6' }); },
+  'corner-tub'(p, f) { const [x, y, w, d] = f.rect, e = f.straight; p.poly([[x, y], [x + w, y], [x + w, y + e], [x + e, y + d], [x, y + d]], { ...dash, fill: p.detail ? '#ece6f3' : '#fafafa' }); p.text(x + w * .42, y + d * .42, f.label.replace('{size}', size(f.rect)), { s: p.detail ? 11 : 9, weight: 400, fill: GREY }); },
+  'false-wall'(p, f) { p.rect(f.rect, { fill: '#c9c9ce' }); },
+  shower(p, f) {
+    const [x, y, w, d] = f.rect; p.rect(f.rect, p.detail ? { fill: '#dcebf5', stroke: BLUE } : dash);
+    p.rect([x, y - .03, f.glass, .04], { fill: BLUE });
+    if (!p.detail) return boxLabel(p, f.rect, f.label);
+    p.rect([x + .04, y + d - .09, w - .08, .06], { fill: '#7d8a96' });
+    for (const t of f.taps) p.rect([x, y + t - .06, .05, .12], { fill: INK });
+    for (const [a, b] of f.heads) { const L = a < w / 2; p.rect(L ? [x, y + b - .02, a, .04] : [x + a, y + b - .02, w - a, .04], { fill: BLUE }); p.circle(x + a, y + b, .1, { fill: BLUE }); }
+    const [a, b] = f.heads; p.text(x + w / 2, y + a[1] - .2, `${(b[0] - a[0]).toFixed(2)} m`, { s: 11, weight: 700, fill: BLUE });
+    p.text(x + f.glass + (w - f.glass) / 2, y - .12, `${(w - f.glass).toFixed(2)} m`, { s: 11, weight: 700, fill: BLUE });
+    p.text(x + w / 2, y + .97, `slab ${size(f.rect)}`, { s: 11, weight: 400, fill: GREY });
+  },
+  toilet(p, f) { const [x, y, w, d] = f.rect, v = f.front === 's' || f.front === 'n'; p.rect(f.rect, { ...dash, rx: 3 }); p.add(`<ellipse cx="${p.X(x + w / 2)}" cy="${p.Y(y + d / 2 + (f.front === 's' ? .08 : 0))}" rx="${n((v ? .13 : .18) * p.k)}" ry="${n((v ? .17 : .13) * p.k)}" fill="none" stroke="${LINE}"/>`); },
+  'table-tennis'(p, f) { const [x, y, w, d] = f.rect; p.rect(f.rect, { fill: '#e3edf5', stroke: LINE, 'stroke-dasharray': '3 2' }); p.line(x + w / 2, y - .15, x + w / 2, y + d + .15, {}); p.text(x + w / 2, y + d + .27, f.label.replace('{size}', size(f.rect)), { s: 10, weight: 400, fill: GREY }); },
+};
+function furniture(p, house, level) {
+  for (const f of [...house.H.furniture].sort((a, b) => (b.type === 'rug') - (a.type === 'rug'))) {
+    if (f.level !== level) continue;
+    if (SHAPES[f.type]) SHAPES[f.type](p, f); else { p.rect(f.rect, dash); boxLabel(p, f.rect, f.label, p.detail ? 11 : 9); }
+    if (f.sideLabel) p.text(f.rect[0] - .05, f.rect[1] + .06, f.sideLabel, { s: 9, weight: 400, fill: GREY, anchor: 'end' });
+  }
+}
+function measures(p, house, level, detail) {
+  for (const m of house.H.measures) {
+    if (m.level !== level || (m.detail && !detail)) continue;
+    const { from, to, gap } = house.measure(m), x = m.axis === 'x', o = { stroke: BLUE, 'stroke-width': 1 }, mid = (from + to) / 2, t = .05;
+    if (x) { p.line(from, m.at, to, m.at, o); for (const e of [from, to]) p.line(e, m.at - t, e, m.at + t, o); p.text(mid, m.at - .13, gap.toFixed(2), { s: p.detail ? 11 : 9, weight: 700, fill: BLUE, halo: 1 }); }
+    else { p.line(m.at, from, m.at, to, o); for (const e of [from, to]) p.line(m.at - t, e, m.at + t, e, o); p.text(m.at + (p.detail ? .17 : .24), mid, gap.toFixed(2), { s: p.detail ? 11 : 9, weight: 700, fill: BLUE, halo: 1 }); }
+  }
+}
+function swings(p, level) {
+  const V = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
+  for (const d of level.doors) {
+    if (!d.swing) continue; const s = d.swing, c = V[s.closed], o = V[s.open], len = c[0] ? d.rect[2] : d.rect[3], [hx, hy] = s.hinge, r = n(len * p.k);
+    const a = [hx + o[0] * len, hy + o[1] * len], b = [hx + c[0] * len, hy + c[1] * len], sweep = o[0] * c[1] - o[1] * c[0] > 0 ? 1 : 0;
+    p.add(`<path d="M${p.X(hx)} ${p.Y(hy)}L${p.X(a[0])} ${p.Y(a[1])}A${r} ${r} 0 0 ${sweep} ${p.X(b[0])} ${p.Y(b[1])}" fill="none" stroke="${BLUE}"/>`);
+  }
+}
+function stair(p, s) {
+  const [a, b] = s.x, w = b - a, d = s.start - s.turn, o = { stroke: '#8a8a90' };
+  p.rect([a, s.end, w, s.start - s.end], { fill: '#f1f1f3', stroke: '#6b6b70' });
+  for (let i = 0; i <= s.straight; i++) { const y = s.turn - i * s.tread; if (y > s.end + .01) p.line(a, y, b, y, o); }
+  /* turning steps fan out from the corner post, as in the 3D model */
+  for (let i = 1; i < s.winders; i++) { const t = i * Math.PI / 2 / s.winders, k = Math.min(w / Math.sin(t), d / Math.cos(t)); p.line(a, s.turn, a + k * Math.sin(t), s.turn + k * Math.cos(t), o); }
+}
+/* outside sizes, orientation and sun: the same frame round every plan */
+function frame(p, house) {
+  const { W, D } = house, c = { s: 10, weight: 400, fill: GREY };
+  p.text(W / 2, -.96, 'GARDEN ↑', { s: 11, weight: 700 }); p.text(2.2, D + .37, 'STREET ↓', { s: 11, weight: 700 });
+  p.text(W / 2, -.55, `${W.toFixed(2)} m (gross)`, c); p.line(0, -.24, W, -.24, {}); p.text(-.3, D / 2, `${D.toFixed(2)} m (gross)`, { ...c, vertical: 1 });
+  const s = { s: 10, fill: SUN }; p.text(8.2, -.5, 'NE · morning sun', s); p.text(7.8, D + .37, 'SW · afternoon + evening sun', s); p.text(W + .27, D / 2, 'SE · morning to early-afternoon sun', { ...s, vertical: 1 });
+  p.add(`<g stroke="${INK}" stroke-width="2"><line x1="50" y1="56" x2="27" y2="33"/><polygon points="22,28 34,31 25,40" fill="${INK}" stroke="none"/></g><text x="12" y="25" font-size="13" font-weight="700" fill="${INK}">N</text>`);
+}
+const K = 56, OX = 70, OY = 74, PW = 10 * K + 130, PH = 8.5 * K + 120;
+
+function floor(house, l, detail) {
+  const { H, W, D, T } = house, L = H.levels[l], p = detail || pen(K, OX, OY);
+  if (!detail) frame(p, house);
+  p.rect([0, 0, W, D], { fill: WALL });
+  const rooms = nested => L.rooms.filter(r => !!r.nested === nested).forEach(r => r.rects.forEach(q => p.rect(q, { fill: '#fff', stroke: '#fff', 'stroke-width': .8 })));
+  rooms(false);
+  for (const s of house.stairs) if (s.level === l) stair(p, s);
+  for (const r of L.innerWalls) p.rect(r, { fill: WALL });
+  for (const w of L.lowWalls) p.rect(w.rect, { fill: WALL });
+  rooms(true);
+  for (const d of L.doors) p.rect(d.rect, { fill: '#fff', stroke: BLUE });
+  for (const w of L.windows) {
+    const [x, y, a, b] = house.windowRect(w), v = w.wall === 'left' || w.wall === 'right', t = .16;
+    p.rect(v ? [x + (a - t) / 2, y, t, b] : [x, y + (b - t) / 2, a, t], { fill: GLASS, stroke: BLUE });
+    if (w.toFloor) p.line(v ? x + a / 2 : x, v ? y : y + b / 2, v ? x + a / 2 : x + a, v ? y + b : y + b / 2, { stroke: BLUE });
+    if (w.label && !detail) p.text(x + a / 2, w.wall === 'garden' ? -.12 : D + .12, w.label, { s: 9, weight: 600, fill: BLUE });
+  }
+  swings(p, L); furniture(p, house, L.id); measures(p, house, L.id, !!detail);
+  if (detail) return p;
+  for (const s of house.stairs) {
+    if (s.level !== l) continue; const x = (s.x[0] + s.x[1]) / 2, up = l ? 'to attic ↑' : 'UP ↑', low = L.lowWalls[0];
+    const y = (Math.max(s.end, low ? low.rect[1] + low.rect[3] : 0) + s.turn) / 2;
+    p.rect([x - .4, y - .15, .8, .3], { fill: '#f1f1f3' }); p.text(x, y, up, { s: l ? 9 : 10, weight: 700 });
+    p.text(s.x[0] - .06, s.turn + (l ? .42 : .14), l ? 'attic →' : 'start →', { s: 9, anchor: 'end' });
+  }
+  if (l) p.text((house.stairs[0].x[0] + house.stairs[0].x[1]) / 2, house.stairs[0].end - .22, '↑ from hall', { s: 9, fill: BLUE });
+  const e = L.doors.find(d => d.entrance); if (e) p.text(e.rect[0] + e.rect[2] / 2, e.rect[1] + .21, '▲ entrance', { s: 9, weight: 700, fill: BLUE });
+  for (const t of L.labels) {
+    const a = t.size ? [t.size[0] * t.size[1]] : t.room ? [house.area(l, t.room)] : [], m = a.map(v => `${v.toFixed(1)} m²`), dim = t.size && `${t.size[0].toFixed(2)} × ${t.size[1].toFixed(2)} m`;
+    const sub = t.size ? (t.vertical ? dim : `${dim} · ${m}`) : m[0];
+    p.text(t.at[0], t.at[1], [[t.text, t.vertical || t.small ? 11 : 13], ...(sub ? [[sub, 10, 400, GREY]] : [])], { vertical: t.vertical, halo: 1 });
+  }
+  return wrap(PW, PH, `${H.version} ${L.name}`, p);
+}
+
+function attic(house) {
+  const { H, W, D, T, roof } = house, p = pen(K, OX, OY), hatch = H.openings.attic, l = H.levels.length - 1;
+  frame(p, house);
+  p.rect([0, 0, W, D], { fill: WALL }); p.rect([T, T, W - 2 * T, D - 2 * T], { fill: '#d9d7d0' });
+  const h = roof.headroomFrom(2); p.rect([T, h, W - 2 * T, D - 2 * h], { fill: '#fff' });
+  for (const y of [h, D - h]) p.line(T, y, W - T, y, { 'stroke-dasharray': '6 3' });
+  p.text(T + .1, h - .14, 'less than 2 m headroom', { s: 9, weight: 400, fill: GREY, anchor: 'start' }); p.text(T + .1, D - h + .14, 'less than 2 m headroom', { s: 9, weight: 400, fill: GREY, anchor: 'start' });
+  p.line(0, D / 2, W, D / 2, { stroke: '#a3341f', 'stroke-dasharray': '10 3 2 3' }); p.text(W - T - .1, D / 2 - .14, `ridge, ${(roof.under(D / 2) - roof.eaves).toFixed(2)} m high inside`, { s: 9, fill: '#a3341f', anchor: 'end' });
+  const [g0, g1] = roof.side; for (const s of H.roof.sideWindows.walls) p.rect([(s === 'left' ? 0 : W - T) + (T - .16) / 2, g0, .16, g1 - g0], { fill: GLASS, stroke: BLUE });
+  const [v0, v1] = roof.windowY; let from = 0;
+  for (const [a, b] of [...roof.windows, [W, W]]) { const y = (v0 + v1) / 2; p.line(from, y, a, y, { stroke: BLUE }); p.text((from + a) / 2, y - .13, `${(a - from).toFixed(2)}`, { s: 9, weight: 700, fill: BLUE, halo: 1 }); from = b; }
+  const rw = H.roof.roofWindows; for (const [a, b] of roof.windows) { p.rect([a, v0, b - a, v1 - v0], { fill: GLASS, stroke: BLUE, 'fill-opacity': .8 }); p.text((a + b) / 2, (v0 + v1) / 2, `roof\nwindow\n${rw.width.toFixed(2)} ×\n${rw.length.toFixed(2)}`, { s: 9, weight: 400 }); }
+  furniture(p, house, H.levels[l].id);
+  const s = house.stairs[1]; p.rect(hatch, { fill: '#efe3d2', stroke: '#a5835a' }); p.line(hatch[0] + hatch[2] / 2, hatch[1], hatch[0] + hatch[2] / 2, hatch[1] + hatch[3], { stroke: '#a5835a' });
+  p.text(hatch[0] + hatch[2] / 2, hatch[1] + hatch[3] / 2, `hatch ${size(hatch)}`, { s: 10, vertical: 1, halo: 1 });
+  p.text(hatch[0] + hatch[2] + .1, s.end + .22, `◀ stair arrives here,\n${(roof.under(s.end) - roof.eaves).toFixed(2)} m headroom`, { s: 9, fill: BLUE, halo: 1, anchor: 'start' });
+  for (const t of H.levels[l].labels) p.text(t.at[0], t.at[1] + .3, [[t.text], [`${((W - 2 * T) * (D - 2 * h)).toFixed(1)} m² with 2 m headroom or more`, 10, 400, GREY]], { halo: 1 });
+  return wrap(PW, PH, `${H.version} Attic`, p);
+}
+
+/* cut from street (left) to garden (right), at the stairs */
+function section(house) {
+  const { H, D, T, roof } = house, st = H.heights.storey, slab = st - H.heights.ceiling, top = roof.outer(D / 2), k = 52, p = pen(k, 90, 50);
+  const x = y => D - y, z = h => top - h, box = (y0, y1, h0, h1, o) => p.rect([x(Math.max(y0, y1)), z(h1), Math.abs(y1 - y0), h1 - h0], o), dark = { fill: WALL, stroke: WALL, 'stroke-width': .8 };
+  p.rect([-.6, z(0), D + 1.2, .3], { fill: '#d9d9d4' });
+  /* street and garden walls, with the windows at the cut */
+  for (const y of [0, D - T]) box(y, y + T, 0, roof.eaves, dark);
+  const cut = (house.stairs[0].x[0] + house.stairs[0].x[1]) / 2;
+  H.levels.forEach((L, l) => { for (const w of L.windows || []) { if (!['garden', 'street'].includes(w.wall) || cut < w.from || cut > w.from + w.width) continue; const y = w.wall === 'garden' ? 0 : D - T; box(y, y + T, l * st + (w.toFloor ? 0 : H.heights.sill), l * st + H.heights.windowTop, { fill: GLASS, stroke: BLUE }); } });
+  p.poly([[x(D), z(roof.eaves)], [x(D / 2), z(top)], [x(0), z(roof.eaves)], [x(0), z(roof.under(0))], [x(D / 2), z(roof.under(D / 2))], [x(D), z(roof.under(D))]], dark);
+  const [o1, o2] = house.openings; for (const [o, h] of [[o1, st], [o2, 2 * st]]) for (const [a, b] of [[T, o[1]], [o[1] + o[3], D - T]]) if (b - a > .01) box(a, b, h - slab, h, dark);
+  box(o2[1], o2[1] + o2[3], 2 * st - .05, 2 * st, { fill: '#c98a4b' });
+  /* the roof window is beside the cut, the side window behind it: both dashed */
+  const [a, b] = roof.windowY; p.poly([[x(a), z(roof.outer(a))], [x(b), z(roof.outer(b))], [x(b), z(roof.under(b))], [x(a), z(roof.under(a))]], { fill: GLASS, stroke: BLUE, 'stroke-dasharray': '3 2' });
+  box(...roof.side, roof.eaves + H.heights.sill, roof.eaves + H.heights.windowTop, { fill: 'none', stroke: BLUE, 'stroke-dasharray': '3 2' });
+  const low = H.levels[0].lowWalls[0]; box(low.rect[1], low.rect[1] + low.rect[3], 0, low.height, dark);
+  for (const s of house.stairs) {
+    let y = s.start, h = s.base; const pts = [[y, h]]; for (let i = 1; i <= s.risers; i++) { h += s.rise; pts.push([y, h]); if (i < s.risers) { y -= i <= s.winders ? (s.start - s.turn) / s.winders : s.tread; pts.push([y, h]); } }
+    p.add(`<polyline points="${pts.map(q => `${p.X(x(q[0]))},${p.Y(z(q[1]))}`).join(' ')}" fill="none" stroke="${BLUE}" stroke-width="2.5"/>`);
+  }
+  const e = house.stairs[1].end, u = roof.under(e); p.line(x(e), z(roof.eaves), x(e), z(u), { stroke: '#1f5a99', 'stroke-width': 3 }); p.text(x(e) + .1, z(roof.eaves + .5), `${(u - roof.eaves).toFixed(2)} m`, { s: 13, weight: 700, fill: '#1f5a99', anchor: 'start', halo: 1 });
+  p.text(x(2.2), z(roof.eaves + .35), 'Attic', { s: 12, weight: 400 }); p.text(x(2.2), z(st + 1.3), 'First floor', { s: 12, weight: 400 }); p.text(x(2.2), z(1.3), 'Ground floor', { s: 12, weight: 400 });
+  p.text(x(4.85), z(1.05), 'WC', { s: 10, weight: 600 }); p.text(x(6.2), z(roof.eaves + .16), 'hatch', { s: 10, weight: 600, fill: '#8a5a24' });
+  p.text(x(1.2), z(roof.outer(1.2) + .55), 'roof window', { s: 10, weight: 400, fill: BLUE, anchor: 'start' });
+  p.text(0, z(-.55), 'STREET', { s: 11, weight: 700, anchor: 'start' }); p.text(D, z(-.55), 'GARDEN', { s: 11, weight: 700, anchor: 'end' });
+  for (const [h, t] of [[0, 'ground floor ±0.00'], [st, `first floor +${st.toFixed(2)} m`], [roof.eaves, `kroonlijst +${roof.eaves.toFixed(2)} m`], [top, `nok +${top.toFixed(2)} m`]]) { p.line(D + .05, z(h), D + .7, z(h), {}); p.text(D + .75, z(h), t, { s: 11, weight: 400, fill: GREY, anchor: 'start' }); }
+  return wrap(90 + (D + .7) * k + 170, 50 + (top + .9) * k, `${H.version} Section through the stairs`, p);
+}
+
+/* the bathroom at a larger scale: the first floor, cut down to that room */
+function bathroom(house) {
+  const k = 145, m = 24, p = pen(k, m, m); p.detail = true; const l = house.levelIndex('first'), w = 3.12, d = 4.62; floor(house, l, p);
+  p.text(1.75, 2.45, [['Bathroom', 14], [`${house.area(l, 'Bathroom').toFixed(1)} m²`, 11, 400, GREY]]); p.text(2.45, 4.0, 'landing', { s: 11, weight: 400, fill: GREY });
+  const box = [0, 0, w * k + 2 * m, d * k + 2 * m];
+  p.add(`<path d="M-2 -2H${n(box[2] + 2)}V${n(box[3] + 2)}H-2ZM${m} ${m}V${n(m + d * k)}H${n(m + w * k)}V${m}Z" fill="#fbfbfa" fill-rule="evenodd"/>`);
+  return wrap(box[2], box[3], `${house.H.version} Bathroom`, p, box);
+}
+export const draw = (house, view) => view === 'attic' ? attic(house) : view === 'section' ? section(house) : view === 'bathroom' ? bathroom(house) : floor(house, house.levelIndex(view));

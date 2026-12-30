@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>House walkthrough</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="src/walk.css">
+</head><body>
+<div id="view" tabindex="0" role="application" aria-label="3D view of the house"></div>
+<section class="card" id="left">
+ <div><h1>House walkthrough <span data-version></span></h1><p class="dim"><a href="plans.html">2D floor plans</a> of the same version</p></div>
+ <div class="row" id="modes"><button data-m="walk">Walk</button><button data-m="orbit">Overview</button></div>
+ <div class="row" id="cuts"><button data-c="0">Ground</button><button data-c="1">First</button><button data-c="2">Attic</button><button data-c="3">Whole</button></div>
+ <label id="gow">Go to<select id="goto"></select></label>
+ <button id="hatch" hidden></button>
+ <details id="sunbox"><summary>Sunlight</summary><div>
+  <label>Month (on the 21st)<select id="month"></select></label>
+  <label><span>Time <b id="timeo"></b></span><input type="range" id="time" min="5" max="22.5" step="0.25"></label>
+  <p class="dim" id="suno"></p></div></details>
+ <details id="hbox"><summary>Heights, windows, furniture</summary><div>
+  <label><span>Ceilings <b id="ceilo"></b></span><input type="range" id="ceil" min="2.4" max="2.7" step="0.05"></label>
+  <label><span>Window sill <b id="sillo"></b></span><input type="range" id="sill" min="0" max="1.2" step="0.05"></label>
+  <label><span>Window top <b id="heado"></b></span><input type="range" id="head" min="2" max="2.4" step="0.05"></label>
+  <label class="chk"><input type="checkbox" id="slide">Garden doors at the dining table (to the floor)</label>
+  <label class="chk"><input type="checkbox" id="furn">Show furniture</label>
+  <label class="chk"><input type="checkbox" id="ext">Dining table extended to 2.20 m</label>
+  <label class="chk"><input type="checkbox" id="bed">Sofa folded out as a bed</label>
+  <label class="chk"><input type="checkbox" id="tt">Table tennis table in the attic</label>
+  <p class="dim">These switches only change what you see here. Heights are assumptions until the architect confirms them.</p></div></details>
+ <button id="glb">Download 3D file (.glb)</button>
+</section>
+<section class="card" id="map"><p id="where">&nbsp;</p><p class="dim" id="what">&nbsp;</p><canvas id="mini" width="424" height="364" aria-label="Floor plan. Click to go to a spot."></canvas></section>
+<p class="card" id="hint"></p>
+<div id="stick"><i></i></div>
+<div id="load">Building the house…</div>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/"}}</script>
+<script>setTimeout(()=>{const l=document.getElementById('load');if(l&&!window.houseReady)l.textContent='The 3D view could not start. It needs WebGL, and has to be opened through a web server (see README).'},20000)</script>
+<script type="module" src="src/walk.js"></script>
+</body></html>
