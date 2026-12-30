@@ -3,11 +3,11 @@
 What we want, what is decided and what is still open. Sizes and positions are in `house.json`; this file explains why. It is the v13 brief, brought up to date with the decisions made since.
 
 ## Site and building
-- New build in Belgium, free-standing, 10.00 × 8.50 m outside. Ground floor, first floor and an accessible attic.
+- New build in Belgium, free-standing (the only type allowed on Lot 3), 10.00 × 8.50 m outside. Ground floor, first floor and an accessible attic.
 - Exterior walls about 0.40 m, interior walls 0.10 to 0.12 m.
 - In the drawings the street is at the bottom and the garden at the top. The garden faces 63° (east-north-east), the street west-south-west and the right side south-south-east. This follows from the coordinates on the subdivision plan (v20); before that, north-east was assumed.
 - The plot is Lot 3 of the subdivision, 847 m². The front wall stands on the front line of the building zone, 10 m from the street boundary. The zone is 10 m wide, so the house has no room to move sideways, and 12 m deep for two storeys plus 3 m for one storey.
-- Subdivision rules: at most 2 storeys, kroonlijst 6 m (so not the 6.5 m considered earlier), ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground. The city's zoning plan (RUP) comes first where the two differ. It has not been checked yet.
+- Subdivision rules: at most 2 storeys, kroonlijst 6 m (so not the 6.5 m considered earlier), ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground. The city's zoning plan (RUP) comes first where the two differ. The city told us our requirements fit it; we have not read its text ourselves.
 - Kroonlijst 6.00 m, ridge parallel to the street. Roof slope assumed to be 40°, and at least that is advisable.
 
 ## Rules
@@ -30,14 +30,13 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - **Laundry:** dryer on top of the washer, with a cupboard beside it.
 - **Furniture:** IKEA ÅLHULT table with GRÖNSTA chairs, Maisons du Monde Times Square sofa bed.
 - **Floors:** the same dark 60 × 60 cm tile in every tiled room, hall included, and on the false wall in the shower. Click PVC in the office, bedrooms, landing, corridor and attic, a bit darker and more even than before (v19).
-- **Driveway:** 4 m wide on the left side, seen from the street, from the road to the house, with an opening in the hedge. Permeable or with wide joints (rule) (v20).
+- **Driveway:** 4 m wide on the left side, seen from the street, from the road to the house, with an opening in the hedge, made on request and at most 4 m wide. Permeable or with wide joints (rule) (v20).
 - **Ventilation:** system D. The ducts run between the floors.
 
 ## To confirm
 **Architect**
 - Floor-to-floor height. 3.00 m is assumed. The 3.10 m on the ground floor that would leave more room for ducts puts the kroonlijst at 6.10 m, above the maximum of 6 m.
-- Where the kroonlijst is measured from. At 6.00 m above the ground floor it is at the maximum, so a raised floor may make it too high.
-- Which section of the rules applies to Lot 3. The text gives free-standing houses to Lot 1 and semi-detached ones to Lots 2 and 3, but the plan draws Lot 3 as free-standing.
+- Where the kroonlijst is measured from. We assume the ground outside. It is now 6.00 m above the ground floor with the floor drawn level with the ground, so raising the floor means lower storeys. Proposed, not decided: floor 15 cm up and 2.90 m per storey.
 - Safety glass or a guard at the street window above the first attic step.
 - What the rules require around an open attic hatch.
 - Side walls stand 3.00 m from both boundaries, exactly the edge of the building zone. May cladding, gutters and roof edges stick out of it?
