@@ -1,0 +1,25 @@
+name: tag
+# Gives each new official version on main its Git tag, taken from "version" in house.json.
+# An existing tag is never moved, and draft versions such as v19-some-idea get none.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency: tag
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check
+      - name: Tag a new version
+        run: |
+          version=$(node -p 'JSON.parse(fs.readFileSync("house.json", "utf8")).version')
+          if ! [[ "$version" =~ ^v[0-9]+$ ]]; then echo "$version is a draft: no tag"; exit 0; fi
+          if [ -n "$(git ls-remote origin "refs/tags/$version")" ]; then echo "$version already has a tag"; exit 0; fi
+          git tag "$version"
+          git push origin "refs/tags/$version"
