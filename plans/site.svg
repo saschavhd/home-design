@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 759.2 711.4" width="759.2" height="711.4" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="v20-plot Site">
 <rect x="0" y="0" width="759.2" height="711.4" fill="#fbfbfa"/>
+<clipPath id="site-page"><rect width="759.2" height="711.4"/></clipPath><g clip-path="url(#site-page)">
 <rect x="0" y="0" width="759.2" height="711.4" fill="#f4f7ef"/>
 <polygon points="0,552.4 41.6,553.3 177.7,556.2 237.1,557.2 296.5,557.6 355.9,557.8 415.3,557.3 475,556.6 534.8,555.5 594.5,554.4 759.2,551.6 759.2,568 594.2,571.7 534.6,573 474.8,574 415.2,574.6 355.9,575 296.5,575 237.2,574.8 178,574.2 41.9,570.7 0,569.6" fill="#ecd2c4"/>
 <polygon points="0,569.6 41.9,570.7 178,574.2 237.2,574.8 296.5,575 355.9,575 415.2,574.6 474.8,574 534.6,573 594.2,571.7 759.2,568 759.2,573.5 594.4,577.2 534.7,578.6 474.9,579.5 415.2,580.1 355.9,580.5 296.5,580.5 237.2,580.3 177.8,579.7 41.7,576.2 0,575.1" fill="#e3ead6"/>
@@ -135,4 +136,5 @@
 <g transform="translate(624 522.1)" text-anchor="middle"><text x="0" y="3.1" font-size="9" font-weight="400" fill="#4a4a4f">0</text></g>
 <g transform="translate(676 522.1)" text-anchor="middle"><text x="0" y="3.1" font-size="9" font-weight="400" fill="#4a4a4f">5</text></g>
 <g transform="translate(728 522.1)" text-anchor="middle"><text x="0" y="3.1" font-size="9" font-weight="400" fill="#4a4a4f">10 m</text></g>
+</g>
 </svg>

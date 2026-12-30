@@ -215,6 +215,7 @@ function siteplan(house) {
   const on = q => { const end = (a, b, x) => [x, b[1] + (b[1] - a[1]) / (b[0] - a[0]) * (x - b[0])]; return [end(q[1], q[0], x0), ...q, end(q.at(-2), q.at(-1), x1)]; };
   const band = (a, b, fill) => p.poly([...on(a), ...on(b).reverse()], { fill }), path = (q, o) => p.add(`<polyline points="${q.map(c => `${p.X(c[0])},${p.Y(c[1])}`).join(' ')}"${attrs({ fill: 'none', stroke: LINE, ...o })}/>`);
   const mid = (a, b, t = .5) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], len = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  p.add(`<clipPath id="site-page"><rect width="${n(w)}" height="${n(h)}"/></clipPath><g clip-path="url(#site-page)">`);
   p.rect([x0, y0, x1 - x0, y1 - y0], { fill: '#f4f7ef' });
   band(l.plotLine, l.nearVerge, '#ecd2c4'); band(l.nearVerge, l.nearKerb, '#e3ead6'); band(l.nearKerb, l.nearEdge, '#cfcfcc'); band(l.nearEdge, l.farEdge, '#dededf'); band(l.farEdge, l.farKerb, '#cfcfcc'); band(l.farKerb, l.farStrips[0], '#e3ead6'); band(l.farStrips[0], l.farStrips[1], '#ececea');
   for (const q of [l.plotLine, l.nearVerge, l.nearKerb, l.nearEdge, l.farEdge, l.farKerb, ...l.farStrips]) path(on(q), { 'stroke-width': .7 });
@@ -249,6 +250,6 @@ function siteplan(house) {
   p.text(B[0] + 2.6, -8.5, 'concrete fence', { ...small, vertical: 1 }); p.text(-1, 20.5, 'hedge', { ...small, s: 8, fill: '#1f4d1b' });
   p.house = house; p.rect([x1 - 8.6, y0 + 1, 7.6, 7.2], { fill: '#fbfbfa', stroke: '#d5d5d9' }); north(p, p.X(x1 - 4.2), p.Y(y0 + 5), 24);
   const sx = x1 - 13, sy = 16; p.rect([sx, sy, 5, .3], { fill: INK }); p.rect([sx + 5, sy, 5, .3], { fill: '#fff', stroke: INK, 'stroke-width': .7 }); p.text(sx, sy - .8, '0', small); p.text(sx + 5, sy - .8, '5', small); p.text(sx + 10, sy - .8, '10 m', small);
-  return wrap(w, h, `${H.version} Site`, p);
+  p.add('</g>'); return wrap(w, h, `${H.version} Site`, p);
 }
 export const draw = (house, view) => view === 'site' ? siteplan(house) : view === 'attic' ? attic(house) : view === 'section' ? section(house) : view === 'bathroom' ? bathroom(house) : floor(house, house.levelIndex(view));
