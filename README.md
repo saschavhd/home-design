@@ -10,6 +10,10 @@ Also: [attic](plans/attic.svg), [section](plans/section.svg), [bathroom](plans/b
 
 ## Look at it
 
+Online: [3D walkthrough](https://saschavhd.github.io/home-design/) and [2D plans](https://saschavhd.github.io/home-design/plans.html). They follow `main`.
+
+On your own computer:
+
 ```
 npm start
 ```
@@ -28,7 +32,7 @@ The sliders and switches in the walkthrough only change what you see there. To k
 
 ## Versions
 
-- **Official:** `main`. Each approved design gets a Git tag such as `v18`, equal to `version` in `house.json`, with an entry in the changelog.
+- **Official:** `main`. Each approved design gets a Git tag such as `v18`, equal to `version` in `house.json`, with an entry in the changelog. GitHub adds the tag when the new version reaches `main`.
 - **Draft:** a branch such as `draft/bigger-office`, with a version such as `v19-bigger-office`. Merge it to make it official, or delete it.
 - **Compare two versions:** `git diff v18 v19 -- house.json`
 - **Before v18** the plans and the model were kept apart, outside this repository.
