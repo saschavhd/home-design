@@ -1,6 +1,6 @@
 {
-  "version": "v20-plot",
-  "title": "The plot and its surroundings, storeys of 2.90 m, on top of the new floors (v19-floors, not approved yet)",
+  "version": "v20",
+  "title": "The plot and its surroundings, storeys of 2.90 m, new floors",
   "date": "2026-12-30",
 
   "footprint": [10.00, 8.50],
@@ -262,7 +262,7 @@
     ],
     "first": [
       "The lowest attic steps run on to the street wall, so the gap of v17 is gone.",
-      "Headroom above the first attic steps: at least 2.05 m, also at the outer corner. The opening above runs 0.35 m further toward the street than in v19 for this.",
+      "Headroom above the first attic steps: at least 2.05 m, also at the outer corner. The opening above runs 0.35 m further toward the street than in v18 for this.",
       "The first attic step sits under the street window: ask the architect about safety glass or a guard.",
       "Dryer on top of the washer, turned toward the room, with a low cupboard beside it. The laundry window moved 1.00 m to the right.",
       "For the engineer: the full hot tub weighs 400 to 450 kg, and the wall between parents and landing stands 0.6 m off the wall below.",

@@ -1,8 +1,8 @@
 # Changelog
 
-## v20-plot
+## v20
 
-Draft, built on top of the v19-floors draft. The rooms keep their sizes; the storeys become 10 cm lower.
+2026-12-30. The plot and its surroundings, lower storeys and new floors. The rooms keep their sizes. There is no v19: that number was only used for the draft of the floors.
 
 - **Plot:** Lot 3 at its real size, with the building zone and the house on the front line of that zone, 3.00 m from both side boundaries.
 - **North:** the garden faces 63° (east-north-east) instead of the 45° assumed so far, so the sun in 3D and the sun labels on the plans changed.
@@ -16,11 +16,6 @@ Draft, built on top of the v19-floors draft. The rooms keep their sizes; the sto
 - **Imagined:** terrace, front path, trees, shrubs, and possible houses on Lots 1 and 2. Kept apart from the plan, and each can be switched off in 3D.
 - **3D:** the garden doors are open, so you can walk through the garden and to the street.
 - **2D:** a new site plan.
-
-## v19-floors
-
-Draft. Finishes only: no wall, door or piece of furniture moved.
-
 - **Dark tile everywhere:** the light tile in the hall, both WCs and the laundry becomes the dark 60 × 60 cm tile of the living area. So does the false wall in the shower.
 - **Click PVC:** the striped wood floor in the office, bedrooms, landing, corridor and attic becomes click PVC, a bit darker and in one even tone.
 
