@@ -1,6 +1,6 @@
 /* The plot and its surroundings in 3D. Positions come from "site" in house.json; "imagined" there holds what is not on the subdivision plan. */
 import * as THREE from 'three';
-import { shift, corners4, inPolygon } from './house.js';
+import { shift, clip, corners4, inPolygon } from './house.js';
 
 export function buildSite(HOUSE) {
   const { site, H } = HOUSE, { plan, imagined: im, lines: l } = site, group = new THREE.Group(), blockers = [];
@@ -12,9 +12,11 @@ export function buildSite(HOUSE) {
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.setScalar(1 / s); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   };
   const grass = noise('#ffffff', .3, 14000, 5, 3), grit = noise('#ffffff', .4, 9000, 1.5, 2), off = n => ({ polygonOffset: true, polygonOffsetFactor: -n, polygonOffsetUnits: -n * 4 });
+  /* paving blocks of 20 x 20 cm with wide joints, so water drains through */
+  const pavers = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#8d9a72'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 25; i++) { const w = 235 + rnd() * 20 | 0; g.fillStyle = `rgb(${w},${w},${w})`; g.fillRect(i % 5 * 102.4 + 7, Math.floor(i / 5) * 102.4 + 7, 88, 88); } const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; })();
   const M = {
     ground: L('#93ab72', { map: grass }), lawn: L('#86ab62', { map: grass, ...off(1) }), meadow: L('#a3b077', { map: grass, ...off(1) }), verge: L('#8fa66c', { map: grass, ...off(2) }),
-    road: L('#85888b', { map: grit, ...off(2) }), kerb: L('#c3c2bd', { map: grit, ...off(3) }), bike: L('#b0705c', { map: grit, ...off(2) }), dash: L('#eeeeea', off(4)), paving: L('#bdb7ab', { map: grit, ...off(3) }), water: L('#5d6f63'), bank: L('#7d8a55', { map: grass, side: THREE.DoubleSide }),
+    road: L('#85888b', { map: grit, ...off(2) }), kerb: L('#c3c2bd', { map: grit, ...off(3) }), bike: L('#b0705c', { map: grit, ...off(2) }), pavers: L('#a9a59b', { map: pavers, ...off(4) }), paving: L('#bdb7ab', { map: grit, ...off(3) }), water: L('#5d6f63'), bank: L('#7d8a55', { map: grass, side: THREE.DoubleSide }),
     hedge: L('#5d7f45', { map: grass }), leaf: L('#6f9150'), leaf2: L('#5c8348'), leaf3: L('#86a35c'), trunk: L('#6f5a45'), concrete: L('#b9b8b3', { map: grit }), post: L('#9d9c97'), wire: L('#5a655c', { transparent: true, opacity: .35, side: THREE.DoubleSide }),
     brick: L('#b78a72'), brick2: L('#d6cfc4'), tiles: L('#6d5a52', { side: THREE.DoubleSide }), glass: L('#5b6d78'), iron: L('#3f4447', off(5)), line: L('#c23b22', off(6)), zone: L('#e08a2c', off(6)), ghost: L('#ffffff', { transparent: true, opacity: .55, side: THREE.DoubleSide }),
   };
@@ -45,7 +47,11 @@ export function buildSite(HOUSE) {
   /* street, from the plots to the far side */
   const S = Object.fromEntries(Object.entries(l).filter(([k]) => k !== 'farStrips').map(([k, v]) => [k, on(v)])), F = l.farStrips.map(on);
   band('plan', 'bike', -.012, S.plotLine, S.nearVerge); band('plan', 'verge', -.012, S.nearVerge, S.nearKerb); band('plan', 'road', -.02, S.nearGutter, S.farGutter); band('plan', 'verge', -.012, S.farKerb, F[0]); band('plan', 'paving', -.012, F[0], F[1]); band('plan', 'verge', -.012, F[1], F[3]);
-  band('plan', 'kerb', .05, S.nearKerb, S.nearGutter); band('plan', 'kerb', .05, S.farGutter, S.farKerb); walls('plan', 'kerb', [...S.nearGutter].reverse(), G0, .05, false); walls('plan', 'kerb', S.farGutter, G0, .05, false); band('plan', 'kerb', -.015, S.nearGutter, S.nearEdge); band('plan', 'kerb', -.015, S.farEdge, S.farGutter);
+  /* the kerb is lowered over the width of the driveway */
+  const v = site.driveway, parts = [[-far, v.x0], [v.x1, far]]; for (const [a, b] of parts) { const g = clip(S.nearGutter, a, b), k = clip(S.nearKerb, a, b); band('plan', 'kerb', .05, k, g); walls('plan', 'kerb', [...g].reverse(), G0, .05, false); }
+  for (const x of [v.x0, v.x1]) { const a = clip(S.nearKerb, x - .1, x + .1)[1], b = clip(S.nearGutter, x - .1, x + .1)[1]; quad('plan', 'kerb', [x, G0, a[1]], [x, G0, b[1]], [x, .05, b[1]], [x, .05, a[1]]); quad('plan', 'kerb', [x, G0, b[1]], [x, G0, a[1]], [x, .05, a[1]], [x, .05, b[1]]); }
+  flat('plan', 'pavers', -.004, v.onPlot); flat('plan', 'pavers', -.008, v.crossing);
+ band('plan', 'kerb', .05, S.farGutter, S.farKerb); walls('plan', 'kerb', S.farGutter, G0, .05, false); band('plan', 'kerb', -.015, S.nearGutter, S.nearEdge); band('plan', 'kerb', -.015, S.farEdge, S.farGutter);
   for (const g of plan.gullies) box('plan', 'iron', g[0], -.02, g[1], g[0] + g[2], .055, g[1] + g[3]);
   for (const [x, z] of plan.sewer) box('plan', 'post', x - .27, G0, z - .27, x + .27, -.008, z + .27);
   { const [x, z] = plan.utilityCap; box('plan', 'post', x - .2, G0, z - .2, x + .2, .01, z + .2); }
@@ -102,7 +108,7 @@ export function buildSite(HOUSE) {
     const n = geo.attributes.normal; for (let i = 0; i < up.length / 2; i++) { const j = i * 3, a = Math.abs(n.getX(i)), b = Math.abs(n.getY(i)); up[i * 2] = b > .6 ? pos[j] : a > .6 ? pos[j + 2] : pos[j]; up[i * 2 + 1] = b > .6 ? pos[j + 2] : pos[j + 1]; }
     geo.setAttribute('uv', new THREE.BufferAttribute(up, 2));
     if (/leaf/.test(m)) { const p = geo.attributes.position; for (let i = 0; i < p.count; i++) n.setY(i, n.getY(i) + .25); }
-    const o = new THREE.Mesh(geo, M[m]); o.name = k; o.receiveShadow = m !== 'ghost'; o.castShadow = !/ground|lawn|meadow|verge|road|kerb|bike|paving|line|zone|wire|ghost|iron|water|bank/.test(m); if (m === 'ghost') o.renderOrder = 3;
+    const o = new THREE.Mesh(geo, M[m]); o.name = k; o.receiveShadow = m !== 'ghost'; o.castShadow = !/ground|lawn|meadow|verge|road|kerb|bike|paving|pavers|line|zone|wire|ghost|iron|water|bank/.test(m); if (m === 'ghost') o.renderOrder = 3;
     (layers[g] ??= Object.assign(new THREE.Group(), { name: g })).add(o);
   }
   group.add(...Object.values(layers));

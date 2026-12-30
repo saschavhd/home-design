@@ -207,7 +207,7 @@ function bathroom(house) {
   p.add(`<path d="M-2 -2H${n(box[2] + 2)}V${n(box[3] + 2)}H-2ZM${m} ${m}V${n(m + d * k)}H${n(m + w * k)}V${m}Z" fill="#fbfbfa" fill-rule="evenodd"/>`);
   return wrap(box[2], box[3], `${house.H.version} Bathroom`, p, box);
 }
-/* the plot, the street and the neighbours. Solid = from the subdivision plan, dashed green = imagined */
+/* the plot, the street and the neighbours. Solid = from the subdivision plan or decided, dashed green = imagined */
 function siteplan(house) {
   const { H, W, D, site } = house, { plan, imagined: im, lines: l, gaps } = site, k = 10.4, x0 = -37, x1 = 36, y0 = -35, y1 = 33.4, p = pen(k, -x0 * k, -y0 * k), GREEN = '#3f7d3a', RED = '#a3341f';
   const w = (x1 - x0) * k, h = (y1 - y0) * k, small = { s: 9, weight: 400, fill: GREY };
@@ -225,6 +225,7 @@ function siteplan(house) {
   p.poly(site.plot, { fill: '#e9f2df', stroke: RED, 'stroke-width': 2.4 });
   for (const q of [...plan.lots, { zone: plan.zone.rect, oneStorey: plan.zone.oneStorey }]) { p.rect(q.zone, { fill: '#fbe3c8', stroke: '#c07a2c', 'stroke-dasharray': '6 3' }); p.rect(q.oneStorey, { fill: '#fdf3e6', stroke: '#c07a2c', 'stroke-dasharray': '6 3' }); }
   const made = { fill: 'none', stroke: GREEN, 'stroke-dasharray': '3 2' };
+  for (const q of [site.driveway.onPlot, site.driveway.crossing]) p.poly(q, { fill: '#cfccc4', stroke: INK, 'stroke-width': .8 });
   for (const r of [im.terrace, im.path]) p.rect(r, { ...made, fill: '#e6e3dc' });
   for (const [x, y, r] of im.shrubs) p.circle(x, y, r / 2, { ...made, fill: '#dbe8cf' });
   for (const [x, y, t] of im.trees) if (y > y0 + 2 && y < y1 - 2 && x > x0 + 2 && x < x1 - 2) p.circle(x, y, t * .28, { ...made, fill: '#cfe3c0', 'fill-opacity': .6 });
@@ -237,17 +238,18 @@ function siteplan(house) {
   const e = H.levels[0].doors.find(d => d.entrance); if (e) p.text(e.rect[0] + e.rect[2] / 2, D - .8, '▼ door', { s: 9, fill: '#fff' });
   /* sizes: boundaries as written on the subdivision plan, free distances measured from the house */
   const [A, B, C, E] = site.plot, S = plan.plot.sides.map(v => v.toFixed(2)), big = { s: 11, weight: 700, fill: RED, halo: 1 }, dim = (a, b, t, o = {}) => { p.line(...a, ...b, { stroke: BLUE }); const v = Math.abs(a[0] - b[0]) < Math.abs(a[1] - b[1]), c = .35; for (const q of [a, b]) v ? p.line(q[0] - c, q[1], q[0] + c, q[1], { stroke: BLUE }) : p.line(q[0], q[1] - c, q[0], q[1] + c, { stroke: BLUE }); const m = mid(a, b, o.t); p.text(m[0] + (o.dx || 0), m[1] + (o.dy || 0), t, { s: 10, weight: 700, fill: BLUE, halo: 1 }); };
-  p.text(mid(A, B)[0] - 4.2, A[1] - .95, S[0], big); p.text(mid(B, C, .74)[0] - .9, mid(B, C, .74)[1], S[1], { ...big, vertical: 1 }); p.text(mid(C, E)[0] + 3, C[1] + 1.25, S[2], big); p.text(E[0] + .95, mid(E, A, .26)[1], S[3], { ...big, vertical: 1 });
+  p.text(mid(A, B)[0] + 5.2, B[1] - .95, S[0], big); p.text(mid(B, C, .74)[0] - .9, mid(B, C, .74)[1], S[1], { ...big, vertical: 1 }); p.text(mid(C, E)[0] + 3, C[1] + 1.25, S[2], big); p.text(E[0] + .95, mid(E, A, .26)[1], S[3], { ...big, vertical: 1 });
   dim([-gaps.leftStreet, D - .6], [0, D - .6], gaps.leftStreet.toFixed(2), { dy: -.9 }); dim([W, D - .6], [W + gaps.rightStreet, D - .6], gaps.rightStreet.toFixed(2), { dx: -.35, dy: -.9 }); dim([W, .1], [W + gaps.rightGarden, .1], gaps.rightGarden.toFixed(2), { dy: -.9 });
-  dim([2.2, D], [2.2, D + gaps.street + .02], gaps.street.toFixed(2), { dx: -1.9, t: .4 }); dim([3.4, 0], [3.4, -gaps.garden], gaps.garden.toFixed(2), { dx: 2, t: .4 });
+  dim([2.2, D], [2.2, D + gaps.street + .02], gaps.street.toFixed(2), { t: .3 }); dim([3.4, 0], [3.4, -gaps.garden], gaps.garden.toFixed(2), { dx: 2, t: .4 });
+  { const v = site.driveway, y = D + 7.6; dim([v.x0, y], [v.x1, y], v.width.toFixed(2), { dy: -.9 }); p.text((v.x0 + v.x1) / 2, D + 3.4, 'driveway', { s: 9 }); }
   p.text(plan.zone.rect[0] + 7.4, plan.zone.oneStorey[1] - .8, 'building zone', { s: 9, fill: '#8a5a24', halo: 1 });
   for (const [x, y, v] of plan.levels) { p.text(x, y - .2, `▽ ${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`, { ...small, s: 8, halo: 1 }); }
   p.text(7.4, -21.4, [[plan.plot.name, 16, 700, RED], [`${Math.round(site.area)} m²`, 12, 600]], { halo: 1 });
   for (const q of plan.lots) p.text(q.zone[0] + 4, -15, [[q.name, 13], [`not built on`, 9, 400, GREY]]); for (const q of plan.lots) p.text(q.zone[0] + 4, 2.5, 'building\nzone', { s: 9, weight: 400, fill: '#8a5a24' });
   p.text(-8, -33.2, 'land behind (not part of the plot): 57 m on to a ditch', small);
   p.text(plan.buildings[0].blocks[0].corners[0][0] + 6, -10.2, 'neighbour', { s: 10 }); p.text(-35, 14.2, 'neigh-\nbour', { s: 10 }); p.text(x1 - 12.5, 12, 'neighbour\'s garden', small); p.text(-31, -20, 'neighbour\'s\ngarden', small);
-  p.text(-14, 19.43, 'bike path (not named on the plan)', { s: 9, weight: 600, fill: '#7a3b22' }); p.text(-8, 23, 'STREET', { s: 12, weight: 700 }); p.text(15.6, 23.05, `${plan.street.width.toFixed(2)} m`, small); p.text(23.5, 28.2, 'path or verge', small);
-  p.text(B[0] + 2.6, -8.5, 'concrete fence', { ...small, vertical: 1 }); p.text(-1, 20.5, 'hedge', { ...small, s: 8, fill: '#1f4d1b' });
+  p.text(-14, 19.43, 'bike path', { s: 9, weight: 600, fill: '#7a3b22' }); p.text(-8, 23, 'STREET', { s: 12, weight: 700 }); p.text(15.6, 23.05, `${plan.street.width.toFixed(2)} m`, small); p.text(23.5, 28.2, 'path or verge', small);
+  p.text(B[0] + 2.6, -8.5, 'concrete fence', { ...small, vertical: 1 }); p.text(7, 20.45, 'hedge', { ...small, s: 8, fill: '#1f4d1b' });
   p.house = house; p.rect([x1 - 8.6, y0 + 1, 7.6, 7.2], { fill: '#fbfbfa', stroke: '#d5d5d9' }); north(p, p.X(x1 - 4.2), p.Y(y0 + 5), 24);
   const sx = x1 - 13, sy = 16; p.rect([sx, sy, 5, .3], { fill: INK }); p.rect([sx + 5, sy, 5, .3], { fill: '#fff', stroke: INK, 'stroke-width': .7 }); p.text(sx, sy - .8, '0', small); p.text(sx + 5, sy - .8, '5', small); p.text(sx + 10, sy - .8, '10 m', small);
   p.add('</g>'); return wrap(w, h, `${H.version} Site`, p);

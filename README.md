@@ -23,7 +23,7 @@ Then open http://localhost:8000 for the walkthrough, or http://localhost:8000/pl
 ## Change something
 
 1. Edit `house.json`. Everything is in metres, measured from the garden-left outside corner: `x` to the right, `y` toward the street. A `rect` is `[x, y, width, depth]`.
-   The plot and its surroundings are under `site`, in the same coordinates: `plan` holds what the subdivision plan shows, `imagined` holds what is made up (terrace, trees). `north.gardenFaces` is the true bearing of the garden side.
+   The plot and its surroundings are under `site`, in the same coordinates: `plan` holds what the subdivision plan shows, `rules` holds the building limits, `planned` what we decided (driveway), and `imagined` what is made up (terrace, trees). `north.gardenFaces` is the true bearing of the garden side.
 2. Run `npm run build` to redraw the files in `plans/`.
 3. Run `npm run check`. It reports furniture in walls, overlaps, stairs that miss their opening, and plans that are out of date. GitHub runs the same check on every push.
 

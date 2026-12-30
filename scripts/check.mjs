@@ -30,6 +30,13 @@ if (house.site) {
   if (Math.round(house.site.area) !== plan.plot.area) fail(`the plot measures ${house.site.area.toFixed(1)} m², the subdivision plan says ${plan.plot.area} m²`);
   const [a, b, c, d] = corners(z.rect); if (a > .005 || b > .005 || c < W - .005 || d < D - .005) fail('the house does not fit in the building zone');
   for (const [k, v] of Object.entries(house.site.gaps)) if (/left|right/.test(k) && v < z.toSides - .01) fail(`the house stands ${v.toFixed(2)} m from the boundary (${k}), less than ${z.toSides.toFixed(2)} m`);
+  /* the building rules of the subdivision that can be read from house.json */
+  const r = H.site.rules, m2 = q => q[2] * q[3], im = H.site.imagined, roof = house.roof, [e, f, g, h] = corners(im.terrace), out = Math.max(0, m2(im.terrace) - Math.max(0, Math.min(g, z.rect[0] + z.rect[2]) - Math.max(e, z.rect[0])) * Math.max(0, Math.min(h, z.rect[1] + z.rect[3]) - Math.max(f, z.oneStorey[1])));
+  if (roof.eaves > r.eaves + .001) fail(`kroonlijst ${roof.eaves.toFixed(2)} m, the rules allow ${r.eaves.toFixed(2)} m`);
+  if (roof.outer(D / 2) > r.ridge) fail(`ridge ${roof.outer(D / 2).toFixed(2)} m, the rules allow ${r.ridge.toFixed(2)} m`);
+  if (H.roof.pitch > r.pitch) fail(`roof slope ${H.roof.pitch}°, the rules allow ${r.pitch}°`);
+  if (out > r.terrace) fail(`terrace outside the building zone ${out.toFixed(1)} m², the rules allow ${r.terrace} m²`);
+  if (m2(im.path) > r.pathShare * house.site.area) fail(`garden paths ${m2(im.path).toFixed(1)} m², the rules allow ${(r.pathShare * house.site.area).toFixed(1)} m²`);
 }
 
 if (bad.length) { console.error([...new Set(bad)].join('\n')); process.exit(1); }

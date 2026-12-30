@@ -53,12 +53,16 @@
       "sewer": [[5.70, 17.81], [6.60, 17.79]],
       "gullies": [[13.86, 20.74, 1.47, 0.42], [15.41, 26.51, 1.47, 0.42], [-22.63, 20.81, 1.47, 0.42], [-23.20, 26.68, 1.47, 0.42]],
       "utilityCap": [12.65, 18.52],
-      "levels": [[6.0, 10.1, -0.03], [6.1, -4.7, 0.05], [6.5, -16.4, 0.03], [7.3, -35.1, 0.00], [16.4, 4.7, 0.15], [20.0, 18.4, -0.07], [-4.2, 24.5, 0.04], [-8.1, 14.4, 0.03], [-8.7, -6.2, 0.05], [-7.9, -24.7, -0.06], [-15.3, -20.8, -0.15], [-23.3, 15.4, 0.14]]
+      "levels": [[5.5, 10.7, -0.03], [5.7, -3.6, 0.05], [6.1, -15.3, 0.03], [7.2, -34.0, 0.00], [16.1, 5.5, 0.15], [19.6, 18.9, -0.07], [-4.4, 25.2, 0.04], [-8.7, 15.6, 0.03], [-9.1, -5.0, 0.05], [-8.4, -24.0, -0.06], [-15.7, -19.7, -0.15], [-23.6, 16.1, 0.14]]
+    },
+    "rules": { "eaves": 6.00, "ridge": 12.00, "pitch": 45, "floorAboveGround": 0.30, "terrace": 30, "pathShare": 0.05 },
+    "planned": {
+      "driveway": { "from": -3.00, "width": 4.00, "paving": "permeable" }
     },
     "imagined": {
       "terrace": [4.40, -3.60, 5.60, 3.60],
       "path": [3.40, 8.50, 1.20, 10.10],
-      "trees": [[12.6, -13.5, 5.0], [-0.6, -21.5, 6.0], [11.8, -27.0, 5.5], [1.2, 14.6, 4.0],
+      "trees": [[12.6, -13.5, 5.0], [-0.6, -21.5, 6.0], [11.8, -27.0, 5.5], [9.0, 14.8, 4.0],
         [-19.5, -44, 8], [-15, -62, 9], [15.2, -47, 8], [16.8, -69, 9],
         [-16, -96, 11], [-9, -98, 12], [-1, -96, 10], [7, -97, 12], [15, -94, 11], [24, -92, 12], [33, -90, 11],
         [20, -21, 7], [33, -20, 8], [41, -3, 8], [27, 9, 6], [40, 12, 7], [-31.5, -16, 7], [-38, -24, 9], [-30, -36, 8], [-34, -52, 9],
@@ -238,8 +242,10 @@
       "Boundaries, building zone, street, hedges, fences and neighbours come from the subdivision plan, read from the drawing to about 1 cm. Positions are measured from the house.",
       "The front wall stands on the front line of the building zone, 10 m from the street boundary and 15.50 m from the middle of the road. The house fills the full 10.00 m width of the zone and 8.50 m of the 12.00 m depth.",
       "There is no room left at the sides: 3.00 m on the left, and 3.00 m on the right at the street, widening to 3.56 m at the garden. Check whether cladding, gutters and roof edges may stick out of the zone.",
-      "The plan does not name the bike path. The 1.7 m strip between the plots and the street hedge is taken to be it.",
-      "The street hedge has no gap in front of the plot, so a driveway needs an opening.",
+      "The bike path is the 1.7 m strip between the plots and the street hedge.",
+      "Driveway: 4.00 m wide on the left, from the road to the front wall, with a 4.00 m opening in the hedge. It has to be permeable or have wide joints. The hedge and the kerb lie outside the plot, so opening them needs permission from the road authority.",
+      "Rules checked: at most 2 storeys, kroonlijst 6 m, ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground, terrace 30 m² outside the building zone, garden paths 5% of the plot (42 m²).",
+      "Outbuildings: behind the house, separate from it, 40 m² in total, 2 to 3 m high and 1 m from the side and back boundaries. New boundary: hedge or ivy on wire, at most 2 m high, and 0.80 m in front of the house.",
       "Heights (grey) are relative to the average ground at the house. On the plot they differ less than 0.10 m, so 3D shows flat ground.",
       "Imagined (dashed green): terrace, front path, trees and shrubs. Fence and hedge heights, roof shapes and the far sides of the neighbours' houses are guesses too."
     ],
@@ -266,8 +272,8 @@
       "The side walls stand 3.00 m from both boundaries, more than the 1.90 m that side windows generally need."
     ],
     "section": [
-      "The kroonlijst (6.00 m) is measured from the ground floor level. From the street, everything may be 0.20 to 0.40 m lower.",
-      "Still to confirm: 3.00 m per storey, the 40° roof, and its 0.35 m thickness."
+      "The kroonlijst is 6.00 m above the ground floor, exactly the maximum of the subdivision rules. They do not say where to measure from. Measured from the ground, a raised floor would make it too high.",
+      "The ridge (9.57 m) and the 40° roof stay within the rules (12 m and 45°). Still to confirm: 3.00 m per storey and the 0.35 m roof thickness."
     ],
     "bathroom": [
       "Shower slab of 1.20 × 1.20 m, level with the floor, sloping to a channel at the back wall.",

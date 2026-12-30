@@ -7,7 +7,8 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - Exterior walls about 0.40 m, interior walls 0.10 to 0.12 m.
 - In the drawings the street is at the bottom and the garden at the top. The garden faces 63° (east-north-east), the street west-south-west and the right side south-south-east. This follows from the coordinates on the subdivision plan (v20); before that, north-east was assumed.
 - The plot is Lot 3 of the subdivision, 847 m². The front wall stands on the front line of the building zone, 10 m from the street boundary. The zone is 10 m wide, so the house has no room to move sideways, and 12 m deep for two storeys plus 3 m for one storey.
-- Kroonlijst 6.0 to 6.5 m, ridge parallel to the street. Roof slope assumed to be 40°, and at least that is advisable.
+- Subdivision rules: at most 2 storeys, kroonlijst 6 m (so not the 6.5 m considered earlier), ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground. The city's zoning plan (RUP) comes first where the two differ. It has not been checked yet.
+- Kroonlijst 6.00 m, ridge parallel to the street. Roof slope assumed to be 40°, and at least that is advisable.
 
 ## Rules
 - The parents' bedroom and the bathroom face the garden.
@@ -29,16 +30,17 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - **Laundry:** dryer on top of the washer, with a cupboard beside it.
 - **Furniture:** IKEA ÅLHULT table with GRÖNSTA chairs, Maisons du Monde Times Square sofa bed.
 - **Floors:** the same dark 60 × 60 cm tile in every tiled room, hall included, and on the false wall in the shower. Click PVC in the office, bedrooms, landing, corridor and attic, a bit darker and more even than before (v19).
+- **Driveway:** 4 m wide on the left side, seen from the street, from the road to the house, with an opening in the hedge. Permeable or with wide joints (rule) (v20).
 - **Ventilation:** system D. The ducts run between the floors.
 
 ## To confirm
 **Architect**
-- Floor-to-floor height. 3.00 m is assumed; 3.10 m on the ground floor leaves more room for ducts.
-- Kroonlijst height, where it is measured from, and the allowed roof slope.
+- Floor-to-floor height. 3.00 m is assumed. The 3.10 m on the ground floor that would leave more room for ducts puts the kroonlijst at 6.10 m, above the maximum of 6 m.
+- Where the kroonlijst is measured from. At 6.00 m above the ground floor it is at the maximum, so a raised floor may make it too high.
+- Which section of the rules applies to Lot 3. The text gives free-standing houses to Lot 1 and semi-detached ones to Lots 2 and 3, but the plan draws Lot 3 as free-standing.
 - Safety glass or a guard at the street window above the first attic step.
 - What the rules require around an open attic hatch.
 - Side walls stand 3.00 m from both boundaries, exactly the edge of the building zone. May cladding, gutters and roof edges stick out of it?
-- The written rules of the subdivision: allowed heights, roof shape, parking and paving. The drawing does not give them.
 - Floor depth under the shower slab (about 10 cm).
 
 **Engineer**
@@ -52,8 +54,6 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - Hood: recirculating, or a duct of about 2.3 m through the storage room.
 
 **Ourselves**
-- Where does the car go? The street hedge has no gap in front of the plot.
-- Is the strip between the plot and the street hedge the bike path?
 - Office door on the hall, or on the living area as first planned?
 - Sitting area fully open to the dining area, or a partial wall or sliding doors?
 - Real chaise width of the sofa (0.95 m is estimated from photos), and whether its parts fit through the doors.
