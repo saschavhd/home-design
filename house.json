@@ -57,17 +57,18 @@
     },
     "rules": { "eaves": 6.00, "ridge": 12.00, "pitch": 45, "floorAboveGround": 0.30, "publicLevel": -0.07, "terrace": 30, "pathShare": 0.05 },
     "planned": {
-      "driveway": { "from": -3.00, "width": 4.00, "paving": "permeable" }
+      "driveway": { "from": -3.00, "width": 4.00, "toHouse": 1.00, "paving": "permeable" },
+      "stonePath": [[-0.80, 8.50, 11.60, 1.00], [-0.80, -0.80, 0.80, 9.30], [0.00, -0.80, 4.40, 0.80], [10.00, -0.80, 0.80, 9.30]]
     },
     "imagined": {
       "terrace": [4.40, -3.60, 5.60, 3.60],
-      "path": [3.40, 8.50, 1.20, 10.10],
+      "path": [3.40, 9.50, 1.20, 9.10],
       "trees": [[12.6, -13.5, 5.0], [-0.6, -21.5, 6.0], [11.8, -27.0, 5.5], [9.0, 14.8, 4.0],
         [-19.5, -44, 8], [-15, -62, 9], [15.2, -47, 8], [16.8, -69, 9],
         [-16, -96, 11], [-9, -98, 12], [-1, -96, 10], [7, -97, 12], [15, -94, 11], [24, -92, 12], [33, -90, 11],
         [20, -21, 7], [33, -20, 8], [41, -3, 8], [27, 9, 6], [40, 12, 7], [-31.5, -16, 7], [-38, -24, 9], [-30, -36, 8], [-34, -52, 9],
         [-24, 38, 9], [-12, 40, 8], [1, 38.5, 9], [13, 40, 8], [26, 38, 9], [40, 39, 8], [-40, 40, 9]],
-      "shrubs": [[-2.3, -30.6, 1.1], [0.6, -30.7, 1.3], [3.4, -30.6, 1.0], [6.4, -30.7, 1.3], [9.3, -30.6, 1.1], [12.2, -30.5, 1.3], [14.3, -29.0, 1.2], [13.9, -24.5, 1.0], [13.5, -19.0, 1.2], [11.6, 5.4, 0.8], [11.5, 7.0, 0.9], [7.0, 9.1, 0.6], [8.1, 9.1, 0.6]],
+      "shrubs": [[-2.3, -30.6, 1.1], [0.6, -30.7, 1.3], [3.4, -30.6, 1.0], [6.4, -30.7, 1.3], [9.3, -30.6, 1.1], [12.2, -30.5, 1.3], [14.3, -29.0, 1.2], [13.9, -24.5, 1.0], [13.5, -19.0, 1.2], [11.6, 5.4, 0.8], [11.5, 7.0, 0.9], [7.0, 9.95, 0.6], [8.1, 9.95, 0.6]],
       "futureHouses": { "eaves": 6.00, "ridge": 9.00 }
     }
   },
@@ -179,9 +180,8 @@
     { "id": "fridge", "type": "fridge", "level": "ground", "rect": [5.40, 0.45, 0.92, 0.74], "front": "s", "label": "fridge\nfreezer", "reserve": [5.35, 0.40, 1.02, 0.79] },
     { "id": "dining-table", "type": "dining", "level": "ground", "rect": [7.825, 1.35, 0.80, 1.70], "extended": 2.20, "label": "table {size}\nÅLHULT", "product": "IKEA ÅLHULT, 1.70 m (2.20 m extended), with 6 GRÖNSTA chairs" },
     { "id": "sofa", "type": "sofa", "level": "ground", "rect": [7.99, 4.57, 1.56, 3.25], "chaise": 0.95, "front": "w", "label": "sofa bed {size}", "product": "Maisons du Monde Times Square, 3.25 × 1.56 m" },
-    { "id": "coffee-table", "type": "coffee-table", "level": "ground", "rect": [7.625, 5.895, 0.60, 0.60], "front": "e", "asideX": 6.93 },
-    { "id": "rug", "type": "rug", "level": "ground", "rect": [6.71, 5.02, 2.32, 2.36] },
-    { "id": "tv", "type": "tv", "level": "ground", "rect": [6.06, 5.30, 0.36, 1.80], "front": "e", "label": "TV" },
+    { "id": "coffee-table", "type": "coffee-table", "level": "ground", "rect": [7.83, 5.845, 0.40, 0.70], "front": "e", "asideX": 6.60 },
+    { "id": "tv", "type": "tv", "level": "ground", "rect": [6.06, 5.30, 0.42, 1.80], "front": "e", "label": "TV", "product": "IKEA BESTÅ, black-brown with Hedeviken dark brown oak veneer, 180 × 42 × 38 cm" },
     { "id": "freezer", "type": "freezer", "level": "ground", "rect": [0.40, 3.35, 0.65, 0.60], "front": "e", "label": "freezer" },
     { "id": "pantry", "type": "shelves", "level": "ground", "rect": [0.40, 1.12, 0.50, 2.16], "front": "e", "food": true, "label": "pantry shelves 2.16 m" },
     { "id": "heat-pump", "type": "heat-pump", "level": "ground", "rect": [0.40, 0.45, 0.65, 0.60], "front": "e", "label": "heat\npump" },
@@ -210,7 +210,7 @@
     { "level": "ground", "between": ["kitchen.side", "island"], "axis": "x", "at": 2.62 },
     { "level": "ground", "between": ["island", 3.98], "axis": "y", "at": 5.27 },
     { "level": "ground", "between": ["fridge", "island"], "axis": "y", "at": 5.85 },
-    { "level": "ground", "between": ["tv", "sofa"], "axis": "x", "at": 5.12 },
+    { "level": "ground", "between": ["tv", "sofa"], "axis": "x", "at": 5.42 },
     { "level": "first", "between": ["hot-tub", "double-basin"], "axis": "x", "at": 1.12, "detail": true },
     { "level": "first", "between": ["hot-tub", "shower"], "axis": "y", "at": 0.72, "detail": true }
   ],
@@ -243,16 +243,19 @@
       "The front wall stands on the front line of the building zone, 10 m from the street boundary and 15.50 m from the middle of the road. The house fills the full 10.00 m width of the zone and 8.50 m of the 12.00 m depth.",
       "There is no room left at the sides: 3.00 m on the left, and 3.00 m on the right at the street, widening to 3.56 m at the garden. Check whether cladding, gutters and roof edges may stick out of the zone.",
       "The bike path is the 1.7 m strip between the plots and the street hedge.",
-      "Driveway: 4.00 m wide on the left, from the road to the front wall, with a 4.00 m opening in the hedge. It has to be permeable or have wide joints. The hedge opening is outside the plot: it is made on request, at most 4 m wide.",
+      "Driveway: 4.00 m wide on the left, from the bike path to 1.00 m before the front wall, with a 4.00 m opening in the hedge. It has to be permeable or have wide joints. The hedge opening is outside the plot: it is made on request, at most 4 m wide.",
       "Rules checked: at most 2 storeys, kroonlijst 6 m, ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground, terrace 30 m² outside the building zone, garden paths 5% of the plot (42 m²).",
       "A garage has to be part of the house. Other outbuildings: behind the house, 40 m² in total, 2 to 3 m high and 1 m from the side and back boundaries. Native plants only along the street and the boundaries. New boundary: hedge or ivy on wire, at most 2 m high, and 0.80 m in front of the house.",
       "Heights (grey) are relative to the average ground at the house. The ground floor lies 0.10 m above it, so there is one low step at the front door and the garden doors. On the plot they differ less than 0.10 m, so 3D shows flat ground.",
+      "Stone path around the house, except at the terrace: 1.00 m wide in front and 0.80 m on the other sides, with wide joints. Together with the front path to the street it is 41 m², just under the 42 m² the rules allow.",
       "Imagined (dashed green): terrace, front path, trees and shrubs. Fence and hedge heights, roof shapes and the far sides of the neighbours' houses are guesses too."
     ],
     "ground": [
       "The stair starts beside the front door and rises toward the garden, with the WC under its high end (about 2.00 m at the low end).",
       "Garden doors at the dining table: 2.80 m wide, down to the floor.",
       "Table is the IKEA ÅLHULT (1.70 m, or 2.20 m extended). Six GRÖNSTA chairs fit.",
+      "TV cabinet is the IKEA BESTÅ in black-brown with Hedeviken dark brown fronts, 1.80 × 0.42 × 0.38 m, with the TV standing on it.",
+      "Wooden coffee table of 0.70 × 0.40 m: 0.32 m free on both sides to reach the middle seats, 0.40 m in front of them. Folded out as a bed, the table moves to the TV cabinet.",
       "Sofa bed is the Times Square, 3.25 × 1.56 m. The chaise width of 0.95 m is estimated from photos.",
       "The opening between dining and sitting carries the first floor: an engineer has to size the beam.",
       "The same dark tile in every room, except click PVC in the office."

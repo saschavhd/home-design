@@ -96,14 +96,14 @@ function site(H) {
   const near = d => shift(s.nearEdge, -d), far = d => shift(s.farEdge, d);
   const lines = { plotLine: s.plotLine, nearVerge: near(s.verge), nearKerb: near(s.kerb), nearGutter: near(s.gutter), nearEdge: s.nearEdge, farEdge: s.farEdge, farGutter: far(s.gutter * .8), farKerb: far(s.kerb * .92), farStrips: s.farStrips.map(far) };
   const strip = h => h.strip === 'near' ? [lines.nearKerb, lines.nearVerge] : [lines.farKerb, lines.farStrips[0]];
-  /* the driveway runs from the front wall to the road, straight across the bike path; the hedge opens over its width */
-  const v = planned.driveway, x0 = v.from, x1 = v.from + v.width, cut = l => clip(l, x0, x1), driveway = { ...v, x0, x1, onPlot: [[x0, D], [x1, D], ...cut(s.plotLine).reverse()], crossing: [...cut(lines.nearVerge), ...cut(s.nearEdge).reverse()] };
+  /* the driveway stops a little before the front wall and starts at the bike path; the hedge opens over its width */
+  const v = planned.driveway, x0 = v.from, x1 = v.from + v.width, cut = l => clip(l, x0, x1), driveway = { ...v, x0, x1, shape: [[x0, D + v.toHouse], [x1, D + v.toHouse], ...cut(s.plotLine).reverse()] };
   const open = plan.hedges.flatMap(h => h.strip === 'near' && h.from < x0 && h.to > x1 ? [{ ...h, to: x0 }, { ...h, id: h.id + '-2', from: x1 }] : [h]);
   const hedges = open.map(h => ({ ...h, sides: h.strip ? strip(h).map(l => clip(l, h.from, h.to)) : [shift(h.line, -h.width / 2), shift(h.line, h.width / 2)] }));
   const middle = s.nearEdge.map((p, i) => { const q = s.farEdge[i]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; });
   /* free distances from the outside walls to the boundaries */
   const gaps = { leftStreet: toLine([0, D], A, E), leftGarden: toLine([0, 0], A, E), rightStreet: toLine([W, D], B, C), rightGarden: toLine([W, 0], B, C), garden: toLine([W / 2, 0], C, E), street: toLine([W / 2, D], A, B) };
-  return { plan, imagined, rules, driveway, lines, hedges, middle, gaps, plot: plan.plot.corners, area: areaOf(plan.plot.corners) };
+  return { plan, imagined, rules, driveway, stonePath: planned.stonePath, lines, hedges, middle, gaps, plot: plan.plot.corners, area: areaOf(plan.plot.corners) };
 }
 export const loadHouse = async () => { const r = await fetch(new URL('../house.json', import.meta.url), { cache: 'no-cache' }); if (!r.ok) throw Error(`house.json: ${r.status}`); return prepare(await r.json()); };
 export const size = ([, , w, d]) => `${Math.max(w, d).toFixed(2)} × ${Math.min(w, d).toFixed(2)}`;

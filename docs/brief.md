@@ -29,9 +29,10 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - **Storage:** heat pump, electrical board, a separate freezer in the corner, pantry shelves.
 - **Bathroom:** a double shower with a 1.20 × 1.20 m slab, two 20 cm rain heads facing each other on 25 cm arms, both taps on the false wall. Corner hot tub, double basin.
 - **Laundry:** dryer on top of the washer, with a cupboard beside it.
-- **Furniture:** IKEA ÅLHULT table with GRÖNSTA chairs, Maisons du Monde Times Square sofa bed.
+- **Furniture:** IKEA ÅLHULT table with GRÖNSTA chairs, Maisons du Monde Times Square sofa bed, IKEA BESTÅ TV cabinet in black-brown with dark brown fronts, a small rectangular wooden coffee table, no rug (v20).
 - **Floors:** the same dark 60 × 60 cm tile in every tiled room, hall included, and on the false wall in the shower. Click PVC in the office, bedrooms, landing, corridor and attic, a bit darker and more even than before (v19).
-- **Driveway:** 4 m wide on the left side, seen from the street, from the road to the house, with an opening in the hedge, made on request and at most 4 m wide. Permeable or with wide joints (rule) (v20).
+- **Driveway:** 4 m wide on the left side, seen from the street, from the bike path to 1 m before the house, with an opening in the hedge, made on request and at most 4 m wide. Permeable or with wide joints (rule) (v20).
+- **Stone path:** around the house except at the terrace, 1.00 m wide in front and 0.80 m elsewhere, because garden paths may cover at most 5% of the plot. Now 41 of the 42 m² (v20).
 - **Heights:** 2.90 m per storey, ceilings of 2.50 m, ground floor 10 cm above the ground. That puts the kroonlijst at 5.97 m above the lowest level measured on the street side, where 6 m is the maximum (v20).
 - **Ventilation:** system D. The ducts run between the floors.
 

@@ -2,12 +2,14 @@
 
 ## v20-plot
 
-Draft, built on top of the v19-floors draft. The rooms do not change; the storeys become 10 cm lower.
+Draft, built on top of the v19-floors draft. The rooms keep their sizes; the storeys become 10 cm lower.
 
 - **Plot:** Lot 3 at its real size, with the building zone and the house on the front line of that zone, 3.00 m from both side boundaries.
 - **North:** the garden faces 63° (east-north-east) instead of the 45° assumed so far, so the sun in 3D and the sun labels on the plans changed.
 - **Surroundings:** street, bike path, hedges, fences, the neighbours' houses, Lots 1 and 2 and the land behind. All from the subdivision plan.
-- **Driveway:** 4.00 m wide on the left, from the road to the front wall, with an opening in the street hedge.
+- **Driveway:** 4.00 m wide on the left, from the bike path to 1 m before the front wall, with an opening in the street hedge.
+- **Stone path:** around the house, except at the terrace. 1.00 m wide in front and 0.80 m on the other sides.
+- **Sitting area:** no rug, a rectangular wooden coffee table of 0.70 × 0.40 m instead of the round one, and a black cabinet with dark brown wooden doors (IKEA BESTÅ, 1.80 × 0.42 m) with the TV standing on it.
 - **Heights:** storeys of 2.90 m instead of 3.00 m, ceilings of 2.50 m instead of 2.60 m, and the ground floor 10 cm above the ground. The kroonlijst stays under 6 m, measured from the public street side as the zoning plan asks. Steps of 19.3 cm to the first floor and 22.3 cm to the attic.
 - **Attic hatch:** the opening is 2.71 m long instead of 2.36 m, for headroom on the first attic steps: at least 2.05 m, where the outer corner would have had 1.83 m. Two leaves of 2.26 m swing up, and the last 0.45 m is a thin fixed panel.
 - **Rules:** the subdivision rules are under `site.rules`, and `npm run check` tests the house against them.

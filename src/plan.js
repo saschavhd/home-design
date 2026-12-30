@@ -52,8 +52,7 @@ const SHAPES = {
     p.poly([[x, y], [x + w, y], [x + w, y + d], [x, y + d], [x, y + d - c], [x + w - b, y + d - c], [x + w - b, y + c], [x, y + c]], dash);
     boxLabel(p, [x + w - b, y + c, b, d - 2 * c].map((v, i) => i === 1 ? y : i === 3 ? d : v), f.label.replace('{size}', size(f.rect)));
   },
-  'coffee-table'(p, f) { const [x, y, w] = f.rect; p.circle(x + w / 2, y + w / 2, w / 2, dash); },
-  rug(p, f) { p.rect(f.rect, { fill: '#f6f3ec', stroke: '#ddd5c6' }); },
+  'coffee-table'(p, f) { p.rect(f.rect, { ...dash, fill: '#efe3d2' }); },
   'corner-tub'(p, f) { const [x, y, w, d] = f.rect, e = f.straight; p.poly([[x, y], [x + w, y], [x + w, y + e], [x + e, y + d], [x, y + d]], { ...dash, fill: p.detail ? '#ece6f3' : '#fafafa' }); p.text(x + w * .42, y + d * .42, f.label.replace('{size}', size(f.rect)), { s: p.detail ? 11 : 9, weight: 400, fill: GREY }); },
   'false-wall'(p, f) { p.rect(f.rect, { fill: '#c9c9ce' }); },
   shower(p, f) {
@@ -71,7 +70,7 @@ const SHAPES = {
   'table-tennis'(p, f) { const [x, y, w, d] = f.rect; p.rect(f.rect, { fill: '#e3edf5', stroke: LINE, 'stroke-dasharray': '3 2' }); p.line(x + w / 2, y - .15, x + w / 2, y + d + .15, {}); p.text(x + w / 2, y + d + .27, f.label.replace('{size}', size(f.rect)), { s: 10, weight: 400, fill: GREY }); },
 };
 function furniture(p, house, level) {
-  for (const f of [...house.H.furniture].sort((a, b) => (b.type === 'rug') - (a.type === 'rug'))) {
+  for (const f of house.H.furniture) {
     if (f.level !== level) continue;
     if (SHAPES[f.type]) SHAPES[f.type](p, f); else { p.rect(f.rect, dash); boxLabel(p, f.rect, f.label, p.detail ? 11 : 9); }
     if (f.sideLabel) p.text(f.rect[0] - .05, f.rect[1] + .06, f.sideLabel, { s: 9, weight: 400, fill: GREY, anchor: 'end' });
@@ -227,8 +226,9 @@ function siteplan(house) {
   p.poly(site.plot, { fill: '#e9f2df', stroke: RED, 'stroke-width': 2.4 });
   for (const q of [...plan.lots, { zone: plan.zone.rect, oneStorey: plan.zone.oneStorey }]) { p.rect(q.zone, { fill: '#fbe3c8', stroke: '#c07a2c', 'stroke-dasharray': '6 3' }); p.rect(q.oneStorey, { fill: '#fdf3e6', stroke: '#c07a2c', 'stroke-dasharray': '6 3' }); }
   const made = { fill: 'none', stroke: GREEN, 'stroke-dasharray': '3 2' };
-  for (const q of [site.driveway.onPlot, site.driveway.crossing]) p.poly(q, { fill: '#cfccc4', stroke: INK, 'stroke-width': .8 });
+  p.poly(site.driveway.shape, { fill: '#cfccc4', stroke: INK, 'stroke-width': .8 });
   for (const r of [im.terrace, im.path]) p.rect(r, { ...made, fill: '#e6e3dc' });
+  for (const r of site.stonePath) p.rect(r, { fill: '#c9c3b6' });
   for (const [x, y, r] of im.shrubs) p.circle(x, y, r / 2, { ...made, fill: '#dbe8cf' });
   for (const [x, y, t] of im.trees) if (y > y0 + 2 && y < y1 - 2 && x > x0 + 2 && x < x1 - 2) p.circle(x, y, t * .28, { ...made, fill: '#cfe3c0', 'fill-opacity': .6 });
   for (const q of site.hedges) p.poly([...q.sides[0], ...[...q.sides[1]].reverse()], { fill: '#8fbf7a', stroke: GREEN, 'stroke-width': .7 });

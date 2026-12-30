@@ -18,7 +18,7 @@ for (const f of H.furniture) {
     const g = house.grids[l]; if (g) g.cells.forEach((col, i) => col.forEach((o, k) => { if (o.t !== 'r' && o.t !== 'd' && overlap(r, [g.xs[i], g.ys[k], g.xs[i + 1] - g.xs[i], g.ys[k + 1] - g.ys[k]])) fail(`${f.id} stands in a wall near x ${g.xs[i]}, y ${g.ys[k]}`); }));
   }
 }
-const solid = H.furniture.filter(f => f.rect && f.type !== 'rug');
+const solid = H.furniture.filter(f => f.rect);
 solid.forEach((f, i) => solid.slice(i + 1).forEach(g => { if (f.level === g.level && overlap(f.rect, g.rect) && ![f, g].every(q => ['sofa', 'coffee-table'].includes(q.type))) fail(`${f.id} and ${g.id} overlap`); }));
 for (const m of H.measures) { const { gap } = house.measure(m); if (gap <= 0) fail(`no space left between ${m.between.join(' and ')}`); }
 house.stairs.forEach((s, l) => { const o = house.openings[l]; if (Math.abs(o[1] - s.end) > .011 || o[0] > s.x[0] + .001 || o[0] + o[2] < s.x[1] - .001) fail(`${s.id} does not line up with the opening above it`); });
@@ -41,7 +41,8 @@ if (house.site) {
   if (roof.outer(D / 2) + H.heights.aboveGround - r.publicLevel > r.ridge) fail(`ridge ${roof.outer(D / 2).toFixed(2)} m, the rules allow ${r.ridge.toFixed(2)} m`);
   if (H.roof.pitch > r.pitch) fail(`roof slope ${H.roof.pitch}°, the rules allow ${r.pitch}°`);
   if (out > r.terrace) fail(`terrace outside the building zone ${out.toFixed(1)} m², the rules allow ${r.terrace} m²`);
-  if (m2(im.path) > r.pathShare * house.site.area) fail(`garden paths ${m2(im.path).toFixed(1)} m², the rules allow ${(r.pathShare * house.site.area).toFixed(1)} m²`);
+  const paths = [im.path, ...house.site.stonePath].reduce((s, q) => s + m2(q), 0);
+  if (paths > r.pathShare * house.site.area) fail(`garden paths ${paths.toFixed(1)} m², the rules allow ${(r.pathShare * house.site.area).toFixed(1)} m²`);
 }
 
 if (bad.length) { console.error([...new Set(bad)].join('\n')); process.exit(1); }
