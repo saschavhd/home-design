@@ -10,6 +10,10 @@ Also: [attic](plans/attic.svg), [section](plans/section.svg), [bathroom](plans/b
 
 ## Look at it
 
+Online: [3D walkthrough](https://saschavhd.github.io/home-design/) and [2D plans](https://saschavhd.github.io/home-design/plans.html). They follow `main`.
+
+On your own computer:
+
 ```
 npm start
 ```
