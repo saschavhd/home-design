@@ -1,6 +1,6 @@
 {
   "version": "v21-deeper-house",
-  "title": "House 9 m deep, and hedges along the back garden",
+  "title": "House 9 m deep, and hedges along both sides",
   "date": "2027-01-01",
 
   "footprint": [10.00, 9.00],
@@ -55,10 +55,10 @@
       "utilityCap": [12.65, 19.02],
       "levels": [[5.5, 11.20, -0.03], [5.7, -3.10, 0.05], [6.1, -14.80, 0.03], [7.2, -33.50, 0.00], [16.1, 6.00, 0.15], [19.6, 19.40, -0.07], [-4.4, 25.70, 0.04], [-8.7, 16.10, 0.03], [-9.1, -4.50, 0.05], [-8.4, -23.50, -0.06], [-15.7, -19.20, -0.15], [-23.6, 16.60, 0.14]]
     },
-    "rules": { "eaves": 6.00, "ridge": 12.00, "pitch": 45, "floorAboveGround": 0.30, "publicLevel": -0.07, "terrace": 30, "pathShare": 0.05, "hedge": 2.00, "hedgeOpening": 4.00, "frontSidePaved": 0.50, "frontCars": 1 },
+    "rules": { "eaves": 6.00, "ridge": 12.00, "pitch": 45, "floorAboveGround": 0.30, "publicLevel": -0.07, "terrace": 30, "pathShare": 0.05, "hedge": 2.00, "hedgeInFront": 0.80, "hedgeOpening": 4.00, "frontSidePaved": 0.50, "frontCars": 1 },
     "planned": {
       "driveway": { "from": -3.00, "width": 5.00, "toHouse": 2.60, "opening": { "from": -2.00, "width": 4.00 }, "taper": 1.50, "cars": [[-2.45, 11.70, 1.90, 4.80], [0.05, 11.70, 1.90, 4.80]], "grassStrips": [[-1.95, 11.60, 0.90, 4.50], [0.60, 11.60, 0.90, 4.50]], "paving": "permeable" },
-      "gardenHedges": { "along": ["left", "right"], "height": 2.00, "width": 0.30, "fromBoundary": 0.30, "from": 0.00, "plant": "hornbeam" },
+      "gardenHedges": { "along": ["left", "right"], "height": 2.00, "width": 0.30, "fromBoundary": 0.35, "from": 9.00, "plant": "hornbeam" },
       "pathPaving": "grass-tiles",
       "frontPath": [[2.00, 9.00, 2.60, 1.00], [2.00, 10.00, 1.20, 9.10]],
       "housePath": [[-0.80, 9.00, 2.80, 1.00], [4.60, 9.00, 6.20, 1.00], [-0.80, -0.80, 0.80, 9.80], [0.00, -0.80, 4.40, 0.80], [10.00, -0.80, 0.80, 9.80]]
@@ -252,7 +252,7 @@
       "A garage has to be part of the house. Other outbuildings: behind the house, 40 m² in total, 2 to 3 m high and 1 m from the side and back boundaries. Native plants only along the street and the boundaries. New boundary: hedge or ivy on wire, at most 2 m high, and 0.80 m in front of the house.",
       "Heights (grey) are relative to the average ground at the house. The ground floor lies 0.10 m above it, so there is one low step at the front door and the garden doors. On the plot they differ less than 0.10 m, so 3D shows flat ground.",
       "Path of grass tiles around the house, except at the terrace: 1.00 m wide in front and 0.80 m on the other sides. The path from the street to the front door runs along the driveway without a green strip between them, 1.20 m wide, and turns to the door just before the front wall. It has ordinary tiles with wide joints, because it is used every day. Together they are 41.7 m², just under the 42.3 m² the rules allow, so nothing can be added. Grass tiles are counted in full.",
-      "Hedges in the back garden: 2.00 m high and 0.30 m wide along the left and right side, from the back wall of the house to the end of the plot, with 0.30 m between the hedge and the plot line. Drawn as hornbeam, a native plant, because the rules ask for native plants along the boundaries.",
+      "Hedges: 2.00 m high and 0.30 m wide along the left and right side, from the front wall of the house to the end of the plot. In front of the house the rules allow only 0.80 m, so they stop there. There is 0.35 m between the hedge and the plot line, so the middle of the hedge is 0.50 m from it, the legal minimum for hedges. Drawn as hornbeam, a native plant, because the rules ask for native plants along the boundaries.",
       "Imagined (dashed green): terrace, trees and shrubs. Fence and hedge heights, roof shapes and the far sides of the neighbours' houses are guesses too."
     ],
     "ground": [

@@ -42,6 +42,7 @@ if (house.site) {
   if (H.roof.pitch > r.pitch) fail(`roof slope ${H.roof.pitch}°, the rules allow ${r.pitch}°`);
   if (out > r.terrace) fail(`terrace outside the building zone ${out.toFixed(1)} m², the rules allow ${r.terrace} m²`);
   for (const h of house.site.hedges.filter(h => h.own)) if (h.height > r.hedge) fail(`${h.id} is ${h.height.toFixed(2)} m high, the rules allow ${r.hedge.toFixed(2)} m`); else if (!h.sides.flat().every(q => inPolygon(house.site.plot, ...q))) fail(`${h.id} sticks out of the plot`);
+  if (H.site.planned.gardenHedges.from > D && H.site.planned.gardenHedges.height > r.hedgeInFront) fail(`the garden hedges run past the front wall, where at most ${r.hedgeInFront.toFixed(2)} m is allowed`);
   const v = house.site.driveway;
   if (v.opening.width > r.hedgeOpening) fail(`the opening in the street hedge is ${v.opening.width.toFixed(2)} m, at most ${r.hedgeOpening.toFixed(2)} m is allowed`);
   if (v.o0 < v.x0 - .001 || v.o1 > v.x1 + .001) fail('the opening in the street hedge lies outside the driveway');
