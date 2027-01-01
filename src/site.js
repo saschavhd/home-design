@@ -58,7 +58,7 @@ export function buildSite(HOUSE) {
   const S = Object.fromEntries(Object.entries(l).filter(([k]) => k !== 'farStrips').map(([k, v]) => [k, on(v)])), F = l.farStrips.map(on);
   band('plan', 'bike', -.012, S.plotLine, S.nearVerge); band('plan', 'verge', -.012, S.nearVerge, S.nearKerb); band('plan', 'road', -.02, S.nearGutter, S.farGutter); band('plan', 'verge', -.012, S.farKerb, F[0]); band('plan', 'paving', -.012, F[0], F[1]); band('plan', 'verge', -.012, F[1], F[3]);
   band('plan', 'kerb', .05, S.nearKerb, S.nearGutter); walls('plan', 'kerb', [...S.nearGutter].reverse(), G0, .05, false);
-  flat('plan', 'pavers', -.004, site.driveway.shape); for (const r of site.housePath) flat('plan', pathStone, -.003, corners4(r)); for (const r of site.frontPath) flat('plan', 'stone', -.003, corners4(r));
+  flat('plan', 'pavers', -.004, site.driveway.shape, site.driveway.grassStrips.map(corners4)); for (const r of site.housePath) flat('plan', pathStone, -.003, corners4(r)); for (const r of site.frontPath) flat('plan', 'stone', -.003, corners4(r));
   band('plan', 'kerb', .05, S.farGutter, S.farKerb); walls('plan', 'kerb', S.farGutter, G0, .05, false); band('plan', 'kerb', -.015, S.nearGutter, S.nearEdge); band('plan', 'kerb', -.015, S.farEdge, S.farGutter);
   for (const g of plan.gullies) box('plan', 'iron', g[0], -.02, g[1], g[0] + g[2], .055, g[1] + g[3]);
   for (const [x, z] of plan.sewer) box('plan', 'post', x - .27, G0, z - .27, x + .27, -.008, z + .27);
