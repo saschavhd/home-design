@@ -12,7 +12,7 @@ Draft.
 - **Parents:** +2.0 m². 0.90 m beside the bed on the garden side (was 0.55 m) and 1.27 m in front of the wardrobe (was 1.12 m).
 - **Laundry:** +1.2 m² and a cupboard of 1.51 m instead of 1.01 m.
 - **Roof:** same slope and eaves. The ridge is 21 cm higher, 9.68 m above the ground. The attic has 28.9 m² with 2 m of headroom or more (was 24.3 m²).
-- **Stone path:** no longer along the right side of the house. Garden paths go from 41.7 to 33.1 m², of the 42.3 m² allowed.
+- **Path:** grass tiles instead of stone, also from the front door to the street, and no longer along the right side of the house. Garden paths go from 41.7 to 33.1 m², of the 42.3 m² allowed.
 - **Drawings:** page height, 3D camera, inset map and several labels now follow the depth in `house.json`.
 
 - **Hedges:** a hornbeam hedge of 2.00 × 0.30 m along the left and right side of the back garden, 0.30 m from the plot line. Two imagined shrubs moved out of the way.

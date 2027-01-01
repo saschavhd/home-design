@@ -109,7 +109,7 @@ function site(H) {
   const middle = s.nearEdge.map((p, i) => { const q = s.farEdge[i]; return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; });
   /* free distances from the outside walls to the boundaries */
   const gaps = { leftStreet: toLine([0, D], A, E), leftGarden: toLine([0, 0], A, E), rightStreet: toLine([W, D], B, C), rightGarden: toLine([W, 0], B, C), garden: toLine([W / 2, 0], C, E), street: toLine([W / 2, D], A, B) };
-  return { plan, imagined, rules, driveway, stonePath: planned.stonePath, lines, hedges: [...hedges, ...gardenHedges], middle, gaps, plot: plan.plot.corners, area: areaOf(plan.plot.corners) };
+  return { plan, imagined, rules, driveway, housePath: planned.housePath, pathPaving: planned.pathPaving, lines, hedges: [...hedges, ...gardenHedges], middle, gaps, plot: plan.plot.corners, area: areaOf(plan.plot.corners) };
 }
 export const loadHouse = async () => { const r = await fetch(new URL('../house.json', import.meta.url), { cache: 'no-cache' }); if (!r.ok) throw Error(`house.json: ${r.status}`); return prepare(await r.json()); };
 export const size = ([, , w, d]) => `${Math.max(w, d).toFixed(2)} × ${Math.min(w, d).toFixed(2)}`;

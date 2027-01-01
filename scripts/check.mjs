@@ -42,7 +42,7 @@ if (house.site) {
   if (H.roof.pitch > r.pitch) fail(`roof slope ${H.roof.pitch}°, the rules allow ${r.pitch}°`);
   if (out > r.terrace) fail(`terrace outside the building zone ${out.toFixed(1)} m², the rules allow ${r.terrace} m²`);
   for (const h of house.site.hedges.filter(h => h.own)) if (h.height > r.hedge) fail(`${h.id} is ${h.height.toFixed(2)} m high, the rules allow ${r.hedge.toFixed(2)} m`); else if (!h.sides.flat().every(q => inPolygon(house.site.plot, ...q))) fail(`${h.id} sticks out of the plot`);
-  const paths = [im.path, ...house.site.stonePath].reduce((s, q) => s + m2(q), 0);
+  const paths = [im.path, ...house.site.housePath].reduce((s, q) => s + m2(q), 0);
   if (paths > r.pathShare * house.site.area) fail(`garden paths ${paths.toFixed(1)} m², the rules allow ${(r.pathShare * house.site.area).toFixed(1)} m²`);
 }
 
