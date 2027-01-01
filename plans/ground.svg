@@ -38,13 +38,15 @@
 <rect x="193.2" y="270" width="6.7" height="47.6" fill="#fff" stroke="#2f6fb5"/>
 <rect x="337.7" y="362.4" width="6.7" height="42" fill="#fff" stroke="#2f6fb5"/>
 <rect x="439.6" y="562.3" width="134.4" height="9" fill="#bfe0f7" stroke="#2f6fb5"/>
-<rect x="614.3" y="387.6" width="9" height="134.4" fill="#bfe0f7" stroke="#2f6fb5"/>
+<rect x="614.3" y="387.6" width="9" height="134.4" fill="none" stroke="#8fc1ee" stroke-dasharray="4 3"/>
+<g transform="translate(637.8 454.8) rotate(90)" text-anchor="middle"><text x="0" y="3.1" font-size="9" font-weight="600" fill="#2f6fb5">optional window</text></g>
 <rect x="614.3" y="172" width="9" height="89.6" fill="#bfe0f7" stroke="#2f6fb5"/>
 <rect x="439.6" y="80.7" width="156.8" height="9" fill="#bfe0f7" stroke="#2f6fb5"/>
 <line x1="439.6" y1="85.2" x2="596.4" y2="85.2" stroke="#2f6fb5"/>
 <g transform="translate(518 67.3)" text-anchor="middle"><text x="0" y="3.1" font-size="9" font-weight="600" fill="#2f6fb5">garden doors</text></g>
 <rect x="235.2" y="80.7" width="123.2" height="9" fill="#bfe0f7" stroke="#2f6fb5"/>
-<rect x="120.4" y="562.3" width="89.6" height="9" fill="#bfe0f7" stroke="#2f6fb5"/>
+<rect x="120.4" y="562.3" width="89.6" height="9" fill="none" stroke="#8fc1ee" stroke-dasharray="4 3"/>
+<g transform="translate(165.2 584.7)" text-anchor="middle"><text x="0" y="3.1" font-size="9" font-weight="600" fill="#2f6fb5">optional window</text></g>
 <rect x="76.7" y="365.2" width="9" height="89.6" fill="#bfe0f7" stroke="#2f6fb5"/>
 <path d="M266 555.6L266 499.6A56 56 0 0 1 322 555.6" fill="none" stroke="#2f6fb5"/>
 <path d="M337.7 404.4L295.7 404.4A42 42 0 0 1 337.7 362.4" fill="none" stroke="#2f6fb5"/>

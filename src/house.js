@@ -32,7 +32,7 @@ export function prepare(H) {
       room(true);
       for (const w of l.lowWalls) if (hit(w.rect)) { o.t = 'l'; o.h = w.height; }
       for (const d of l.doors) if (hit(d.rect)) { o.t = 'd'; o.finish = d.floor; }
-      for (const w of l.windows) if (hit(windowRect(w))) { o.t = 'n'; o.toFloor = !!w.toFloor; }
+      for (const w of l.windows) if (hit(windowRect(w))) { o.t = 'n'; o.toFloor = !!w.toFloor; o.optional = w.optional?.id; }
       o.open = hit(openings[n]);             /* no ceiling here: a stair goes up */
       o.void = n > 0 && hit(openings[n - 1]); /* no floor here: a stair comes up */
       return o;

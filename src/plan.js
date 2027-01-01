@@ -129,7 +129,10 @@ function floor(house, l, detail) {
   for (const d of L.doors) p.rect(d.rect, { fill: '#fff', stroke: BLUE });
   for (const w of L.windows) {
     const [x, y, a, b] = house.windowRect(w), v = w.wall === 'left' || w.wall === 'right', t = .16;
-    p.rect(v ? [x + (a - t) / 2, y, t, b] : [x, y + (b - t) / 2, a, t], { fill: GLASS, stroke: BLUE });
+    const pane = v ? [x + (a - t) / 2, y, t, b] : [x, y + (b - t) / 2, a, t];
+    /* a window we have not decided on: only a dashed outline in the wall, with its name outside */
+    if (w.optional) { p.rect(pane, { fill: w.optional.show ? GLASS : 'none', stroke: '#8fc1ee', 'stroke-dasharray': '4 3' }); if (!detail) p.text(v ? (w.wall === 'right' ? W + .14 : -.14) : x + a / 2, v ? y + b / 2 : w.wall === 'garden' ? -.12 : D + .12, 'optional window', { s: 9, weight: 600, fill: BLUE, vertical: v }); continue; }
+    p.rect(pane, { fill: GLASS, stroke: BLUE });
     if (w.toFloor) p.line(v ? x + a / 2 : x, v ? y : y + b / 2, v ? x + a / 2 : x + a, v ? y + b : y + b / 2, { stroke: BLUE });
     if (w.label && !detail) p.text(x + a / 2, w.wall === 'garden' ? -.12 : D + .12, w.label, { s: 9, weight: 600, fill: BLUE });
   }
@@ -180,7 +183,7 @@ function section(house) {
   for (const y of [0, D - T]) box(y, y + T, house.ground, roof.eaves, dark);
   box(T, D - T, house.ground, 0, { fill: '#c9c8c2' });
   const cut = (house.stairs[0].x[0] + house.stairs[0].x[1]) / 2;
-  H.levels.forEach((L, l) => { for (const w of L.windows || []) { if (!['garden', 'street'].includes(w.wall) || cut < w.from || cut > w.from + w.width) continue; const y = w.wall === 'garden' ? 0 : D - T; box(y, y + T, l * st + (w.toFloor ? 0 : H.heights.sill), l * st + H.heights.windowTop, { fill: GLASS, stroke: BLUE }); } });
+  H.levels.forEach((L, l) => { for (const w of L.windows || []) { if (w.optional && !w.optional.show) continue; if (!['garden', 'street'].includes(w.wall) || cut < w.from || cut > w.from + w.width) continue; const y = w.wall === 'garden' ? 0 : D - T; box(y, y + T, l * st + (w.toFloor ? 0 : H.heights.sill), l * st + H.heights.windowTop, { fill: GLASS, stroke: BLUE }); } });
   p.poly([[x(D), z(roof.eaves)], [x(D / 2), z(top)], [x(0), z(roof.eaves)], [x(0), z(roof.under(0))], [x(D / 2), z(roof.under(D / 2))], [x(D), z(roof.under(D))]], dark);
   const [o1, o2] = house.openings; for (const [o, h] of [[o1, st], [o2, 2 * st]]) for (const [a, b] of [[T, o[1]], [o[1] + o[3], D - T]]) if (b - a > .01) box(a, b, h - slab, h, dark);
   box(o2[1], o2[1] + o2[3], 2 * st - .05, 2 * st, { fill: '#c98a4b' });

@@ -13,6 +13,8 @@ const[SX0,SX1]=HOUSE.stairs[0].x,SZ=HOUSE.stairs[0].end,HE=H.openings.attic[1]+H
 const ROOF=HOUSE.roof,TAN=ROOF.tan,RV=ROOF.vertical,EAVES=ROOF.eaves,PITCH=H.roof.pitch*Math.PI/180,{under,outer}=ROOF;
 /* ---------- state ---------- */
 const def={mode:'orbit',cut:0,month:5,time:16,ceil:H.heights.ceiling,sill:H.heights.sill,head:H.heights.windowTop,slide:true,furn:true,ext:false,bed:false,hatch:true,tt:true,gdoor:true,made:true,lines:true,future:false,p:null};
+/* windows that can be switched on and off; "show" in house.json says how they start */
+const OPTIONAL=H.levels.flatMap(l=>l.windows||[]).filter(w=>w.optional).map(w=>w.optional);for(const o of OPTIONAL)def[o.id]=o.show;
 let S={...def};
 /* ---------- scene ---------- */
 const R=new THREE.WebGLRenderer({antialias:true});R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
@@ -93,8 +95,8 @@ function rail(g,x0,y0,z0,x1,y1,z1,cap=99){const len=Math.hypot(x1-x0,z1-z0),n=Ma
 /* ---------- build ---------- */
 /* the half of the garden doors that slides open */
 const GD=H.levels[0].windows.find(w=>w.toFloor&&w.wall=='garden'),DOORWAY=GD&&[GD.from,GD.from+GD.width/2];
-function level(l){const F=H.levels[l],{xs,ys:zs,cells:c}=HOUSE.grids[l],base=l*ST,ceil=base+S.ceil,g='w'+l;
- const wins=F.windows.map(w=>({r:rc(HOUSE.windowRect(w)),floor:!!w.toFloor&&S.slide,id:w,v:w.wall=='left'||w.wall=='right'})),doors=F.doors.map(d=>rc(d.rect));
+function level(l){const F=H.levels[l],{xs,ys:zs,cells:all}=HOUSE.grids[l],c=all.map(q=>q.map(o=>o.optional&&!S[o.optional]?{...o,t:'w'}:o)),base=l*ST,ceil=base+S.ceil,g='w'+l;
+ const wins=F.windows.filter(w=>!w.optional||S[w.optional.id]).map(w=>({r:rc(HOUSE.windowRect(w)),floor:!!w.toFloor&&S.slide,id:w,v:w.wall=='left'||w.wall=='right'})),doors=F.doors.map(d=>rc(d.rect));
  const head=Math.min(S.head,S.ceil),ys=uniq([0,S.sill,head,DOOR,S.ceil,...F.lowWalls.map(w=>w.height)]).map(y=>y+base);
  cells[l]={xs,zs,c};const low=o=>o.t=='n'&&o.toFloor&&S.slide;
  const solid=(i,j,k)=>{const o=c[i][k],y=(ys[j]+ys[j+1])/2-base;return o.t=='w'||(o.t=='l'&&y<o.h)||(o.t=='d'&&y>DOOR)||(o.t=='n'&&(y>head||(y<S.sill&&!low(o))))};
@@ -390,7 +392,7 @@ function mode(m){const ch=S.mode!=m;S.mode=m;orb.enabled=m=='orbit';if(m=='orbit
 function sync(){for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m==S.mode);for(const b of $('cuts').children)b.setAttribute('aria-pressed',b.dataset.c==S.cut);
  $('cuts').hidden=S.mode=='walk';sk.classList.toggle('on',S.mode=='walk');
  $('hint').textContent=S.mode=='walk'?'Drag to look. Arrow keys or WASD to walk, Shift to go faster.':'Drag to turn, scroll to zoom.';
- for(const k of['ceil','sill','head']){$(k).value=S[k];$(k+'o').textContent=S[k].toFixed(2)+' m'}$('month').value=S.month;$('time').value=S.time;$('timeo').textContent=`${Math.floor(S.time)}:${String(S.time%1*60).padStart(2,'0')}`;$('slide').checked=S.slide;for(const k of['gdoor','made','lines','future'])$(k).checked=S[k];$('furn').checked=S.furn;$('tt').checked=S.tt;$('ext').checked=S.ext;$('bed').checked=S.bed;hbtn()}
+ for(const k of['ceil','sill','head']){$(k).value=S[k];$(k+'o').textContent=S[k].toFixed(2)+' m'}$('month').value=S.month;$('time').value=S.time;$('timeo').textContent=`${Math.floor(S.time)}:${String(S.time%1*60).padStart(2,'0')}`;$('slide').checked=S.slide;for(const k of['gdoor','made','lines','future'])$(k).checked=S[k];for(const o of OPTIONAL)$(o.id).checked=S[o.id];$('furn').checked=S.furn;$('tt').checked=S.tt;$('ext').checked=S.ext;$('bed').checked=S.bed;hbtn()}
 function hbtn(){const v=S.mode=='walk'?P.y>ST+.3:S.cut==2;$('hatch').hidden=!v;$('hatch').textContent=(S.hatch?'Open':'Close')+' attic hatch'+(S.mode=='walk'&&!small?' (E)':'')}
 $('month').innerHTML=MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
 $('modes').onclick=e=>{const m=e.target.dataset.m;if(m){mode(m);if(m=='walk')$('view').focus()}};
@@ -403,7 +405,8 @@ $('glb').onclick=async e=>{const b=e.target,t=b.textContent;b.disabled=true;b.te
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'model/gltf-binary'}));a.download=`house-${H.version}.glb`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);b.textContent=t}catch(x){console.error(x);b.textContent='The export failed. Try again.'}b.disabled=false};
 $('hatch').onclick=()=>{setHatch(!S.hatch);$('view').focus()};
 for(const k of['made','lines','future'])$(k).addEventListener('change',e=>{S[k]=e.target.checked;show()});
-for(const k of['slide','gdoor','furn','ext','bed','tt'])$(k).addEventListener('change',e=>{S[k]=e.target.checked;build()});
+for(const o of OPTIONAL){const l=document.createElement('label'),i=document.createElement('input');l.className='chk';i.type='checkbox';i.id=o.id;l.append(i,o.name);$('optional').append(l)}
+for(const k of[...OPTIONAL.map(o=>o.id),'slide','gdoor','furn','ext','bed','tt'])$(k).addEventListener('change',e=>{S[k]=e.target.checked;build()});
 function size(){const w=innerWidth,h=innerHeight,p=w>760?284:0,q=p?0:Math.min(200,h*.25);R.setSize(w,h);cam.aspect=(w+p)/(h+q);cam.setViewOffset(w+p,h+q,0,0,w,h);dirty=true}
 addEventListener('resize',size);
 /* ---------- run ---------- */

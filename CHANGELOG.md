@@ -17,6 +17,7 @@ Draft.
 - **Checks:** a note when more than one car stands in the front garden, and at most 50% of the front and side garden paved.
 - **Drawings:** page height, 3D camera, inset map and several labels now follow the depth in `house.json`.
 
+- **Optional windows:** the office window on the street side and the window behind the sofa can be switched on and off in 3D, under "Heights, windows, furniture". They start switched off, and are dashed on the plan.
 - **Office:** a desk of 4.00 × 0.80 m over the full length of the left outside wall, under the window.
 - **Hedges:** a hornbeam hedge of 2.00 × 0.30 m along the left and right side, from the front wall of the house to the end of the garden, 0.35 m from the plot line. Two imagined shrubs moved out of the way.
 
