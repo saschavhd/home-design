@@ -47,6 +47,8 @@ const SHAPES = {
     const e = (f.extended - d) / 2; p.rect([x, y - e, w, f.extended], { fill: 'none', stroke: LINE, 'stroke-dasharray': '1 3' });
     p.rect(f.rect, { ...dash, fill: '#fff' }); boxLabel(p, f.rect, f.label);
   },
+  /* a desk with one chair in the middle of its front */
+  desk(p, f) { const [x, y, w, d] = f.rect, v = f.front === 'e' || f.front === 'w', s = f.front === 's' || f.front === 'e' ? 1 : -1, c = v ? [x + w / 2 + s * (w / 2 + .15), y + d / 2] : [x + w / 2, y + d / 2 + s * (d / 2 + .15)]; p.rect([c[0] - .24, c[1] - .24, .48, .48], { ...dash, rx: 5 }); p.rect(f.rect, dash); boxLabel(p, f.rect, f.label); },
   sofa(p, f) {
     const [x, y, w, d] = f.rect, c = f.chaise, b = .92; /* U shape, back against the right side */
     p.poly([[x, y], [x + w, y], [x + w, y + d], [x, y + d], [x, y + d - c], [x + w - b, y + d - c], [x + w - b, y + c], [x, y + c]], dash);

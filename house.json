@@ -190,6 +190,7 @@
     { "id": "hot-water-tank", "type": "water-tank", "level": "ground", "rect": [0.40, 1.08, 0.70, 0.70], "front": "e", "height": 1.85, "label": "hot\nwater\ntank" },
     { "id": "shelves", "type": "shelves", "level": "ground", "rect": [1.85, 1.80, 0.35, 1.60], "front": "w", "label": "shelves" },
     { "id": "electrical-board", "type": "electrical-board", "level": "ground", "rect": [2.00, 0.55, 0.20, 0.60], "front": "w", "sideLabel": "el. board" },
+    { "id": "office-desk", "type": "desk", "level": "ground", "rect": [0.40, 4.60, 2.68, 0.80], "front": "s", "label": "desk {size}" },
     { "id": "wc-toilet", "type": "toilet", "level": "ground", "rect": [5.20, 4.60, 0.40, 0.55], "front": "s" },
     { "id": "wc-basin", "type": "small-basin", "level": "ground", "rect": [5.50, 5.82, 0.40, 0.26], "front": "n" },
 
@@ -267,6 +268,7 @@
       "Wooden coffee table of 0.70 × 0.40 m: 0.32 m free on both sides to reach the middle seats, 0.40 m in front of them. Folded out as a bed, the table moves to the TV cabinet.",
       "Sofa bed is the Times Square, 3.25 × 1.56 m. The chaise width of 0.95 m is estimated from photos.",
       "The opening between dining and sitting carries the first floor: an engineer has to size the beam.",
+      "Office: a desk over the full length of the garden-side wall, 2.68 × 0.80 m, on the right when you come in. The wall on the hall side has the door, so a desk cannot run over its full length.",
       "The same dark tile in every room, except click PVC in the office."
     ],
     "first": [

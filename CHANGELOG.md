@@ -17,6 +17,7 @@ Draft.
 - **Checks:** a note when more than one car stands in the front garden, and at most 50% of the front and side garden paved.
 - **Drawings:** page height, 3D camera, inset map and several labels now follow the depth in `house.json`.
 
+- **Office:** a desk of 2.68 × 0.80 m over the full length of the garden-side wall, on the right when you come in.
 - **Hedges:** a hornbeam hedge of 2.00 × 0.30 m along the left and right side, from the front wall of the house to the end of the garden, 0.35 m from the plot line. Two imagined shrubs moved out of the way.
 
 ## v20
