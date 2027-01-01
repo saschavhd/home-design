@@ -35,9 +35,10 @@
 <rect x="430.6" y="326.6" width="58.2" height="37.4" fill="#e6e3dc" stroke="#3f7d3a" stroke-dasharray="3 2"/>
 <rect x="420.2" y="457.6" width="12.5" height="105" fill="#c9c3b6" stroke="#3f7d3a" stroke-dasharray="3 2"/>
 <rect x="376.5" y="457.6" width="43.7" height="10.4" fill="url(#grass-tiles)"/>
-<rect x="432.6" y="457.6" width="56.2" height="10.4" fill="url(#grass-tiles)"/>
+<rect x="432.6" y="457.6" width="64.5" height="10.4" fill="url(#grass-tiles)"/>
 <rect x="376.5" y="355.7" width="8.3" height="101.9" fill="url(#grass-tiles)"/>
 <rect x="384.8" y="355.7" width="45.8" height="8.3" fill="url(#grass-tiles)"/>
+<rect x="488.8" y="355.7" width="8.3" height="101.9" fill="url(#grass-tiles)"/>
 <circle cx="368.2" cy="51" r="5.7" fill="#dbe8cf" stroke="#3f7d3a" stroke-dasharray="3 2"/>
 <circle cx="391" cy="49.9" r="6.8" fill="#dbe8cf" stroke="#3f7d3a" stroke-dasharray="3 2"/>
 <circle cx="420.2" cy="51" r="5.2" fill="#dbe8cf" stroke="#3f7d3a" stroke-dasharray="3 2"/>
