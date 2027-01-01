@@ -3,7 +3,7 @@
 What we want, what is decided and what is still open. Sizes and positions are in `house.json`; this file explains why. It is the v13 brief, brought up to date with the decisions made since.
 
 ## Site and building
-- New build in Belgium, free-standing (the only type allowed on Lot 3), 10.00 × 8.50 m outside. Ground floor, first floor and an accessible attic.
+- New build in Belgium, free-standing (the only type allowed on Lot 3), 10.00 × 9.00 m outside (8.50 m deep until v20). Ground floor, first floor and an accessible attic.
 - Exterior walls about 0.40 m, interior walls 0.10 to 0.12 m.
 - In the drawings the street is at the bottom and the garden at the top. The garden faces 63° (east-north-east), the street west-south-west and the right side south-south-east. This follows from the coordinates on the subdivision plan (v20); before that, north-east was assumed.
 - The plot is Lot 3 of the subdivision, 847 m². The front wall stands on the front line of the building zone, 10 m from the street boundary. The zone is 10 m wide, so the house has no room to move sideways, and 12 m deep for two storeys plus 3 m for one storey.
@@ -33,8 +33,10 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - **Floors:** the same dark 60 × 60 cm tile in every tiled room, hall included, and on the false wall in the shower. Click PVC in the office, bedrooms, landing, corridor and attic, a bit darker and more even than before (v19).
 - **Driveway:** 4 m wide on the left side, seen from the street, from the bike path to 1 m before the house, with an opening in the hedge, made on request and at most 4 m wide. Permeable or with wide joints (rule) (v20).
 - **Garden hedges:** 2 m high and about 30 cm wide along the left and right side of the back garden, 30 cm from the plot line. Native plants are required there, so hornbeam is assumed (v21 draft).
-- **Stone path:** around the house except at the terrace, 1.00 m wide in front and 0.80 m elsewhere, because garden paths may cover at most 5% of the plot. Now 41 of the 42 m² (v20).
+- **Stone path:** around the house except at the terrace, 1.00 m wide in front and 0.80 m elsewhere, because garden paths may cover at most 5% of the plot. Now 41.7 of the 42.3 m² (v21), so no room is left for more paths.
 - **Heights:** 2.90 m per storey, ceilings of 2.50 m, ground floor 10 cm above the ground. That puts the kroonlijst at 5.97 m above the lowest level measured on the street side, where 6 m is the maximum (v20).
+- **Depth (v21 draft):** 9.00 m. The extra 0.50 m goes to the garden side on both floors, because the tight spots were there: the passages around the island, the space between hot tub and basins, the sides of the parents' bed and the hot-water tank. The office and the children's rooms were already big enough. The inner wall on the ground floor now stands near the middle (4.08 and 4.00 m free on either side), and stairs, walls and pipes stay lined up. The width of the sitting area, which limits the coffee table, does not change with depth.
+- **Alternative for the depth:** on the street side instead. That gives children's rooms of about 14 m² and room for less steep stairs (steps up to about 5 cm deeper), but the kitchen and bathroom stay as tight as in v20.
 - **Ventilation:** system D. The ducts run between the floors.
 
 ## To confirm
@@ -53,7 +55,7 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - The wall between parents and landing, 0.6 m off the wall below.
 
 **Installer**
-- Hot-water tank of 250 to 300 litres, and whether it fits in the storage room.
+- Hot-water tank of 250 to 300 litres: 0.70 × 0.70 m is reserved for it in the storage room (v21). Models differ in size, so confirm the one chosen.
 - Ventilation unit in the attic.
 - Hood: recirculating, or a duct of about 2.3 m through the storage room.
 

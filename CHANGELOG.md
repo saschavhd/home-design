@@ -1,8 +1,18 @@
 # Changelog
 
-## v21-garden-hedges
+## v21-deeper-house
 
 Draft.
+
+- **Depth:** 9.00 m instead of 8.50 m. The front wall stays on the building line, so the house grows 0.50 m into the garden. The patio, the stone path and the start of the garden hedges move along.
+- **Where it goes:** on both floors to the rooms on the garden side. The street side (office, hall, stairs, sitting area, children's rooms) keeps its sizes, so stairs, walls and pipes stay lined up between the floors.
+- **Kitchen and dining:** +3.6 m². At least 1.11 m around the island (was 0.91 m), 0.50 m more worktop on the hob side, and more room between the table, the garden doors and the sofa. The window beside the table moves 0.25 m.
+- **Storage:** +0.9 m², with room for a hot-water tank of 300 litres. The shelves on the left are 1.98 m instead of 2.16 m, those on the right 1.60 m instead of 1.50 m.
+- **Bathroom:** +1.3 m². The basins move past the end of the hot tub, so the passage between them grows from 0.70 m to 0.98 m.
+- **Parents:** +2.0 m². 0.90 m beside the bed on the garden side (was 0.55 m) and 1.27 m in front of the wardrobe (was 1.12 m).
+- **Laundry:** +1.2 m² and a cupboard of 1.51 m instead of 1.01 m.
+- **Roof:** same slope and eaves. The ridge is 21 cm higher, 9.68 m above the ground. The attic has 28.9 m² with 2 m of headroom or more (was 24.3 m²).
+- **Drawings:** page height, 3D camera, inset map and several labels now follow the depth in `house.json`.
 
 - **Hedges:** a hornbeam hedge of 2.00 × 0.30 m along the left and right side of the back garden, 0.30 m from the plot line. Two imagined shrubs moved out of the way.
 

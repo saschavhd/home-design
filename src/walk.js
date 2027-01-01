@@ -22,7 +22,7 @@ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.05,600);cam.
 const orb=new OrbitControls(cam,R.domElement);orb.maxPolarAngle=1.5;orb.minDistance=4;orb.maxDistance=140;orb.enableDamping=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const sun=new THREE.DirectionalLight('#fff',3),hemi=new THREE.HemisphereLight('#eaf3ff','#e4dccf',1.6),fill=new THREE.DirectionalLight('#fff',.35);
 sun.castShadow=true;sun.shadow.mapSize.setScalar(small?2048:4096);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:200});sun.shadow.normalBias=.03;sun.shadow.bias=-.00015;
-sun.target.position.set(5,3,4.25);fill.position.set(-3,2,1);scene.add(sun,sun.target,hemi,fill);
+sun.target.position.set(W/2,3,D/2);fill.position.set(-3,2,1);scene.add(sun,sun.target,hemi,fill);
 function tex(draw,s){const c=document.createElement('canvas');c.width=c.height=512;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.setScalar(1/s);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
 /* click PVC, drawn here: planks of 18 x 144 cm in one calm oak tone, with a fine grain and a thin joint */
 const pvc=tex(g=>{let q=5;const rnd=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<8;i++){const o=(i*197)%512,x=i*64,k=[0,2,-2,1,-1,2,0,-2][i];g.fillStyle=`rgb(${162+k},${128+k},${91+k})`;g.fillRect(x,0,64,512);
@@ -256,6 +256,8 @@ tv(f,l){piece(l,f.rect,f.front,(w,d)=>{const h=.38,u=(w-.008)/3;rb('black',-w/2,
 freezer(f,l){piece(l,f.rect,f.front,(w,d)=>{rb('enamel',-w/2+.004,.02,0,w/2-.004,.85,d-.055,.01);rb('enamel',-w/2+.004,.06,d-.05,w/2-.004,.845,d-.005,.014);vhandle(w/2-.06,.45,.75,d-.005);rb('screen',-w/2+.05,.79,d-.007,-w/2+.13,.81,d-.002,.002)},.85)},
 'heat-pump'(f,l){piece(l,f.rect,f.front,(w,d)=>{rb('enamel',-w/2+.004,.03,0,w/2-.004,1.9,d-.02,.02);rb('enamel',-w/2+.004,.05,d-.02,w/2-.004,1.17,d-.002,.01);rb('enamel',-w/2+.004,1.18,d-.02,w/2-.004,1.88,d-.002,.01);rb('gloss',-.11,1.42,d-.003,.11,1.56,d+.004,.008);rb('screen',-.07,1.45,d+.003,.07,1.53,d+.006,.003);for(let i=0;i<4;i++)cy('copper',-.18+.12*i,2.24,.16,.014,.7,{s:12})},1.9)},
 shelves(f,l){piece(l,f.rect,f.front,(w,d)=>shelfP(w,d,f.food),2)},
+/* round tank with insulation, the pipes go up */
+'water-tank'(f,l){piece(l,f.rect,f.front,(w,d)=>{const r=Math.min(w,d)/2-.01,h=f.height;cy('dark2',0,.04,d/2,r-.04,.08,{s:40});cy('enamel',0,.08+(h-.1)/2,d/2,r,h-.1,{s:40});cy('dark2',0,h-.01,d/2,r-.02,.02,{s:40});rb('screen',-.05,1.3,d/2+r-.004,.05,1.36,d/2+r+.004,.003);for(const x of[-.12,.12])cy('copper',x,h+.3,d/2,.014,.6,{s:12})},f.height)},
 'electrical-board'(f,l){piece(l,f.rect,f.front,(w,d)=>{rb('enamel',-w/2,.9,0,w/2,1.8,d-.03,.008);rb('dark2',-w/2+.05,1.05,d-.032,w/2-.05,1.7,d-.027,.003);for(let r=0;r<3;r++){rb('linen2',-w/2+.07,1.1+.2*r,d-.028,w/2-.07,1.22+.2*r,d-.016,.003);for(let i=0;i<9;i++)rb('dark2',-w/2+.09+i*.047,1.145+.2*r,d-.017,-w/2+.112+i*.047,1.18+.2*r,d-.004,.002)}},0,{nb:1});block(l,f.rect,1.8,.9)},
 toilet(f,l){piece(l,f.rect,f.front,toilet,.43)},
 'small-basin'(f,l){piece(l,f.rect,f.front,(w,d)=>{basin(0,.74,d/2+.01,w/2,d/2-.01,.13);tap(-.12,.86,.03,.1,.1);tube('chrome',[[0,.75,d/2],[0,.6,d/2],[0,.56,d/2-.05],[0,.6,.03],[0,.6,0]],.014)},.87,{nb:1})},
@@ -325,7 +327,7 @@ const MON=['January','February','March','April','May','June','July','August','Se
 function sunpos(m,h){const d=Math.floor(30.44*m+20.5),B=2*Math.PI*(d-81)/364,dec=23.45*Math.PI/180*Math.sin(2*Math.PI*(d-80.5)/365),eot=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),tz=m>2&&m<10?2:1;
  const H=((h-tz+4.4/15+eot/60)-12)*Math.PI/12,la=50.9*Math.PI/180,alt=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H)),n=Math.cos(la)*Math.sin(dec)-Math.sin(la)*Math.cos(dec)*Math.cos(H),e=-Math.cos(dec)*Math.sin(H);return{alt,n,e,az:(Math.atan2(e,n)*180/Math.PI+360)%360}}
 function light(){const p=sunpos(S.month,S.time),[x,z]=HOUSE.compass.toPlan(p.e,p.n),y=Math.sin(p.alt),k=THREE.MathUtils.clamp(p.alt*180/Math.PI/12,0,1);
- sun.position.set(5+x*100,3+y*100,4.25+z*100);sun.intensity=p.alt>0?.5+3.2*k:0;sun.color.set('#ff9d55').lerp(new THREE.Color('#fff4e2'),k);
+ sun.position.set(W/2+x*100,3+y*100,D/2+z*100);sun.intensity=p.alt>0?.5+3.2*k:0;sun.color.set('#ff9d55').lerp(new THREE.Color('#fff4e2'),k);
  const day=THREE.MathUtils.clamp((p.alt*180/Math.PI+6)/14,0,1);hemi.intensity=1.2+1.5*day;hemi.color.set('#ffdcae').lerp(new THREE.Color('#eef5ff'),day);fill.intensity=.2+.3*day;for(const k in M)if(M[k].envMap){M[k].userData.e??=M[k].envMapIntensity;M[k].envMapIntensity=M[k].userData.e*(.35+.65*day)}
  scene.background=new THREE.Color('#26313f').lerp(new THREE.Color('#c9dbe6'),day);
  scene.fog.color.copy(scene.background);const n=['north','north-east','east','south-east','south','south-west','west','north-west'][Math.round(p.az/45)%8];
@@ -341,7 +343,7 @@ function ok(x,z,y){if(x<-60||x>60||z<-105||z>45)return null;const f=floorAt(x,z,
  for(const b of solids)if(x>b[0]-r&&x<b[3]+r&&z>b[2]-r&&z<b[5]+r&&b[4]>f+.3&&b[1]<f+1.7)return null;return f}
 function step(dx,dz){for(const[a,b]of[[dx,dz],[dx,0],[0,dz]]){if(!a&&!b)continue;const f=ok(P.x+a,P.z+b,P.y);if(f!=null){P.x+=a;P.z+=b;P.y=f;if(S.hatch&&f>ST+.3&&f<EAVES-.5)setHatch(false);return true}}return false}
 const onHatch=()=>P.x>SX0-.15&&P.x<SX1+.15&&P.z>SZ-.15&&P.z<HE+.15;
-function setHatch(c){if(!c&&P.y>EAVES-.05&&onHatch())place(4.3,5.3,2);if(c&&P.y>ST+1&&P.y<EAVES-.05)return;S.hatch=c;sync();show()}
+function setHatch(c){if(!c&&P.y>EAVES-.05&&onHatch())place(SX0-.6,SZ+.3,2);if(c&&P.y>ST+1&&P.y<EAVES-.05)return;S.hatch=c;sync();show()}
 const lev=()=>P.y>EAVES-.6?2:P.y>ST-.6?1:0;
 function place(x,z,l,yaw){const y=l?l*ST:x>0&&x<W&&z>0&&z<D?0:GROUND;let best;for(let r=0;r<1.6&&!best;r+=.08)for(let a=0;a<12;a++){const u=x+r*Math.cos(a*Math.PI/6),v=z+r*Math.sin(a*Math.PI/6);if(ok(u,v,y)===y){best=[u,v];break}}
  if(!best)return;[P.x,P.z]=best;P.y=y;P.ey=y+1.65;if(yaw!=null){P.yaw=yaw;P.pitch=-.06}mode('walk')}
@@ -359,7 +361,7 @@ for(const t of['pointerup','pointercancel'])V.addEventListener(t,()=>look=null);
 const J={x:0,y:0},sk=$('stick'),kn=sk.firstElementChild;const jm=e=>{const r=sk.getBoundingClientRect();let x=(e.clientX-r.left-56)/45,y=(e.clientY-r.top-56)/45;const n=Math.max(1,Math.hypot(x,y));J.x=x/n;J.y=y/n;kn.style.transform=`translate(${J.x*34}px,${J.y*34}px)`};
 sk.onpointerdown=e=>{sk.setPointerCapture(e.pointerId);jm(e)};sk.onpointermove=e=>{if(sk.hasPointerCapture(e.pointerId))jm(e)};sk.onpointerup=sk.onpointercancel=()=>{J.x=J.y=0;kn.style.transform=''};
 /* ---------- plan inset ---------- */
-const mc=$('mini'),mg=mc.getContext('2d'),K=40,ox=12,oz=12;
+const mc=$('mini'),mg=mc.getContext('2d'),K=Math.min(400/W,340/D),ox=(424-W*K)/2,oz=(364-D*K)/2;
 function roomAt(){const l=lev();if(l==2)return['Attic',`${(under(P.z)-EAVES).toFixed(2)} m headroom here`];if(P.x<T||P.x>RX||P.z<T||P.z>RZ)return SITE.where(P.x,P.z);
  const c=cells[l],i=c.xs.findLastIndex(v=>v<=P.x),k=c.zs.findLastIndex(v=>v<=P.z),o=c.c[i]?.[k];if(o?.open&&P.y%ST>.1)return['Stairs',`${STAIRS[l].n} risers of ${(STAIRS[l].r*100).toFixed(1)} cm`];
  return o?.room?[o.room.name,`${HOUSE.area(l,o.room.name).toFixed(1)} m²${o.room.note?' '+o.room.note:''}, ceiling ${S.ceil.toFixed(2)} m`]:null}
@@ -378,7 +380,7 @@ function mini(){const o=outside(),kx=o?sx:ox,kz=o?sy:oz,k=o?SM:K;const l=S.mode=
 mc.onclick=e=>{const r=mc.getBoundingClientRect(),o=outside(),x=((e.clientX-r.left)/r.width*424-(o?sx:ox))/(o?SM:K),z=((e.clientY-r.top)/r.height*364-(o?sy:oz))/(o?SM:K);place(x,z,o?0:S.mode=='walk'?lev():Math.min(S.cut,2));$('view').focus()};
 /* ---------- controls ---------- */
 function orbitCam(){if(S.cut==4){const n=innerWidth<760?1.7:1;orb.target.set(3,0,-4);cam.position.set(3+22*n,46*n,-4+52*n);return}
- const y=[1,4,6,3.5][S.cut],n=innerWidth<760?1.9:1.12;orb.target.set(5,y,4.25);cam.position.set(5+7*n,y+(S.cut==3?6:12)*n,4.25+(S.cut==3?16:9.5)*n)}
+ const y=[1,4,6,3.5][S.cut],n=innerWidth<760?1.9:1.12;orb.target.set(W/2,y,D/2);cam.position.set(W/2+7*n,y+(S.cut==3?6:12)*n,D/2+(S.cut==3?16:9.5)*n)}
 function mode(m){const ch=S.mode!=m;S.mode=m;orb.enabled=m=='orbit';if(m=='orbit'){cam.fov=42;if(ch)orbitCam()}else cam.fov=64;cam.near=m=='orbit'?.8:.05;cam.updateProjectionMatrix();sync();show()}
 function sync(){for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m==S.mode);for(const b of $('cuts').children)b.setAttribute('aria-pressed',b.dataset.c==S.cut);
  $('cuts').hidden=S.mode=='walk';sk.classList.toggle('on',S.mode=='walk');

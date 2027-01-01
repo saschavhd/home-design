@@ -1,28 +1,28 @@
 {
-  "version": "v21-garden-hedges",
-  "title": "Hedges along the back garden",
-  "date": "2026-12-30",
+  "version": "v21-deeper-house",
+  "title": "House 9 m deep, and hedges along the back garden",
+  "date": "2027-01-01",
 
-  "footprint": [10.00, 8.50],
+  "footprint": [10.00, 9.00],
   "walls": { "exterior": 0.40, "interior": 0.12 },
   "heights": { "storey": 2.90, "ceiling": 2.50, "aboveGround": 0.10, "door": 2.10, "sill": 0.90, "windowTop": 2.20 },
   "north": { "gardenFaces": 63.2 },
 
   "site": {
     "plan": {
-      "plot": { "name": "Lot 3", "corners": [[-3.00, 18.63], [12.35, 18.44], [15.62, -31.27], [-3.00, -31.37]], "sides": [15.35, 49.82, 18.62, 50.00], "area": 847 },
-      "zone": { "rect": [0, -3.50, 10.00, 12.00], "oneStorey": [0, -6.50, 10.00, 3.00], "toSides": 3.00 },
+      "plot": { "name": "Lot 3", "corners": [[-3.00, 19.13], [12.35, 18.94], [15.62, -30.77], [-3.00, -30.87]], "sides": [15.35, 49.82, 18.62, 50.00], "area": 847 },
+      "zone": { "rect": [0, -3.00, 10.00, 12.00], "oneStorey": [0, -6.00, 10.00, 3.00], "toSides": 3.00 },
       "lots": [
-        { "name": "Lot 2", "corners": [[-14.00, 18.58], [-3.00, 18.63], [-3.00, -31.37], [-14.00, -31.42]], "zone": [-14.00, -3.50, 8.00, 12.00], "oneStorey": [-14.00, -6.50, 8.00, 3.00] },
-        { "name": "Lot 1", "corners": [[-26.90, 18.30], [-23.81, 18.39], [-14.00, 18.58], [-14.00, -31.42], [-23.24, -31.47]], "zone": [-22.00, -3.50, 8.00, 12.00], "oneStorey": [-22.00, -6.50, 8.00, 3.00] }
+        { "name": "Lot 2", "corners": [[-14.00, 19.08], [-3.00, 19.13], [-3.00, -30.87], [-14.00, -30.92]], "zone": [-14.00, -3.00, 8.00, 12.00], "oneStorey": [-14.00, -6.00, 8.00, 3.00] },
+        { "name": "Lot 1", "corners": [[-26.90, 18.80], [-23.81, 18.89], [-14.00, 19.08], [-14.00, -30.92], [-23.24, -30.97]], "zone": [-22.00, -3.00, 8.00, 12.00], "oneStorey": [-22.00, -6.00, 8.00, 3.00] }
       ],
-      "behind": { "name": "Land behind", "corners": [[-23.24, -31.47], [15.62, -31.27], [19.30, -87.10], [0.49, -89.74], [-18.87, -90.92]] },
-      "ditch": { "near": [[-21.19, -90.20], [-7.99, -89.82], [11.93, -87.98], [15.11, -87.18], [28.84, -84.58]], "far": [[-21.15, -91.60], [-7.92, -91.22], [12.10, -89.36], [15.39, -88.55], [29.11, -85.96]] },
+      "behind": { "name": "Land behind", "corners": [[-23.24, -30.97], [15.62, -30.77], [19.30, -86.60], [0.49, -89.24], [-18.87, -90.42]] },
+      "ditch": { "near": [[-21.19, -89.70], [-7.99, -89.32], [11.93, -87.48], [15.11, -86.68], [28.84, -84.08]], "far": [[-21.15, -91.10], [-7.92, -90.72], [12.10, -88.86], [15.39, -88.05], [29.11, -85.46]] },
       "street": {
         "name": "Street", "width": 5.52,
-        "plotLine": [[-33.00, 18.20], [-19.91, 18.48], [-14.20, 18.58], [-8.49, 18.62], [-2.78, 18.63], [2.93, 18.59], [8.67, 18.52], [14.42, 18.41], [20.16, 18.31]],
-        "nearEdge": [[-33.00, 20.88], [-19.91, 21.22], [-14.20, 21.28], [-8.49, 21.30], [-2.78, 21.30], [2.93, 21.26], [8.67, 21.20], [14.42, 21.11], [20.16, 20.98]],
-        "farEdge": [[-33.15, 26.40], [-17.74, 26.76], [-13.04, 26.79], [-8.34, 26.80], [-3.64, 26.79], [1.47, 26.76], [6.58, 26.70], [11.69, 26.62], [20.19, 26.52]],
+        "plotLine": [[-33.00, 18.70], [-19.91, 18.98], [-14.20, 19.08], [-8.49, 19.12], [-2.78, 19.13], [2.93, 19.09], [8.67, 19.02], [14.42, 18.91], [20.16, 18.81]],
+        "nearEdge": [[-33.00, 21.38], [-19.91, 21.72], [-14.20, 21.78], [-8.49, 21.80], [-2.78, 21.80], [2.93, 21.76], [8.67, 21.70], [14.42, 21.61], [20.16, 21.48]],
+        "farEdge": [[-33.15, 26.90], [-17.74, 27.26], [-13.04, 27.29], [-8.34, 27.30], [-3.64, 27.29], [1.47, 27.26], [6.58, 27.20], [11.69, 27.12], [20.19, 27.02]],
         "gutter": 0.28, "kerb": 0.48, "verge": 1.01,
         "farStrips": [1.01, 2.62, 4.09, 5.78],
         "bikePath": { "name": "Bike path", "between": "plotLine and verge", "sure": false }
@@ -30,46 +30,46 @@
       "hedges": [
         { "id": "street-hedge", "strip": "near", "from": -19.90, "to": 14.79, "height": 0.90 },
         { "id": "street-hedge-far", "strip": "far", "from": -33.00, "to": 2.60, "height": 0.90 },
-        { "id": "left-hedge", "line": [[-26.55, 18.02], [-25.60, 4.40]], "width": 0.50, "height": 1.60 }
+        { "id": "left-hedge", "line": [[-26.55, 18.52], [-25.60, 4.90]], "width": 0.50, "height": 1.60 }
       ],
       "fences": [
-        { "id": "right-fence", "kind": "concrete", "line": [[12.35, 18.44], [15.60, -30.85]], "height": 2.00 },
-        { "id": "left-fence", "kind": "concrete", "line": [[-25.22, -3.64], [-24.41, -14.78], [-21.68, -53.48], [-19.66, -80.92]], "height": 2.00 },
-        { "id": "left-fence-front", "kind": "wire", "line": [[-26.87, 18.00], [-25.22, -3.64]], "height": 1.50 }
+        { "id": "right-fence", "kind": "concrete", "line": [[12.35, 18.94], [15.60, -30.35]], "height": 2.00 },
+        { "id": "left-fence", "kind": "concrete", "line": [[-25.22, -3.14], [-24.41, -14.28], [-21.68, -52.98], [-19.66, -80.42]], "height": 2.00 },
+        { "id": "left-fence-front", "kind": "wire", "line": [[-26.87, 18.50], [-25.22, -3.14]], "height": 1.50 }
       ],
       "buildings": [
         { "name": "Neighbour on the right", "blocks": [
-          { "corners": [[23.93, -5.23], [29.09, -5.51], [28.65, -13.42], [23.47, -13.43]], "eaves": 3.00, "ridge": 6.37, "along": "depth" },
-          { "corners": [[28.96, -7.92], [37.21, -8.38], [36.93, -13.40], [28.65, -13.42]], "eaves": 3.00, "ridge": 5.40, "along": "width" }
+          { "corners": [[23.93, -4.73], [29.09, -5.01], [28.65, -12.92], [23.47, -12.93]], "eaves": 3.00, "ridge": 6.37, "along": "depth" },
+          { "corners": [[28.96, -7.42], [37.21, -7.88], [36.93, -12.90], [28.65, -12.92]], "eaves": 3.00, "ridge": 5.40, "along": "width" }
         ] },
         { "name": "Neighbour on the left", "blocks": [
-          { "corners": [[-42.00, 18.31], [-33.39, 18.31], [-33.34, 10.05], [-42.00, 10.00]], "eaves": 6.45, "ridge": 7.35, "along": "width" },
-          { "corners": [[-39.00, 10.02], [-33.34, 10.05], [-33.32, 6.20], [-39.00, 6.18]], "eaves": 3.29 },
-          { "corners": [[-39.00, 6.18], [-33.32, 6.20], [-33.33, 3.40], [-39.00, 3.38]], "eaves": 3.48 },
-          { "corners": [[-39.00, 3.38], [-30.52, 3.64], [-29.92, -3.00], [-39.00, -3.00]], "eaves": 6.06, "ridge": 7.20, "along": "width" },
-          { "corners": [[-39.00, -3.00], [-29.92, -3.00], [-29.34, -8.85], [-39.00, -8.85]], "eaves": 4.18 }
+          { "corners": [[-42.00, 18.81], [-33.39, 18.81], [-33.34, 10.55], [-42.00, 10.50]], "eaves": 6.45, "ridge": 7.35, "along": "width" },
+          { "corners": [[-39.00, 10.52], [-33.34, 10.55], [-33.32, 6.70], [-39.00, 6.68]], "eaves": 3.29 },
+          { "corners": [[-39.00, 6.68], [-33.32, 6.70], [-33.33, 3.90], [-39.00, 3.88]], "eaves": 3.48 },
+          { "corners": [[-39.00, 3.88], [-30.52, 4.14], [-29.92, -2.50], [-39.00, -2.50]], "eaves": 6.06, "ridge": 7.20, "along": "width" },
+          { "corners": [[-39.00, -2.50], [-29.92, -2.50], [-29.34, -8.35], [-39.00, -8.35]], "eaves": 4.18 }
         ] }
       ],
-      "sewer": [[5.70, 17.81], [6.60, 17.79]],
-      "gullies": [[13.86, 20.74, 1.47, 0.42], [15.41, 26.51, 1.47, 0.42], [-22.63, 20.81, 1.47, 0.42], [-23.20, 26.68, 1.47, 0.42]],
-      "utilityCap": [12.65, 18.52],
-      "levels": [[5.5, 10.7, -0.03], [5.7, -3.6, 0.05], [6.1, -15.3, 0.03], [7.2, -34.0, 0.00], [16.1, 5.5, 0.15], [19.6, 18.9, -0.07], [-4.4, 25.2, 0.04], [-8.7, 15.6, 0.03], [-9.1, -5.0, 0.05], [-8.4, -24.0, -0.06], [-15.7, -19.7, -0.15], [-23.6, 16.1, 0.14]]
+      "sewer": [[5.70, 18.31], [6.60, 18.29]],
+      "gullies": [[13.86, 21.24, 1.47, 0.42], [15.41, 27.01, 1.47, 0.42], [-22.63, 21.31, 1.47, 0.42], [-23.20, 27.18, 1.47, 0.42]],
+      "utilityCap": [12.65, 19.02],
+      "levels": [[5.5, 11.20, -0.03], [5.7, -3.10, 0.05], [6.1, -14.80, 0.03], [7.2, -33.50, 0.00], [16.1, 6.00, 0.15], [19.6, 19.40, -0.07], [-4.4, 25.70, 0.04], [-8.7, 16.10, 0.03], [-9.1, -4.50, 0.05], [-8.4, -23.50, -0.06], [-15.7, -19.20, -0.15], [-23.6, 16.60, 0.14]]
     },
     "rules": { "eaves": 6.00, "ridge": 12.00, "pitch": 45, "floorAboveGround": 0.30, "publicLevel": -0.07, "terrace": 30, "pathShare": 0.05, "hedge": 2.00 },
     "planned": {
       "driveway": { "from": -3.00, "width": 4.00, "toHouse": 1.00, "paving": "permeable" },
       "gardenHedges": { "along": ["left", "right"], "height": 2.00, "width": 0.30, "fromBoundary": 0.30, "from": 0.00, "plant": "hornbeam" },
-      "stonePath": [[-0.80, 8.50, 11.60, 1.00], [-0.80, -0.80, 0.80, 9.30], [0.00, -0.80, 4.40, 0.80], [10.00, -0.80, 0.80, 9.30]]
+      "stonePath": [[-0.80, 9.00, 11.60, 1.00], [-0.80, -0.80, 0.80, 9.80], [0.00, -0.80, 4.40, 0.80], [10.00, -0.80, 0.80, 9.80]]
     },
     "imagined": {
       "terrace": [4.40, -3.60, 5.60, 3.60],
-      "path": [3.40, 9.50, 1.20, 9.10],
-      "trees": [[12.6, -13.5, 5.0], [-0.6, -21.5, 6.0], [11.8, -27.0, 5.5], [9.0, 14.8, 4.0],
-        [-19.5, -44, 8], [-15, -62, 9], [15.2, -47, 8], [16.8, -69, 9],
-        [-16, -96, 11], [-9, -98, 12], [-1, -96, 10], [7, -97, 12], [15, -94, 11], [24, -92, 12], [33, -90, 11],
-        [20, -21, 7], [33, -20, 8], [41, -3, 8], [27, 9, 6], [40, 12, 7], [-31.5, -16, 7], [-38, -24, 9], [-30, -36, 8], [-34, -52, 9],
-        [-24, 38, 9], [-12, 40, 8], [1, 38.5, 9], [13, 40, 8], [26, 38, 9], [40, 39, 8], [-40, 40, 9]],
-      "shrubs": [[-1.6, -30.6, 1.1], [0.6, -30.7, 1.3], [3.4, -30.6, 1.0], [6.4, -30.7, 1.3], [9.3, -30.6, 1.1], [12.2, -30.5, 1.3], [13.9, -29.0, 1.2], [13.9, -24.5, 1.0], [13.5, -19.0, 1.2], [11.6, 5.4, 0.8], [11.5, 7.0, 0.9], [7.0, 9.95, 0.6], [8.1, 9.95, 0.6]],
+      "path": [3.40, 10.00, 1.20, 9.10],
+      "trees": [[12.6, -13.00, 5.0], [-0.6, -21.00, 6.0], [11.8, -26.50, 5.5], [9.0, 15.30, 4.0],
+        [-19.5, -43.50, 8], [-15, -61.50, 9], [15.2, -46.50, 8], [16.8, -68.50, 9],
+        [-16, -95.50, 11], [-9, -97.50, 12], [-1, -95.50, 10], [7, -96.50, 12], [15, -93.50, 11], [24, -91.50, 12], [33, -89.50, 11],
+        [20, -20.50, 7], [33, -19.50, 8], [41, -2.50, 8], [27, 9.50, 6], [40, 12.50, 7], [-31.5, -15.50, 7], [-38, -23.50, 9], [-30, -35.50, 8], [-34, -51.50, 9],
+        [-24, 38.50, 9], [-12, 40.50, 8], [1, 39.00, 9], [13, 40.50, 8], [26, 38.50, 9], [40, 39.50, 8], [-40, 40.50, 9]],
+      "shrubs": [[-1.6, -30.10, 1.1], [0.6, -30.20, 1.3], [3.4, -30.10, 1.0], [6.4, -30.20, 1.3], [9.3, -30.10, 1.1], [12.2, -30.00, 1.3], [13.9, -28.50, 1.2], [13.9, -24.00, 1.0], [13.5, -18.50, 1.2], [11.6, 5.90, 0.8], [11.5, 7.50, 0.9], [7.0, 10.45, 0.6], [8.1, 10.45, 0.6]],
       "futureHouses": { "eaves": 6.00, "ridge": 9.00 }
     }
   },
@@ -78,60 +78,60 @@
     {
       "id": "ground", "name": "Ground floor",
       "rooms": [
-        { "name": "Living, kitchen, dining", "floor": "floor", "rects": [[2.32, 0.40, 7.28, 3.58], [6.02, 3.98, 3.58, 4.12]] },
-        { "name": "Storage / technical", "floor": "floor", "rects": [[0.40, 0.40, 1.80, 3.58]] },
-        { "name": "Hall", "note": "with stairs", "floor": "floor", "rects": [[3.20, 4.10, 2.70, 4.00]] },
-        { "name": "Office", "floor": "pvc", "rects": [[0.40, 4.10, 2.68, 4.00]] },
-        { "name": "WC", "floor": "floor", "nested": true, "rects": [[4.90, 4.10, 1.00, 1.50]] }
+        { "name": "Living, kitchen, dining", "floor": "floor", "rects": [[2.32, 0.40, 7.28, 4.08], [6.02, 4.48, 3.58, 4.12]] },
+        { "name": "Storage / technical", "floor": "floor", "rects": [[0.40, 0.40, 1.80, 4.08]] },
+        { "name": "Hall", "note": "with stairs", "floor": "floor", "rects": [[3.20, 4.60, 2.70, 4.00]] },
+        { "name": "Office", "floor": "pvc", "rects": [[0.40, 4.60, 2.68, 4.00]] },
+        { "name": "WC", "floor": "floor", "nested": true, "rects": [[4.90, 4.60, 1.00, 1.50]] }
       ],
-      "innerWalls": [[4.78, 4.10, 0.12, 1.62]],
-      "lowWalls": [{ "rect": [4.90, 5.60, 1.00, 0.12], "height": 2.00 }],
+      "innerWalls": [[4.78, 4.60, 0.12, 1.62]],
+      "lowWalls": [{ "rect": [4.90, 6.10, 1.00, 0.12], "height": 2.00 }],
       "doors": [
-        { "id": "front-door", "rect": [3.50, 8.10, 1.00, 0.40], "floor": "floor", "entrance": true, "swing": { "hinge": [3.50, 8.10], "closed": "e", "open": "n" } },
-        { "id": "office-door", "rect": [3.08, 5.05, 0.12, 0.85] },
-        { "id": "living-door", "rect": [3.50, 3.98, 1.00, 0.12], "floor": "floor" },
-        { "id": "storage-door", "rect": [2.20, 3.00, 0.12, 0.85], "floor": "floor" },
-        { "id": "wc-door", "rect": [4.78, 4.65, 0.12, 0.75], "floor": "floor", "swing": { "hinge": [4.78, 5.40], "closed": "n", "open": "w", "restsAt": "s" } }
+        { "id": "front-door", "rect": [3.50, 8.60, 1.00, 0.40], "floor": "floor", "entrance": true, "swing": { "hinge": [3.50, 8.60], "closed": "e", "open": "n" } },
+        { "id": "office-door", "rect": [3.08, 5.55, 0.12, 0.85] },
+        { "id": "living-door", "rect": [3.50, 4.48, 1.00, 0.12], "floor": "floor" },
+        { "id": "storage-door", "rect": [2.20, 3.50, 0.12, 0.85], "floor": "floor" },
+        { "id": "wc-door", "rect": [4.78, 5.15, 0.12, 0.75], "floor": "floor", "swing": { "hinge": [4.78, 5.90], "closed": "n", "open": "w", "restsAt": "s" } }
       ],
       "windows": [
         { "wall": "street", "from": 6.60, "width": 2.40 },
-        { "wall": "right", "from": 5.10, "width": 2.40 },
-        { "wall": "right", "from": 1.50, "width": 1.60 },
+        { "wall": "right", "from": 5.60, "width": 2.40 },
+        { "wall": "right", "from": 1.75, "width": 1.60 },
         { "wall": "garden", "from": 6.60, "width": 2.80, "toFloor": true, "label": "garden doors" },
         { "wall": "garden", "from": 2.95, "width": 2.20 },
         { "wall": "street", "from": 0.90, "width": 1.60 },
-        { "wall": "left", "from": 4.70, "width": 1.60 }
+        { "wall": "left", "from": 5.20, "width": 1.60 }
       ],
       "labels": [
-        { "text": "Kitchen", "at": [3.75, 1.44] },
+        { "text": "Kitchen", "at": [3.75, 1.60] },
         { "text": "Dining", "at": [9.12, 0.80] },
-        { "text": "Sitting", "at": [6.98, 4.36], "size": [3.58, 4.12] },
-        { "text": "Office", "at": [1.74, 6.10], "size": [2.68, 4.00] },
-        { "text": "Hall", "at": [4.00, 6.10] },
-        { "text": "WC", "at": [5.13, 5.14], "small": true },
-        { "text": "Storage / technical", "short": "Storage", "at": [1.43, 2.30], "size": [1.80, 3.58], "vertical": true }
+        { "text": "Sitting", "at": [6.98, 4.86], "size": [3.58, 4.12] },
+        { "text": "Office", "at": [1.74, 6.60], "size": [2.68, 4.00] },
+        { "text": "Hall", "at": [4.00, 6.60] },
+        { "text": "WC", "at": [5.13, 5.64], "small": true },
+        { "text": "Storage / technical", "short": "Storage", "at": [1.43, 2.75], "size": [1.80, 4.08], "vertical": true }
       ]
     },
     {
       "id": "first", "name": "First floor",
       "rooms": [
-        { "name": "Child 1", "floor": "pvc", "rects": [[6.02, 4.62, 3.58, 3.48]] },
-        { "name": "Child 2", "floor": "pvc", "rects": [[0.40, 4.62, 3.38, 3.48]] },
-        { "name": "Parents", "floor": "pvc", "rects": [[5.60, 0.40, 4.00, 2.98], [7.02, 3.38, 2.58, 1.12]] },
-        { "name": "Bathroom", "floor": "floor", "rects": [[0.40, 0.40, 2.60, 2.98], [0.40, 3.38, 1.38, 1.12]] },
-        { "name": "Laundry", "floor": "floor", "rects": [[4.24, 0.40, 1.24, 2.98], [3.12, 0.40, 1.12, 1.66]] },
-        { "name": "WC", "floor": "floor", "rects": [[3.12, 2.18, 1.00, 1.20]] },
-        { "name": "Landing and corridor", "floor": "pvc", "rects": [[1.90, 3.50, 5.00, 1.00], [3.90, 4.50, 2.00, 3.60]] }
+        { "name": "Child 1", "floor": "pvc", "rects": [[6.02, 5.12, 3.58, 3.48]] },
+        { "name": "Child 2", "floor": "pvc", "rects": [[0.40, 5.12, 3.38, 3.48]] },
+        { "name": "Parents", "floor": "pvc", "rects": [[5.60, 0.40, 4.00, 3.48], [7.02, 3.88, 2.58, 1.12]] },
+        { "name": "Bathroom", "floor": "floor", "rects": [[0.40, 0.40, 2.60, 3.48], [0.40, 3.88, 1.38, 1.12]] },
+        { "name": "Laundry", "floor": "floor", "rects": [[4.24, 0.40, 1.24, 3.48], [3.12, 0.40, 1.12, 2.16]] },
+        { "name": "WC", "floor": "floor", "rects": [[3.12, 2.68, 1.00, 1.20]] },
+        { "name": "Landing and corridor", "floor": "pvc", "rects": [[1.90, 4.00, 5.00, 1.00], [3.90, 5.00, 2.00, 3.60]] }
       ],
       "innerWalls": [],
       "lowWalls": [],
       "doors": [
-        { "id": "child2-door", "rect": [2.90, 4.50, 0.80, 0.12] },
-        { "id": "child1-door", "rect": [6.05, 4.50, 0.80, 0.12] },
-        { "id": "bathroom-door", "rect": [1.95, 3.38, 0.80, 0.12] },
-        { "id": "first-wc-door", "rect": [3.22, 3.38, 0.80, 0.12] },
-        { "id": "laundry-door", "rect": [4.50, 3.38, 0.80, 0.12] },
-        { "id": "parents-door", "rect": [5.85, 3.38, 0.90, 0.12] }
+        { "id": "child2-door", "rect": [2.90, 5.00, 0.80, 0.12] },
+        { "id": "child1-door", "rect": [6.05, 5.00, 0.80, 0.12] },
+        { "id": "bathroom-door", "rect": [1.95, 3.88, 0.80, 0.12] },
+        { "id": "first-wc-door", "rect": [3.22, 3.88, 0.80, 0.12] },
+        { "id": "laundry-door", "rect": [4.50, 3.88, 0.80, 0.12] },
+        { "id": "parents-door", "rect": [5.85, 3.88, 0.90, 0.12] }
       ],
       "windows": [
         { "wall": "street", "from": 1.20, "width": 1.80 },
@@ -140,32 +140,32 @@
         { "wall": "garden", "from": 1.00, "width": 1.20 },
         { "wall": "garden", "from": 4.50, "width": 0.80 },
         { "wall": "garden", "from": 6.60, "width": 2.00 },
-        { "wall": "right", "from": 5.70, "width": 1.40 }
+        { "wall": "right", "from": 6.20, "width": 1.40 }
       ],
       "labels": [
-        { "text": "Child 2", "at": [2.55, 6.20], "size": [3.38, 3.48] },
-        { "text": "Child 1", "at": [7.35, 6.20], "size": [3.58, 3.48] },
-        { "text": "Bathroom", "at": [1.50, 2.45], "room": "Bathroom" },
-        { "text": "Parents", "at": [6.50, 1.70], "room": "Parents" },
-        { "text": "Laundry", "at": [4.86, 1.95], "room": "Laundry", "small": true },
-        { "text": "WC", "at": [3.62, 3.05], "small": true },
-        { "text": "Landing", "at": [3.40, 4.00] },
-        { "text": "Corridor", "at": [4.39, 6.05], "small": true }
+        { "text": "Child 2", "at": [2.55, 6.70], "size": [3.38, 3.48] },
+        { "text": "Child 1", "at": [7.35, 6.70], "size": [3.58, 3.48] },
+        { "text": "Bathroom", "at": [1.45, 2.75], "room": "Bathroom" },
+        { "text": "Parents", "at": [6.50, 2.00], "room": "Parents" },
+        { "text": "Laundry", "at": [4.86, 2.40], "room": "Laundry", "small": true },
+        { "text": "WC", "at": [3.62, 3.55], "small": true },
+        { "text": "Landing", "at": [3.40, 4.50] },
+        { "text": "Corridor", "at": [4.39, 6.55], "small": true }
       ]
     },
     {
       "id": "attic", "name": "Attic",
-      "labels": [{ "text": "Attic", "at": [7.60, 3.10] }]
+      "labels": [{ "text": "Attic", "at": [7.60, 3.35] }]
     }
   ],
 
   "stairs": [
-    { "id": "main-stair", "from": "ground", "x": [4.90, 5.90], "start": 8.10, "turn": 7.10, "end": 5.00, "risers": 15, "winders": 4 },
-    { "id": "attic-stair", "from": "first", "x": [4.90, 5.90], "start": 8.10, "turn": 6.70, "end": 5.00, "risers": 13, "winders": 4 }
+    { "id": "main-stair", "from": "ground", "x": [4.90, 5.90], "start": 8.60, "turn": 7.60, "end": 5.50, "risers": 15, "winders": 4 },
+    { "id": "attic-stair", "from": "first", "x": [4.90, 5.90], "start": 8.60, "turn": 7.20, "end": 5.50, "risers": 13, "winders": 4 }
   ],
   "openings": {
-    "firstFloor": [4.90, 5.00, 1.00, 3.10],
-    "attic": [4.90, 5.00, 1.00, 2.71], "atticLeaves": 2.26
+    "firstFloor": [4.90, 5.50, 1.00, 3.10],
+    "attic": [4.90, 5.50, 1.00, 2.71], "atticLeaves": 2.26
   },
   "roof": {
     "pitch": 40, "thickness": 0.35, "ridge": "parallel to the street",
@@ -175,85 +175,91 @@
 
   "furniture": [
     { "id": "kitchen", "type": "kitchen", "level": "ground",
-      "garden": [2.32, 0.40, 3.03, 0.60], "side": [2.32, 1.00, 0.60, 1.90],
-      "sink": [3.68, 0.50, 0.78, 0.41], "hob": [2.36, 1.50, 0.50, 0.80] },
-    { "id": "island", "type": "island", "level": "ground", "rect": [4.12, 2.10, 2.25, 0.90], "front": "n", "label": "island {size}" },
+      "garden": [2.32, 0.40, 3.03, 0.60], "side": [2.32, 1.00, 0.60, 2.40],
+      "sink": [3.68, 0.50, 0.78, 0.41], "hob": [2.36, 1.80, 0.50, 0.80] },
+    { "id": "island", "type": "island", "level": "ground", "rect": [4.12, 2.30, 2.25, 0.90], "front": "n", "label": "island {size}" },
     { "id": "fridge", "type": "fridge", "level": "ground", "rect": [5.40, 0.45, 0.92, 0.74], "front": "s", "label": "fridge\nfreezer", "reserve": [5.35, 0.40, 1.02, 0.79] },
-    { "id": "dining-table", "type": "dining", "level": "ground", "rect": [7.825, 1.35, 0.80, 1.70], "extended": 2.20, "label": "table {size}\nÅLHULT", "product": "IKEA ÅLHULT, 1.70 m (2.20 m extended), with 6 GRÖNSTA chairs" },
-    { "id": "sofa", "type": "sofa", "level": "ground", "rect": [7.99, 4.57, 1.56, 3.25], "chaise": 0.95, "front": "w", "label": "sofa bed {size}", "product": "Maisons du Monde Times Square, 3.25 × 1.56 m" },
-    { "id": "coffee-table", "type": "coffee-table", "level": "ground", "rect": [7.83, 5.845, 0.40, 0.70], "front": "e", "asideX": 6.60 },
-    { "id": "tv", "type": "tv", "level": "ground", "rect": [6.06, 5.30, 0.42, 1.80], "front": "e", "label": "TV", "product": "IKEA BESTÅ, black-brown with Hedeviken dark brown oak veneer, 180 × 42 × 38 cm" },
-    { "id": "freezer", "type": "freezer", "level": "ground", "rect": [0.40, 3.35, 0.65, 0.60], "front": "e", "label": "freezer" },
-    { "id": "pantry", "type": "shelves", "level": "ground", "rect": [0.40, 1.12, 0.50, 2.16], "front": "e", "food": true, "label": "pantry shelves 2.16 m" },
+    { "id": "dining-table", "type": "dining", "level": "ground", "rect": [7.825, 1.70, 0.80, 1.70], "extended": 2.20, "label": "table {size}\nÅLHULT", "product": "IKEA ÅLHULT, 1.70 m (2.20 m extended), with 6 GRÖNSTA chairs" },
+    { "id": "sofa", "type": "sofa", "level": "ground", "rect": [7.99, 5.07, 1.56, 3.25], "chaise": 0.95, "front": "w", "label": "sofa bed {size}", "product": "Maisons du Monde Times Square, 3.25 × 1.56 m" },
+    { "id": "coffee-table", "type": "coffee-table", "level": "ground", "rect": [7.83, 6.345, 0.40, 0.70], "front": "e", "asideX": 6.60 },
+    { "id": "tv", "type": "tv", "level": "ground", "rect": [6.06, 5.80, 0.42, 1.80], "front": "e", "label": "TV", "product": "IKEA BESTÅ, black-brown with Hedeviken dark brown oak veneer, 180 × 42 × 38 cm" },
+    { "id": "freezer", "type": "freezer", "level": "ground", "rect": [0.40, 3.85, 0.65, 0.60], "front": "e", "label": "freezer" },
+    { "id": "pantry", "type": "shelves", "level": "ground", "rect": [0.40, 1.82, 0.50, 1.98], "front": "e", "food": true, "label": "pantry shelves 1.98 m" },
     { "id": "heat-pump", "type": "heat-pump", "level": "ground", "rect": [0.40, 0.45, 0.65, 0.60], "front": "e", "label": "heat\npump" },
-    { "id": "shelves", "type": "shelves", "level": "ground", "rect": [1.85, 1.30, 0.35, 1.50], "front": "w", "label": "shelves" },
+    { "id": "hot-water-tank", "type": "water-tank", "level": "ground", "rect": [0.40, 1.08, 0.70, 0.70], "front": "e", "height": 1.85, "label": "hot\nwater\ntank" },
+    { "id": "shelves", "type": "shelves", "level": "ground", "rect": [1.85, 1.80, 0.35, 1.60], "front": "w", "label": "shelves" },
     { "id": "electrical-board", "type": "electrical-board", "level": "ground", "rect": [2.00, 0.55, 0.20, 0.60], "front": "w", "sideLabel": "el. board" },
-    { "id": "wc-toilet", "type": "toilet", "level": "ground", "rect": [5.20, 4.10, 0.40, 0.55], "front": "s" },
-    { "id": "wc-basin", "type": "small-basin", "level": "ground", "rect": [5.50, 5.32, 0.40, 0.26], "front": "n" },
+    { "id": "wc-toilet", "type": "toilet", "level": "ground", "rect": [5.20, 4.60, 0.40, 0.55], "front": "s" },
+    { "id": "wc-basin", "type": "small-basin", "level": "ground", "rect": [5.50, 5.82, 0.40, 0.26], "front": "n" },
 
-    { "id": "parents-bed", "type": "bed", "level": "first", "rect": [7.45, 0.95, 2.10, 1.80], "front": "w", "pillows": 2, "cover": "duvet", "label": "bed 1.80 × 2.10" },
-    { "id": "wardrobe", "type": "wardrobe", "level": "first", "rect": [7.10, 3.87, 2.45, 0.60], "front": "n", "label": "wardrobe 2.45 m" },
-    { "id": "child1-bed", "type": "bed", "level": "first", "rect": [8.65, 4.70, 0.90, 2.05], "front": "s", "pillows": 1, "cover": "duvet2", "label": "bed 0.90" },
-    { "id": "child2-bed", "type": "bed", "level": "first", "rect": [0.45, 4.70, 0.90, 2.05], "front": "s", "pillows": 1, "cover": "duvet3", "label": "bed 0.90" },
+    { "id": "parents-bed", "type": "bed", "level": "first", "rect": [7.45, 1.30, 2.10, 1.80], "front": "w", "pillows": 2, "cover": "duvet", "label": "bed 1.80 × 2.10" },
+    { "id": "wardrobe", "type": "wardrobe", "level": "first", "rect": [7.10, 4.37, 2.45, 0.60], "front": "n", "label": "wardrobe 2.45 m" },
+    { "id": "child1-bed", "type": "bed", "level": "first", "rect": [8.65, 5.20, 0.90, 2.05], "front": "s", "pillows": 1, "cover": "duvet2", "label": "bed 0.90" },
+    { "id": "child2-bed", "type": "bed", "level": "first", "rect": [0.45, 5.20, 0.90, 2.05], "front": "s", "pillows": 1, "cover": "duvet3", "label": "bed 0.90" },
     { "id": "hot-tub", "type": "corner-tub", "level": "first", "rect": [0.42, 0.42, 1.40, 1.40], "straight": 0.70, "label": "hot tub\n{size}" },
-    { "id": "shower-wall", "type": "false-wall", "level": "first", "rect": [0.42, 3.28, 0.14, 1.20], "finish": "floor" },
-    { "id": "shower", "type": "shower", "level": "first", "rect": [0.56, 3.28, 1.20, 1.20], "heads": [[0.25, 0.60], [0.95, 0.60]], "taps": [0.33, 0.87], "glass": 0.60, "label": "double\nshower\n{size}" },
-    { "id": "double-basin", "type": "double-basin", "level": "first", "rect": [2.48, 1.35, 0.50, 1.20], "front": "w", "label": "2 basins" },
-    { "id": "washer-dryer", "type": "washer-dryer", "level": "first", "rect": [3.15, 1.44, 0.60, 0.60], "front": "e", "label": "wash\n+ dry\non top" },
-    { "id": "laundry-cupboard", "type": "laundry-cupboard", "level": "first", "rect": [3.12, 0.40, 0.60, 1.01], "front": "e", "label": "cupboard" },
-    { "id": "first-toilet", "type": "toilet", "level": "first", "rect": [3.42, 2.18, 0.40, 0.55], "front": "s" },
+    { "id": "shower-wall", "type": "false-wall", "level": "first", "rect": [0.42, 3.78, 0.14, 1.20], "finish": "floor" },
+    { "id": "shower", "type": "shower", "level": "first", "rect": [0.56, 3.78, 1.20, 1.20], "heads": [[0.25, 0.60], [0.95, 0.60]], "taps": [0.33, 0.87], "glass": 0.60, "label": "double\nshower\n{size}" },
+    { "id": "double-basin", "type": "double-basin", "level": "first", "rect": [2.48, 1.85, 0.50, 1.20], "front": "w", "label": "2 basins" },
+    { "id": "washer-dryer", "type": "washer-dryer", "level": "first", "rect": [3.15, 1.94, 0.60, 0.60], "front": "e", "label": "wash\n+ dry\non top" },
+    { "id": "laundry-cupboard", "type": "laundry-cupboard", "level": "first", "rect": [3.12, 0.40, 0.60, 1.51], "front": "e", "label": "cupboard" },
+    { "id": "first-toilet", "type": "toilet", "level": "first", "rect": [3.42, 2.68, 0.40, 0.55], "front": "s" },
 
-    { "id": "table-tennis", "type": "table-tennis", "level": "attic", "rect": [2.00, 3.4875, 2.74, 1.525], "label": "table tennis 2.74 × 1.525" }
+    { "id": "table-tennis", "type": "table-tennis", "level": "attic", "rect": [2.00, 3.7375, 2.74, 1.525], "label": "table tennis 2.74 × 1.525" }
   ],
 
   "measures": [
     { "level": "ground", "between": ["island", "kitchen.garden"], "axis": "y", "at": 4.82 },
-    { "level": "ground", "between": ["kitchen.side", "island"], "axis": "x", "at": 2.62 },
-    { "level": "ground", "between": ["island", 3.98], "axis": "y", "at": 5.27 },
+    { "level": "ground", "between": ["kitchen.side", "island"], "axis": "x", "at": 2.75 },
+    { "level": "ground", "between": ["island", 4.48], "axis": "y", "at": 5.27 },
     { "level": "ground", "between": ["fridge", "island"], "axis": "y", "at": 5.85 },
-    { "level": "ground", "between": ["tv", "sofa"], "axis": "x", "at": 5.42 },
-    { "level": "first", "between": ["hot-tub", "double-basin"], "axis": "x", "at": 1.12, "detail": true },
+    { "level": "ground", "between": ["tv", "sofa"], "axis": "x", "at": 5.92 },
+    { "level": "first", "between": ["hot-tub", 2.98], "axis": "x", "at": 1.00, "detail": true },
+    { "level": "first", "between": [0.42, "double-basin"], "axis": "x", "at": 2.20, "detail": true },
     { "level": "first", "between": ["hot-tub", "shower"], "axis": "y", "at": 0.72, "detail": true }
   ],
 
   "visits": [
-    { "name": "Front door", "level": "ground", "at": [4.02, 9.20], "look": 0 },
-    { "name": "Front garden", "level": "ground", "at": [7.90, 15.60], "look": 0.35 },
-    { "name": "Bike path and street", "level": "ground", "at": [9.00, 19.40], "look": 0.55 },
+    { "name": "Front door", "level": "ground", "at": [4.02, 9.70], "look": 0 },
+    { "name": "Front garden", "level": "ground", "at": [7.90, 16.10], "look": 0.35 },
+    { "name": "Bike path and street", "level": "ground", "at": [9.00, 19.90], "look": 0.55 },
     { "name": "Terrace", "level": "ground", "at": [7.20, -2.60], "look": 0.10 },
-    { "name": "End of the garden", "level": "ground", "at": [6.00, -28.60], "look": 3.14 },
-    { "name": "Hall", "level": "ground", "at": [4.02, 7.86], "look": 0 },
-    { "name": "Sitting", "level": "ground", "at": [6.79, 7.77], "look": -0.45 },
-    { "name": "Dining and kitchen", "level": "ground", "at": [9.11, 3.57], "look": 0.95 },
-    { "name": "Kitchen", "level": "ground", "at": [3.25, 3.57], "look": -0.70 },
-    { "name": "Office", "level": "ground", "at": [2.77, 7.86], "look": 0.70 },
-    { "name": "WC downstairs", "level": "ground", "at": [5.39, 5.18], "look": 0 },
-    { "name": "Storage", "level": "ground", "at": [1.46, 3.66], "look": 0 },
-    { "name": "Landing", "level": "first", "at": [2.23, 4.00], "look": -1.57 },
-    { "name": "Parents", "level": "first", "at": [5.89, 3.13], "look": -0.75 },
-    { "name": "Child 1", "level": "first", "at": [6.34, 4.91], "look": -2.50 },
-    { "name": "Child 2", "level": "first", "at": [3.48, 4.91], "look": 2.50 },
-    { "name": "Bathroom", "level": "first", "at": [2.68, 3.07], "look": 0.75 },
-    { "name": "Laundry", "level": "first", "at": [5.09, 3.13], "look": 0.40 },
-    { "name": "Attic", "level": "attic", "at": [7.95, 4.20], "look": 1.45 }
+    { "name": "End of the garden", "level": "ground", "at": [6.00, -28.10], "look": 3.14 },
+    { "name": "Hall", "level": "ground", "at": [4.02, 8.36], "look": 0 },
+    { "name": "Sitting", "level": "ground", "at": [6.79, 8.27], "look": -0.45 },
+    { "name": "Dining and kitchen", "level": "ground", "at": [9.11, 4.20], "look": 0.95 },
+    { "name": "Kitchen", "level": "ground", "at": [3.25, 4.07], "look": -0.70 },
+    { "name": "Office", "level": "ground", "at": [2.77, 8.36], "look": 0.70 },
+    { "name": "WC downstairs", "level": "ground", "at": [5.39, 5.68], "look": 0 },
+    { "name": "Storage", "level": "ground", "at": [1.46, 4.16], "look": 0 },
+    { "name": "Landing", "level": "first", "at": [2.23, 4.50], "look": -1.57 },
+    { "name": "Parents", "level": "first", "at": [5.89, 3.63], "look": -0.75 },
+    { "name": "Child 1", "level": "first", "at": [6.34, 5.41], "look": -2.50 },
+    { "name": "Child 2", "level": "first", "at": [3.48, 5.41], "look": 2.50 },
+    { "name": "Bathroom", "level": "first", "at": [2.68, 3.57], "look": 0.75 },
+    { "name": "Laundry", "level": "first", "at": [5.09, 3.63], "look": 0.40 },
+    { "name": "Attic", "level": "attic", "at": [7.95, 4.45], "look": 1.45 }
   ],
 
   "notes": {
     "site": [
       "Boundaries, building zone, street, hedges, fences and neighbours come from the subdivision plan, read from the drawing to about 1 cm. Positions are measured from the house.",
-      "The front wall stands on the front line of the building zone, 10 m from the street boundary and 15.50 m from the middle of the road. The house fills the full 10.00 m width of the zone and 8.50 m of the 12.00 m depth.",
-      "There is no room left at the sides: 3.00 m on the left, and 3.00 m on the right at the street, widening to 3.56 m at the garden. Check whether cladding, gutters and roof edges may stick out of the zone.",
+      "The front wall stands on the front line of the building zone, 10 m from the street boundary and 15.50 m from the middle of the road. The house fills the full 10.00 m width of the zone and 9.00 m of the 12.00 m depth.",
+      "There is no room left at the sides: 3.00 m on the left, and 3.00 m on the right at the street, widening to 3.59 m at the garden. Check whether cladding, gutters and roof edges may stick out of the zone.",
       "The bike path is the 1.7 m strip between the plots and the street hedge.",
       "Driveway: 4.00 m wide on the left, from the bike path to 1.00 m before the front wall, with a 4.00 m opening in the hedge. It has to be permeable or have wide joints. The hedge opening is outside the plot: it is made on request, at most 4 m wide.",
       "Rules checked: at most 2 storeys, kroonlijst 6 m, ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground, terrace 30 m² outside the building zone, garden paths 5% of the plot (42 m²).",
       "A garage has to be part of the house. Other outbuildings: behind the house, 40 m² in total, 2 to 3 m high and 1 m from the side and back boundaries. Native plants only along the street and the boundaries. New boundary: hedge or ivy on wire, at most 2 m high, and 0.80 m in front of the house.",
       "Heights (grey) are relative to the average ground at the house. The ground floor lies 0.10 m above it, so there is one low step at the front door and the garden doors. On the plot they differ less than 0.10 m, so 3D shows flat ground.",
-      "Stone path around the house, except at the terrace: 1.00 m wide in front and 0.80 m on the other sides, with wide joints. Together with the front path to the street it is 41 m², just under the 42 m² the rules allow.",
+      "Stone path around the house, except at the terrace: 1.00 m wide in front and 0.80 m on the other sides, with wide joints. Together with the front path to the street it is 41.7 m², just under the 42.3 m² the rules allow, so nothing can be added.",
       "Hedges in the back garden: 2.00 m high and 0.30 m wide along the left and right side, from the back wall of the house to the end of the plot, with 0.30 m between the hedge and the plot line. Drawn as hornbeam, a native plant, because the rules ask for native plants along the boundaries.",
       "Imagined (dashed green): terrace, front path, trees and shrubs. Fence and hedge heights, roof shapes and the far sides of the neighbours' houses are guesses too."
     ],
     "ground": [
       "The stair starts beside the front door and rises toward the garden, with the WC under its high end (about 2.00 m at the low end).",
+      "The extra 0.50 m of depth is all on the garden side of the inner wall: kitchen, dining and storage. Hall, WC, stairs, office and sitting area keep their sizes.",
+      "Around the island: at least 1.11 m everywhere (0.91 m at 8.50 m deep). Two people can pass at the worktops and on the hall side.",
+      "Dining: 0.91 m from the garden doors to the chair at the head of the table, 1.28 m from the other head chair to the sofa.",
+      "Room for a hot-water tank of 300 litres, up to 0.70 m across. Sizes differ per brand: the installer has to confirm it.",
       "Garden doors at the dining table: 2.80 m wide, down to the floor.",
       "Table is the IKEA ÅLHULT (1.70 m, or 2.20 m extended). Six GRÖNSTA chairs fit.",
       "TV cabinet is the IKEA BESTÅ in black-brown with Hedeviken dark brown fronts, 1.80 × 0.42 × 0.38 m, with the TV standing on it.",
@@ -263,6 +269,7 @@
       "The same dark tile in every room, except click PVC in the office."
     ],
     "first": [
+      "The extra 0.50 m of depth is on the garden side here too: bathroom, laundry and parents. Landing, stairs and children's rooms keep their sizes, and every wall stands above the ground floor as before.",
       "The lowest attic steps run on to the street wall, so the gap of v17 is gone.",
       "Headroom above the first attic steps: at least 2.05 m, also at the outer corner. The opening above runs 0.35 m further toward the street than in v18 for this.",
       "The first attic step sits under the street window: ask the architect about safety glass or a guard.",
@@ -280,9 +287,10 @@
     ],
     "section": [
       "The kroonlijst is 5.80 m above the ground floor and 5.90 m above the ground at the house. The maximum of 6 m counts from the level of the public street side, in the middle of the front wall. Against the lowest level measured there (0.07 m below our ground) it is 5.97 m, so 3 cm are left.",
-      "The ridge (9.47 m above the ground) and the 40° roof stay within the rules (12 m and 45°). Still to confirm: 2.90 m per storey, with ceilings of 2.50 m, and the 0.35 m roof thickness."
+      "The ridge (9.68 m above the ground) and the 40° roof stay within the rules (12 m and 45°). Still to confirm: 2.90 m per storey, with ceilings of 2.50 m, and the 0.35 m roof thickness."
     ],
     "bathroom": [
+      "The basins stand past the end of the hot tub, toward the door. The narrowest passage between the two is 0.98 m.",
       "Shower slab of 1.20 × 1.20 m, level with the floor, sloping to a channel at the back wall.",
       "Two round 20 cm rain heads facing each other on 25 cm arms.",
       "The false wall (grey) has the same dark tile as the floor. It is 14 cm deep and holds the pipes, both taps and a built-in shelf.",

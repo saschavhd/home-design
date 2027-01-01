@@ -112,7 +112,7 @@ function frame(p, house) {
   const s = { s: 10, fill: SUN }, w = house.compass.wind; p.text(8, -.5, `${w('garden')} · morning sun`, s); p.text(7.8, D + .37, `${w('street')} · afternoon + evening sun`, s); p.text(W + .27, D / 2, `${w('right')} · sun for most of the day`, { ...s, vertical: 1 });
   north(p, 38, 40, 16);
 }
-const K = 56, OX = 70, OY = 74, PW = 10 * K + 130, PH = 8.5 * K + 120;
+const K = 56, OX = 70, OY = 74, PW = 10 * K + 130, frameHeight = D => D * K + 120;
 
 function floor(house, l, detail) {
   const { H, W, D, T } = house, L = H.levels[l], p = detail || pen(K, OX, OY);
@@ -146,7 +146,7 @@ function floor(house, l, detail) {
     const sub = t.size ? (t.vertical ? dim : `${dim} · ${m}`) : m[0];
     p.text(t.at[0], t.at[1], [[t.text, t.vertical || t.small ? 11 : 13], ...(sub ? [[sub, 10, 400, GREY]] : [])], { vertical: t.vertical, halo: 1 });
   }
-  return wrap(PW, PH, `${H.version} ${L.name}`, p);
+  return wrap(PW, frameHeight(D), `${H.version} ${L.name}`, p);
 }
 
 function attic(house) {
@@ -166,7 +166,7 @@ function attic(house) {
   p.text(hatch[0] + hatch[2] / 2, hatch[1] + hatch[3] / 2, `hatch ${size(hatch)}`, { s: 10, vertical: 1, halo: 1 });
   p.text(hatch[0] + hatch[2] + .1, s.end + .22, `◀ stair arrives here,\n${(roof.under(s.end) - roof.eaves).toFixed(2)} m headroom`, { s: 9, fill: BLUE, halo: 1, anchor: 'start' });
   for (const t of H.levels[l].labels) p.text(t.at[0], t.at[1] + .3, [[t.text], [`${((W - 2 * T) * (D - 2 * h)).toFixed(1)} m² with 2 m headroom or more`, 10, 400, GREY]], { halo: 1 });
-  return wrap(PW, PH, `${H.version} Attic`, p);
+  return wrap(PW, frameHeight(D), `${H.version} Attic`, p);
 }
 
 /* cut from street (left) to garden (right), at the stairs */
@@ -192,7 +192,7 @@ function section(house) {
   }
   const e = house.stairs[1].end, u = roof.under(e); p.line(x(e), z(roof.eaves), x(e), z(u), { stroke: '#1f5a99', 'stroke-width': 3 }); p.text(x(e) + .1, z(roof.eaves + .5), `${(u - roof.eaves).toFixed(2)} m`, { s: 13, weight: 700, fill: '#1f5a99', anchor: 'start', halo: 1 });
   p.text(x(2.2), z(roof.eaves + .35), 'Attic', { s: 12, weight: 400 }); p.text(x(2.2), z(st + 1.3), 'First floor', { s: 12, weight: 400 }); p.text(x(2.2), z(1.3), 'Ground floor', { s: 12, weight: 400 });
-  p.text(x(4.85), z(1.05), 'WC', { s: 10, weight: 600 }); p.text(x(6.2), z(roof.eaves + .16), 'hatch', { s: 10, weight: 600, fill: '#8a5a24' });
+  p.text(x(low.rect[1] - .75), z(1.05), 'WC', { s: 10, weight: 600 }); p.text(x(o2[1] + 1.2), z(roof.eaves + .16), 'hatch', { s: 10, weight: 600, fill: '#8a5a24' });
   p.text(x(1.2), z(roof.outer(1.2) + .55), 'roof window', { s: 10, weight: 400, fill: BLUE, anchor: 'start' });
   p.text(0, z(-.55), 'STREET', { s: 11, weight: 700, anchor: 'start' }); p.text(D, z(-.55), 'GARDEN', { s: 11, weight: 700, anchor: 'end' });
   for (const [h, t] of [[0, 'ground floor ±0.00'], [st, `first floor +${st.toFixed(2)} m`], [roof.eaves, `kroonlijst +${roof.eaves.toFixed(2)} m\n(${(roof.eaves - house.ground).toFixed(2)} m above the ground)`], [top, `nok +${top.toFixed(2)} m`]]) { p.line(D + .05, z(h), D + .7, z(h), {}); p.text(D + .75, z(h), t, { s: 11, weight: 400, fill: GREY, anchor: 'start' }); }
@@ -202,8 +202,8 @@ function section(house) {
 
 /* the bathroom at a larger scale: the first floor, cut down to that room */
 function bathroom(house) {
-  const k = 145, m = 24, p = pen(k, m, m); p.detail = true; const l = house.levelIndex('first'), w = 3.12, d = 4.62; floor(house, l, p);
-  p.text(1.75, 2.45, [['Bathroom', 14], [`${house.area(l, 'Bathroom').toFixed(1)} m²`, 11, 400, GREY]]); p.text(2.45, 4.0, 'landing', { s: 11, weight: 400, fill: GREY });
+  const l = house.levelIndex('first'), R = house.H.levels[l].rooms.find(r => r.name === 'Bathroom').rects, k = 145, m = 24, p = pen(k, m, m); p.detail = true; const t = house.H.walls.interior, w = Math.max(...R.map(r => r[0] + r[2])) + t, d = Math.max(...R.map(r => r[1] + r[3])) + t, L = house.H.levels[l].labels.find(q => q.room === 'Bathroom').at, hall = house.H.levels[l].rooms.find(r => r.name === 'Landing and corridor').rects[0]; floor(house, l, p);
+  p.text(L[0] + .25, L[1], [['Bathroom', 14], [`${house.area(l, 'Bathroom').toFixed(1)} m²`, 11, 400, GREY]]); p.text(2.45, hall[1] + hall[3] / 2, 'landing', { s: 11, weight: 400, fill: GREY });
   const box = [0, 0, w * k + 2 * m, d * k + 2 * m];
   p.add(`<path d="M-2 -2H${n(box[2] + 2)}V${n(box[3] + 2)}H-2ZM${m} ${m}V${n(m + d * k)}H${n(m + w * k)}V${m}Z" fill="#fbfbfa" fill-rule="evenodd"/>`);
   return wrap(box[2], box[3], `${house.H.version} Bathroom`, p, box);
@@ -249,9 +249,9 @@ function siteplan(house) {
   p.text(7.4, -21.4, [[plan.plot.name, 16, 700, RED], [`${Math.round(site.area)} m²`, 12, 600]], { halo: 1 });
   for (const q of plan.lots) p.text(q.zone[0] + 4, -15, [[q.name, 13], [`not built on`, 9, 400, GREY]]); for (const q of plan.lots) p.text(q.zone[0] + 4, 2.5, 'building\nzone', { s: 9, weight: 400, fill: '#8a5a24' });
   p.text(-8, -33.2, 'land behind (not part of the plot): 57 m on to a ditch', small);
-  p.text(plan.buildings[0].blocks[0].corners[0][0] + 6, -10.2, 'neighbour', { s: 10 }); p.text(-35, 14.2, 'neigh-\nbour', { s: 10 }); p.text(x1 - 12.5, 12, 'neighbour\'s garden', small); p.text(-31, -20, 'neighbour\'s\ngarden', small);
-  p.text(-14, 19.43, 'bike path', { s: 9, weight: 600, fill: '#7a3b22' }); p.text(-8, 23, 'STREET', { s: 12, weight: 700 }); p.text(15.6, 23.05, `${plan.street.width.toFixed(2)} m`, small); p.text(23.5, 28.2, 'path or verge', small);
-  p.text(B[0] + 2.6, -8.5, 'concrete fence', { ...small, vertical: 1 }); p.text(7, 20.45, 'hedge', { ...small, s: 8, fill: '#1f4d1b' });
+  p.text(plan.buildings[0].blocks[0].corners[0][0] + 6, -10.2, 'neighbour', { s: 10 }); p.text(-35, D + 5.7, 'neigh-\nbour', { s: 10 }); p.text(x1 - 12.5, 12, 'neighbour\'s garden', small); p.text(-31, -20, 'neighbour\'s\ngarden', small);
+  p.text(-14, D + 10.93, 'bike path', { s: 9, weight: 600, fill: '#7a3b22' }); p.text(-8, D + 14.5, 'STREET', { s: 12, weight: 700 }); p.text(15.6, D + 14.55, `${plan.street.width.toFixed(2)} m`, small); p.text(23.5, D + 19.7, 'path or verge', small);
+  p.text(B[0] + 2.6, -8.5, 'concrete fence', { ...small, vertical: 1 }); p.text(7, D + 11.95, 'hedge', { ...small, s: 8, fill: '#1f4d1b' });
   p.house = house; p.rect([x1 - 8.6, y0 + 1, 7.6, 7.2], { fill: '#fbfbfa', stroke: '#d5d5d9' }); north(p, p.X(x1 - 4.2), p.Y(y0 + 5), 24);
   const sx = x1 - 13, sy = 16; p.rect([sx, sy, 5, .3], { fill: INK }); p.rect([sx + 5, sy, 5, .3], { fill: '#fff', stroke: INK, 'stroke-width': .7 }); p.text(sx, sy - .8, '0', small); p.text(sx + 5, sy - .8, '5', small); p.text(sx + 10, sy - .8, '10 m', small);
   p.add('</g>'); return wrap(w, h, `${H.version} Site`, p);
