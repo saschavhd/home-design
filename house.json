@@ -60,11 +60,11 @@
       "driveway": { "from": -3.00, "width": 5.50, "toHouse": 1.00, "opening": { "from": -1.50, "width": 4.00 }, "taper": 2.00, "cars": [[-2.40, 10.30, 1.90, 4.80], [0.20, 10.30, 1.90, 4.80]], "paving": "permeable" },
       "gardenHedges": { "along": ["left", "right"], "height": 2.00, "width": 0.30, "fromBoundary": 0.30, "from": 0.00, "plant": "hornbeam" },
       "pathPaving": "grass-tiles",
-      "housePath": [[-0.80, 9.00, 4.20, 1.00], [4.60, 9.00, 6.20, 1.00], [-0.80, -0.80, 0.80, 9.80], [0.00, -0.80, 4.40, 0.80], [10.00, -0.80, 0.80, 9.80]]
+      "frontPath": [[2.50, 9.00, 2.10, 1.00], [2.50, 10.00, 1.20, 9.10]],
+      "housePath": [[-0.80, 9.00, 3.30, 1.00], [4.60, 9.00, 6.20, 1.00], [-0.80, -0.80, 0.80, 9.80], [0.00, -0.80, 4.40, 0.80], [10.00, -0.80, 0.80, 9.80]]
     },
     "imagined": {
       "terrace": [4.40, -3.60, 5.60, 3.60],
-      "path": [3.40, 9.00, 1.20, 10.10],
       "trees": [[12.6, -13.00, 5.0], [-0.6, -21.00, 6.0], [11.8, -26.50, 5.5], [9.0, 15.30, 4.0],
         [-19.5, -43.50, 8], [-15, -61.50, 9], [15.2, -46.50, 8], [16.8, -68.50, 9],
         [-16, -95.50, 11], [-9, -97.50, 12], [-1, -95.50, 10], [7, -96.50, 12], [15, -93.50, 11], [24, -91.50, 12], [33, -89.50, 11],
@@ -251,9 +251,9 @@
       "Rules checked: at most 2 storeys, kroonlijst 6 m, ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground, terrace 30 m² outside the building zone, garden paths 5% of the plot (42 m²).",
       "A garage has to be part of the house. Other outbuildings: behind the house, 40 m² in total, 2 to 3 m high and 1 m from the side and back boundaries. Native plants only along the street and the boundaries. New boundary: hedge or ivy on wire, at most 2 m high, and 0.80 m in front of the house.",
       "Heights (grey) are relative to the average ground at the house. The ground floor lies 0.10 m above it, so there is one low step at the front door and the garden doors. On the plot they differ less than 0.10 m, so 3D shows flat ground.",
-      "Path of grass tiles around the house, except at the terrace: 1.00 m wide in front and 0.80 m on the other sides. The path from the street to the front door has ordinary tiles with wide joints, because it is used every day. Together they are 41.7 m², just under the 42.3 m² the rules allow, so nothing can be added. Grass tiles are counted in full.",
+      "Path of grass tiles around the house, except at the terrace: 1.00 m wide in front and 0.80 m on the other sides. The path from the street to the front door runs along the driveway without a green strip between them, 1.20 m wide, and turns to the door just before the front wall. It has ordinary tiles with wide joints, because it is used every day. Together they are 41.7 m², just under the 42.3 m² the rules allow, so nothing can be added. Grass tiles are counted in full.",
       "Hedges in the back garden: 2.00 m high and 0.30 m wide along the left and right side, from the back wall of the house to the end of the plot, with 0.30 m between the hedge and the plot line. Drawn as hornbeam, a native plant, because the rules ask for native plants along the boundaries.",
-      "Imagined (dashed green): terrace, front path, trees and shrubs. Fence and hedge heights, roof shapes and the far sides of the neighbours' houses are guesses too."
+      "Imagined (dashed green): terrace, trees and shrubs. Fence and hedge heights, roof shapes and the far sides of the neighbours' houses are guesses too."
     ],
     "ground": [
       "The stair starts beside the front door and rises toward the garden, with the WC under its high end (about 2.00 m at the low end).",

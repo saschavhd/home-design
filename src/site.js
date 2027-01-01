@@ -58,7 +58,7 @@ export function buildSite(HOUSE) {
   const S = Object.fromEntries(Object.entries(l).filter(([k]) => k !== 'farStrips').map(([k, v]) => [k, on(v)])), F = l.farStrips.map(on);
   band('plan', 'bike', -.012, S.plotLine, S.nearVerge); band('plan', 'verge', -.012, S.nearVerge, S.nearKerb); band('plan', 'road', -.02, S.nearGutter, S.farGutter); band('plan', 'verge', -.012, S.farKerb, F[0]); band('plan', 'paving', -.012, F[0], F[1]); band('plan', 'verge', -.012, F[1], F[3]);
   band('plan', 'kerb', .05, S.nearKerb, S.nearGutter); walls('plan', 'kerb', [...S.nearGutter].reverse(), G0, .05, false);
-  flat('plan', 'pavers', -.004, site.driveway.shape); for (const r of site.housePath) flat('plan', pathStone, -.003, corners4(r));
+  flat('plan', 'pavers', -.004, site.driveway.shape); for (const r of site.housePath) flat('plan', pathStone, -.003, corners4(r)); for (const r of site.frontPath) flat('plan', 'stone', -.003, corners4(r));
   band('plan', 'kerb', .05, S.farGutter, S.farKerb); walls('plan', 'kerb', S.farGutter, G0, .05, false); band('plan', 'kerb', -.015, S.nearGutter, S.nearEdge); band('plan', 'kerb', -.015, S.farEdge, S.farGutter);
   for (const g of plan.gullies) box('plan', 'iron', g[0], -.02, g[1], g[0] + g[2], .055, g[1] + g[3]);
   for (const [x, z] of plan.sewer) box('plan', 'post', x - .27, G0, z - .27, x + .27, -.008, z + .27);
@@ -97,9 +97,9 @@ export function buildSite(HOUSE) {
   ribbon('line', site.plot, .1, .004); for (const [x, z] of site.plot) box('lines', 'line', x - .04, G0, z - .04, x + .04, .6, z + .04);
   ribbon('zone', corners4(plan.zone.rect), .07, .002); ribbon('zone', corners4(plan.zone.oneStorey), .07, .002);
 
-  /* made up: terrace, path, planting */
+  /* made up: terrace, planting */
   const paved = r => { flat('made', 'paving', -.004, corners4(r)); };
-  paved(im.terrace); flat('made', 'stone', -.003, corners4(im.path));
+  paved(im.terrace);
   const blob = (g, m, x, y, z, r, sy = 1) => { const s = new THREE.IcosahedronGeometry(r, 2), p = s.attributes.position, h = rnd() * 9; for (let i = 0; i < p.count; i++) { const a = p.getX(i) / r, b = p.getY(i) / r, c = p.getZ(i) / r, k = 1 + .12 * Math.sin(a * 5 + h) * Math.cos(c * 6 + h) + .07 * Math.sin(b * 9 + a * 7 + h); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * sy, p.getZ(i) * k); } s.translate(x, y, z); add(g, m, s); };
   for (const [x, z, h] of im.trees) {
     const m = ['leaf', 'leaf2', 'leaf3'][Math.floor(rnd() * 3)], r = h * .24, t = new THREE.CylinderGeometry(h * .016, h * .026, h * .5, 8); t.translate(x, h * .25, z); add('made', 'trunk', t);

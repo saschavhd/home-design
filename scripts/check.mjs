@@ -46,7 +46,7 @@ if (house.site) {
   if (v.opening.width > r.hedgeOpening) fail(`the opening in the street hedge is ${v.opening.width.toFixed(2)} m, at most ${r.hedgeOpening.toFixed(2)} m is allowed`);
   if (v.o0 < v.x0 - .001 || v.o1 > v.x1 + .001) fail('the opening in the street hedge lies outside the driveway');
   for (const c of v.cars) if (!corners(c).every(Number.isFinite) || c[0] < v.x0 || c[0] + c[2] > v.x1 || c[1] < D + v.toHouse || c[1] + c[3] > Math.min(...v.shape.slice(2).map(q => q[1]))) fail('a parked car sticks out of the driveway');
-  const paths = [im.path, ...house.site.housePath].reduce((s, q) => s + m2(q), 0);
+  const paths = [...house.site.frontPath, ...house.site.housePath].reduce((s, q) => s + m2(q), 0);
   if (paths > r.pathShare * house.site.area) fail(`garden paths ${paths.toFixed(1)} m², the rules allow ${(r.pathShare * house.site.area).toFixed(1)} m²`);
 }
 

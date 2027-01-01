@@ -12,7 +12,7 @@ Draft.
 - **Parents:** +2.0 m². 0.90 m beside the bed on the garden side (was 0.55 m) and 1.27 m in front of the wardrobe (was 1.12 m).
 - **Laundry:** +1.2 m² and a cupboard of 1.51 m instead of 1.01 m.
 - **Roof:** same slope and eaves. The ridge is 21 cm higher, 9.68 m above the ground. The attic has 28.9 m² with 2 m of headroom or more (was 24.3 m²).
-- **Path:** grass tiles instead of stone, except from the street to the front door. Garden paths stay 41.7 m², of the 42.3 m² allowed.
+- **Path:** grass tiles instead of stone, except from the street to the front door. That part now runs right beside the driveway instead of straight to the door. Garden paths stay 41.7 m², of the 42.3 m² allowed.
 - **Driveway:** 5.50 m wide instead of 4.00 m, so two cars stand side by side. Near the bike path it narrows to 4.00 m, and the opening in the hedge moves 1.50 m to the right. The city still has to agree to the width.
 - **Drawings:** page height, 3D camera, inset map and several labels now follow the depth in `house.json`.
 

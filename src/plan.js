@@ -231,7 +231,7 @@ function siteplan(house) {
   /* grass tiles: concrete with grass in the openings */
   p.add('<pattern id="grass-tiles" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#c4c2ba"/><rect x=".6" y=".6" width="2.8" height="2.8" rx=".7" fill="#8fb56e"/></pattern>');
   const paving = site.pathPaving === 'grass-tiles' ? 'url(#grass-tiles)' : '#c9c3b6';
-  p.rect(im.terrace, { ...made, fill: '#e6e3dc' }); p.rect(im.path, { ...made, fill: '#c9c3b6' });
+  p.rect(im.terrace, { ...made, fill: '#e6e3dc' }); for (const r of site.frontPath) p.rect(r, { fill: '#c9c3b6' });
   for (const r of site.housePath) p.rect(r, { fill: paving });
   for (const [x, y, r] of im.shrubs) p.circle(x, y, r / 2, { ...made, fill: '#dbe8cf' });
   for (const [x, y, t] of im.trees) if (y > y0 + 2 && y < y1 - 2 && x > x0 + 2 && x < x1 - 2) p.circle(x, y, t * .28, { ...made, fill: '#cfe3c0', 'fill-opacity': .6 });
