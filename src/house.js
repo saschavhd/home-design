@@ -96,9 +96,9 @@ function site(H) {
   const near = d => shift(s.nearEdge, -d), far = d => shift(s.farEdge, d);
   const lines = { plotLine: s.plotLine, nearVerge: near(s.verge), nearKerb: near(s.kerb), nearGutter: near(s.gutter), nearEdge: s.nearEdge, farEdge: s.farEdge, farGutter: far(s.gutter * .8), farKerb: far(s.kerb * .92), farStrips: s.farStrips.map(far) };
   const strip = h => h.strip === 'near' ? [lines.nearKerb, lines.nearVerge] : [lines.farKerb, lines.farStrips[0]];
-  /* the driveway stops a little before the front wall and starts at the bike path; the hedge opens over its width */
-  const v = planned.driveway, x0 = v.from, x1 = v.from + v.width, cut = l => clip(l, x0, x1), driveway = { ...v, x0, x1, shape: [[x0, D + v.toHouse], [x1, D + v.toHouse], ...cut(s.plotLine).reverse()] };
-  const open = plan.hedges.flatMap(h => h.strip === 'near' && h.from < x0 && h.to > x1 ? [{ ...h, to: x0 }, { ...h, id: h.id + '-2', from: x1 }] : [h]);
+  /* the driveway stops a little before the front wall and narrows, over the last metres before the bike path, to the opening in the hedge */
+  const v = planned.driveway, x0 = v.from, x1 = v.from + v.width, o0 = v.opening.from, o1 = o0 + v.opening.width, edge = clip(s.plotLine, o0, o1), side = (x, o, p) => Math.abs(x - o) < .001 ? [] : [[x, p[1] - v.taper]], driveway = { ...v, x0, x1, o0, o1, shape: [[x0, D + v.toHouse], [x1, D + v.toHouse], ...side(x1, o1, edge.at(-1)), ...[...edge].reverse(), ...side(x0, o0, edge[0])] };
+  const open = plan.hedges.flatMap(h => h.strip === 'near' && h.from < o0 && h.to > o1 ? [{ ...h, to: o0 }, { ...h, id: h.id + '-2', from: o1 }] : [h]);
   const hedges = open.map(h => ({ ...h, sides: h.strip ? strip(h).map(l => clip(l, h.from, h.to)) : [shift(h.line, -h.width / 2), shift(h.line, h.width / 2)] }));
   /* our own hedges, inside the plot: along the left and right boundary from the house to the end of the garden, and along the back when that is asked for */
   const g = planned.gardenHedges, inner = d => { const at = ([a, b], y) => [a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]), y], L = shift([E, A], -d), R = shift([B, C], -d), K = shift([C, E], -d), yOn = x => K[0][1] + (K[1][1] - K[0][1]) * (x - K[0][0]) / (K[1][0] - K[0][0]); return { left: y => at(L, y), right: y => at(R, y), back: x => [x, yOn(x)] }; };
