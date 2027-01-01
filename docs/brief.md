@@ -16,7 +16,7 @@ What we want, what is decided and what is still open. Sizes and positions are in
 - Bathroom, WC and laundry are grouped together.
 - The children's rooms are about equal (1 to 2 m² of difference is fine).
 - Toilets about 1.20 × 1.00 m. The one under the stairs is 1.50 m long, so the door fits.
-- Office about 9 m² (10.7 m² since v12), with a desk over the full length of the right-hand wall as you come in (v21 draft). The wall on the hall side has the door.
+- Office about 9 m² (10.7 m² since v12), with a desk over the full length of the left outside wall, 4.00 × 0.80 m (v21 draft).
 - No therapy room, no cloakroom, no linen cupboard.
 - The front door lines up with the door from the hall to the living area.
 - Light from the street side reaches the living area.

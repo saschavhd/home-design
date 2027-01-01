@@ -85,9 +85,9 @@
 <g transform="translate(183.4 219.6) rotate(90)" text-anchor="middle"><text x="0" y="3.1" font-size="9" font-weight="400" fill="#4a4a4f">shelves</text></g>
 <rect x="182" y="104.8" width="11.2" height="33.6" fill="#fafafa" stroke="#77777d" stroke-dasharray="3 2"/>
 <g transform="translate(179.2 108.2)" text-anchor="end"><text x="0" y="3.1" font-size="9" font-weight="400" fill="#4a4a4f">el. board</text></g>
-<rect x="154" y="371.4" width="26.9" height="26.9" fill="#fafafa" stroke="#77777d" stroke-dasharray="3 2" rx="5"/>
-<rect x="92.4" y="331.6" width="150.1" height="44.8" fill="#fafafa" stroke="#77777d" stroke-dasharray="3 2"/>
-<g transform="translate(167.4 354)" text-anchor="middle"><text x="0" y="3.1" font-size="9" font-weight="400" fill="#4a4a4f">desk 2.68 × 0.80</text></g>
+<rect x="132.2" y="491.8" width="26.9" height="26.9" fill="#fafafa" stroke="#77777d" stroke-dasharray="3 2" rx="5"/>
+<rect x="92.4" y="331.6" width="44.8" height="224" fill="#fafafa" stroke="#77777d" stroke-dasharray="3 2"/>
+<g transform="translate(114.8 443.6) rotate(90)" text-anchor="middle"><text x="0" y="3.1" font-size="9" font-weight="400" fill="#4a4a4f">desk 4.00 × 0.80</text></g>
 <rect x="361.2" y="331.6" width="22.4" height="30.8" fill="#fafafa" stroke="#77777d" stroke-dasharray="3 2" rx="3"/>
 <ellipse cx="372.4" cy="351.5" rx="7.3" ry="9.5" fill="none" stroke="#77777d"/>
 <rect x="378" y="399.9" width="22.4" height="14.6" fill="#fafafa" stroke="#77777d" stroke-dasharray="3 2"/>
@@ -118,7 +118,7 @@
 <g transform="translate(280 163.6)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="4.5" font-size="13" font-weight="600" fill="#1d1d1f">Kitchen</text></g>
 <g transform="translate(580.7 118.8)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="4.5" font-size="13" font-weight="600" fill="#1d1d1f">Dining</text></g>
 <g transform="translate(460.9 346.2)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="-1.7" font-size="13" font-weight="600" fill="#1d1d1f">Sitting</text><text x="0" y="11.6" font-size="10" font-weight="400" fill="#4a4a4f">3.58 × 4.12 m · 14.7 m²</text></g>
-<g transform="translate(167.4 443.6)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="-1.7" font-size="13" font-weight="600" fill="#1d1d1f">Office</text><text x="0" y="11.6" font-size="10" font-weight="400" fill="#4a4a4f">2.68 × 4.00 m · 10.7 m²</text></g>
+<g transform="translate(193.2 443.6) rotate(90)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="-2.4" font-size="11" font-weight="600" fill="#1d1d1f">Office</text><text x="0" y="10.4" font-size="10" font-weight="400" fill="#4a4a4f">2.68 × 4.00 m</text></g>
 <g transform="translate(294 443.6)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="4.5" font-size="13" font-weight="600" fill="#1d1d1f">Hall</text></g>
 <g transform="translate(357.3 389.8)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="3.8" font-size="11" font-weight="600" fill="#1d1d1f">WC</text></g>
 <g transform="translate(150.1 228) rotate(90)" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round"><text x="0" y="-2.4" font-size="11" font-weight="600" fill="#1d1d1f">Storage / technical</text><text x="0" y="10.4" font-size="10" font-weight="400" fill="#4a4a4f">1.80 × 4.08 m</text></g>
