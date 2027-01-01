@@ -99,7 +99,7 @@ export function buildSite(HOUSE) {
 
   /* made up: terrace, path, planting */
   const paved = r => { flat('made', 'paving', -.004, corners4(r)); };
-  paved(im.terrace); flat('made', pathStone, -.003, corners4(im.path));
+  paved(im.terrace); flat('made', 'stone', -.003, corners4(im.path));
   const blob = (g, m, x, y, z, r, sy = 1) => { const s = new THREE.IcosahedronGeometry(r, 2), p = s.attributes.position, h = rnd() * 9; for (let i = 0; i < p.count; i++) { const a = p.getX(i) / r, b = p.getY(i) / r, c = p.getZ(i) / r, k = 1 + .12 * Math.sin(a * 5 + h) * Math.cos(c * 6 + h) + .07 * Math.sin(b * 9 + a * 7 + h); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * sy, p.getZ(i) * k); } s.translate(x, y, z); add(g, m, s); };
   for (const [x, z, h] of im.trees) {
     const m = ['leaf', 'leaf2', 'leaf3'][Math.floor(rnd() * 3)], r = h * .24, t = new THREE.CylinderGeometry(h * .016, h * .026, h * .5, 8); t.translate(x, h * .25, z); add('made', 'trunk', t);
