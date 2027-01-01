@@ -59,7 +59,7 @@
     "planned": {
       "driveway": { "from": -3.00, "width": 4.00, "toHouse": 1.00, "paving": "permeable" },
       "gardenHedges": { "along": ["left", "right"], "height": 2.00, "width": 0.30, "fromBoundary": 0.30, "from": 0.00, "plant": "hornbeam" },
-      "stonePath": [[-0.80, 9.00, 11.60, 1.00], [-0.80, -0.80, 0.80, 9.80], [0.00, -0.80, 4.40, 0.80], [10.00, -0.80, 0.80, 9.80]]
+      "stonePath": [[-0.80, 9.00, 10.80, 1.00], [-0.80, -0.80, 0.80, 9.80], [0.00, -0.80, 4.40, 0.80]]
     },
     "imagined": {
       "terrace": [4.40, -3.60, 5.60, 3.60],
@@ -250,7 +250,7 @@
       "Rules checked: at most 2 storeys, kroonlijst 6 m, ridge 12 m, roof slope 45°, ground floor 0.30 m above the existing ground, terrace 30 m² outside the building zone, garden paths 5% of the plot (42 m²).",
       "A garage has to be part of the house. Other outbuildings: behind the house, 40 m² in total, 2 to 3 m high and 1 m from the side and back boundaries. Native plants only along the street and the boundaries. New boundary: hedge or ivy on wire, at most 2 m high, and 0.80 m in front of the house.",
       "Heights (grey) are relative to the average ground at the house. The ground floor lies 0.10 m above it, so there is one low step at the front door and the garden doors. On the plot they differ less than 0.10 m, so 3D shows flat ground.",
-      "Stone path around the house, except at the terrace: 1.00 m wide in front and 0.80 m on the other sides, with wide joints. Together with the front path to the street it is 41.7 m², just under the 42.3 m² the rules allow, so nothing can be added.",
+      "Stone path in front of the house, along the left side and behind it to the terrace, with wide joints: 1.00 m wide in front and 0.80 m elsewhere. None on the right side. Together with the front path to the street it is 33.1 m², of the 42.3 m² the rules allow.",
       "Hedges in the back garden: 2.00 m high and 0.30 m wide along the left and right side, from the back wall of the house to the end of the plot, with 0.30 m between the hedge and the plot line. Drawn as hornbeam, a native plant, because the rules ask for native plants along the boundaries.",
       "Imagined (dashed green): terrace, front path, trees and shrubs. Fence and hedge heights, roof shapes and the far sides of the neighbours' houses are guesses too."
     ],
