@@ -1,6 +1,6 @@
 /* Catches mistakes in house.json that would make the 2D and 3D views disagree or stop working. */
 import { readFile } from 'node:fs/promises';
-import { prepare, corners, inPolygon } from '../src/house.js';
+import { prepare, corners, inPolygon, areaOf } from '../src/house.js';
 const read = f => readFile(new URL('../' + f, import.meta.url), 'utf8');
 const H = JSON.parse(await read('house.json')), bad = [], fail = m => bad.push(m), house = prepare(H), { W, D, T } = house;
 
@@ -45,7 +45,12 @@ if (house.site) {
   const v = house.site.driveway;
   if (v.opening.width > r.hedgeOpening) fail(`the opening in the street hedge is ${v.opening.width.toFixed(2)} m, at most ${r.hedgeOpening.toFixed(2)} m is allowed`);
   if (v.o0 < v.x0 - .001 || v.o1 > v.x1 + .001) fail('the opening in the street hedge lies outside the driveway');
-  for (const c of v.cars) if (!corners(c).every(Number.isFinite) || c[0] < v.x0 || c[0] + c[2] > v.x1 || c[1] < D + v.toHouse || c[1] + c[3] > Math.min(...v.shape.slice(2).map(q => q[1]))) fail('a parked car sticks out of the driveway');
+  for (const c of v.cars) { const [a, b, d, e] = corners(c); if (![[a, b], [d, b], [d, e], [a, e]].every(q => inPolygon(v.shape, ...q))) fail('a parked car sticks out of the driveway'); }
+  /* front and side garden: the plot from the garden wall to the street, without the house */
+  if (v.cars.filter(c => c[1] + c[3] > D).length > r.frontCars) fail(`more than ${r.frontCars} parking space in the front garden`);
+  { const [A, B, C, E] = house.site.plot, at = (p, q) => [p[0] + (q[0] - p[0]) * p[1] / (p[1] - q[1]), 0], open = areaOf([A, B, at(B, C), at(A, E)]) - W * D, paved = areaOf(v.shape) + [...house.site.frontPath, ...house.site.housePath].reduce((s, [x, y, w, h]) => s + w * Math.max(0, y + h - Math.max(0, y)), 0), share = paved / open;
+    console.log(`front and side garden: ${paved.toFixed(1)} of ${open.toFixed(1)} m² paved (${(share * 100).toFixed(0)}%)`);
+    if (share > r.frontSidePaved) fail(`${(share * 100).toFixed(0)}% of the front and side garden is paved, the rules allow ${(r.frontSidePaved * 100).toFixed(0)}%`); }
   const paths = [...house.site.frontPath, ...house.site.housePath].reduce((s, q) => s + m2(q), 0);
   if (paths > r.pathShare * house.site.area) fail(`garden paths ${paths.toFixed(1)} m², the rules allow ${(r.pathShare * house.site.area).toFixed(1)} m²`);
 }
